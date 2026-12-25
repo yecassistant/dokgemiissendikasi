@@ -121,12 +121,16 @@
         'Hoş geldiniz. Sorularınızı sitemizdeki bilgilerle cevaplıyorum. Nereden başlayalım?'
       ];
     },
+    yakin: [
+      'Sorunuzu tam anlayamadım. Aşağıdakilerden birini mi sormak istediniz? Değilse başka kelimelerle yazabilir ya da bize ulaşabilirsiniz.',
+      'Tam emin olamadım; yanlış bilgi vermek istemem. Aşağıdaki sorulardan biri işinizi görebilir. İsterseniz sorunuzu biraz daha açık yazın.'
+    ],
     legal: [
       'Bunlar genel bilgilerdir, hukuki tavsiye yerine geçmez. Kendi durumunuz için uzmanımızla görüşün; üyelerimize ücretsiz hukuki danışmanlık veriyoruz.',
       'Her durum farklıdır. Kesin bilgi için uzmanımızla görüşün. Üyelerimiz hukuki danışmanlık ve dava desteğinden ücretsiz yararlanır.',
       'Bu genel bir bilgidir. Sizin durumunuzu en doğru uzmanımız değerlendirir. Üye olduğunuzda bu destek ücretsizdir.'
     ],
-    closers: ['Başka merak ettiğiniz bir şey var mı?', 'Başka bir sorunuz olursa buradayım.', 'Yardımcı olabileceğim başka bir konu var mı?'],
+    davet: ['Hazırsanız üyeliği şimdi birlikte yapalım mı? Yaklaşık 1 dakika sürer.', 'İsterseniz üyelik adımlarını buradan birlikte geçelim.', 'Üyelik adımlarını yazayım mı? Telefonunuzdan hemen yapabilirsiniz.'],
     leads: ['Tabii. ', 'Elbette. ', 'Hemen anlatayım. '],
     follow: ['Daha sade anlatayım. ', 'Şöyle söyleyeyim. ', 'Başka bir şekilde anlatayım. '],
     siyaset: [
@@ -179,6 +183,7 @@
     return o;
   }
   function person(D, unit, role) { for (var i = 0; i < D.team.length; i++) if (D.team[i].unit === unit && D.team[i].role === role) return D.team[i].name; return ''; }
+  function paylasAct() { return { t: 'Arkadaşına gönder', href: 'https://wa.me/?text=' + encodeURIComponent('Merhaba, Türkiye Liman, Dok Gemi-İş Sendikası\'na e-Devlet üzerinden ücretsiz üye olunabiliyor. Adımlar burada: https://dokgemiissendikasi.com/#uye'), kind: 'wa', ext: true }; }
   function joinActs(D) { return [{ t: 'e-Devlet\'te başvur', href: D.edev, kind: 'red', ext: true }, { t: 'Videolu anlatım', href: D.video, kind: 'ocean', ext: true }]; }
 
   var STEPS = [
@@ -298,19 +303,19 @@
         'Şifreniz yoksa en kolay yol, bankanızın internet şubesiyle giriş yapmaktır: e-Devlet giriş ekranında "İnternet Bankacılığı"nı seçin ve bankanızı bulun.\n\nBu size uymuyorsa kimliğinizle bir PTT şubesinden şifre alabilirsiniz. Giriş yaptıktan sonra üyelik yaklaşık 1 dakika sürer. Takılırsanız bizi arayın, yol gösterelim.'],
       acts: function (D) { return contactActs(D); }, chips: ['Üyelik adımlarını yaz'] },
 
-    { id: 'aidat', lead: 1, sec: 'Üyelik', label: 'Aidat ve ücret', ex: ['Aidat var mı?', 'Üyelik ücretli mi?', 'Maaşımdan kesinti olur mu?'],
+    { id: 'aidat', davet: 1, lead: 1, sec: 'Üyelik', label: 'Aidat ve ücret', ex: ['Aidat var mı?', 'Üyelik ücretli mi?', 'Maaşımdan kesinti olur mu?'],
       k: ['aidat', 'aidati', 'aidatlar', 'ucretli mi', 'ucretli', 'ucret var mi', 'para ister', 'para var mi', 'para odeyecek', 'para oduyor', 'kac para aidat', 'aidat ne kadar', 'kesinti', 'maastan kes', 'maasimdan kes', 'bedava', 'ucretsiz mi', 'aidat odeme'],
       v: ['Üyelik başvurusu tamamen ücretsizdir.\n• e-Devlet\'ten başvururken sizden para ya da kart bilgisi istenmez\n• İşyerinizde toplu iş sözleşmesi imzalanmadığı sürece aidat ödeme zorunluluğunuz yoktur\n\nYani üye olduğunuz için cebinizden hemen para çıkmaz. İşyerinizle ilgili ayrıntıyı arkadaşlarımız telefonda anlatır.',
         'Üye olmak için hiçbir ücret ödemezsiniz. Toplu iş sözleşmesi imzalanmadığı sürece aidat da ödemezsiniz.\n\nİşyerinizde sözleşmemiz varsa ya da yakında imzalanacaksa, durumunuzu bize sorun; arkadaşlarımız size açıkça anlatır.'],
       acts: function (D) { return contactActs(D); }, chips: ['Nasıl üye olurum?', 'İşverenim öğrenir mi?'] },
 
-    { id: 'isveren', sec: 'Üyelik', label: 'İşveren öğrenir mi?', ex: ['İşverenim öğrenir mi?', 'Patronum duyar mı?', 'Üye olursam işten atılır mıyım?'],
+    { id: 'isveren', davet: 1, sec: 'Üyelik', label: 'İşveren öğrenir mi?', ex: ['İşverenim öğrenir mi?', 'Patronum duyar mı?', 'Üye olursam işten atılır mıyım?'],
       k: ['isveren ogren', 'isverenim ogren', 'isverene haber', 'isverenime haber', 'isveren duy', 'patron ogren', 'patronum ogren', 'patron duy', 'patronum duy', 'mudur ogren', 'sefim ogren', 'haber verilir', 'haberi olur', 'haber verilecek', 'ogrenir mi', 'duyar mi', 'gizli kalir', 'atilir miyim', 'atarlar mi', 'kovulur muyum', 'kovarlar mi', 'cikarirlar mi', 'cikarilir miyim', 'sorun olur mu'],
       v: ['Hayır, başvurunuz işvereninize bildirilmez. İçiniz rahat olsun:\n• Başvuruyu kendi e-Devlet hesabınızdan yaparsınız\n• Üyeliğiniz sendika ile sizin aranızda kalır\n• İşveren genellikle toplu sözleşme aşamasında, işyerinde çoğunluk sağlandığında haberdar olur\n\nO aşamada da tek başınıza değil, arkadaşlarınızla ve sendikanızla birliktesinizdir. Üyeliğiniz ayrıca 6356 sayılı Kanun\'un 25. maddesiyle korunur; sendika üyeliği nedeniyle işten çıkarma ve ayrımcılık yasaktır.',
         'Üye olduğunuzda işvereninize bildirim gitmez; bu bilgi sendika ile sizin aranızda kalır. İşveren genellikle toplu sözleşme aşamasında öğrenir.\n\nKanun da yanınızdadır: üyeliğiniz yüzünden size farklı davranılamaz, işten çıkarılmanız yasaktır (6356 sayılı Kanun, madde 25). Aykırı davranılırsa en az 1 yıllık ücretiniz tutarında sendikal tazminat istenebilir.\n\nAklınıza takılan ne varsa üye olmadan önce de bize sorabilirsiniz; görüşmek sizi hiçbir şeye bağlamaz.'],
       acts: function (D) { return contactActs(D); }, chips: ['Nasıl üye olurum?', 'Aidat var mı?'] },
 
-    { id: 'yas', sec: 'Üyelik', label: 'Üyelik yaşı', ex: ['Kaç yaşında üye olabilirim?', '17 yaşındayım, üye olabilir miyim?'],
+    { id: 'yas', davet: 1, sec: 'Üyelik', label: 'Üyelik yaşı', ex: ['Kaç yaşında üye olabilirim?', '17 yaşındayım, üye olabilir miyim?'],
       k: ['kac yasinda uye', 'kac yasinda', 'yas siniri', 'yas sarti', 'yasim kucuk', 'resit', 'yasindayim', 'yasim tutuyor'],
       v: ['15 yaşını dolduran ve işçi olarak çalışan herkes sendikaya üye olabilir (6356 sayılı Kanun, madde 17). Üst yaş sınırı yoktur.\n\nBaşvuru herkes için aynıdır: e-Devlet üzerinden, ücretsiz. İşyerinizin bizim işkolumuzda (gemi yapımı, deniz taşımacılığı, ardiye ve antrepoculuk) olması gerekir.',
         'Kanuna göre sendikaya üye olmak için 15 yaşını doldurmuş olmak ve işçi olarak çalışmak yeterlidir (6356 sayılı Kanun, madde 17).\n\nYaşınız uyuyorsa ve bizim işkolumuzda çalışıyorsanız e-Devlet\'ten hemen başvurabilirsiniz.'],
@@ -340,16 +345,16 @@
         'Böyle bir durumda "Tüm İşkolları" seçeneğine girip "Gemi Yapımı, Deniz Taşımacılığı, Ardiye ve Antrepoculuk" işkolunu seçebilirsiniz.\n\nDepo ve antrepo çalışanlarında bu durumla karşılaşılabiliyor. Çözülmezse işyerinizin adını bize iletin; doğru işkolunu birlikte kontrol edelim.'],
       acts: function (D) { return contactActs(D); } },
 
-    { id: 'kimuye', sec: 'Üyelik', label: 'Kimler üye olabilir?', ex: ['Depoda çalışıyorum, üye olabilir miyim?', 'Taşeron işçiyim, üye olabilir miyim?', 'Kimler üye olabilir?'],
+    { id: 'kimuye', davet: 1, sec: 'Üyelik', label: 'Kimler üye olabilir?', ex: ['Depoda çalışıyorum, üye olabilir miyim?', 'Taşeron işçiyim, üye olabilir miyim?', 'Kimler üye olabilir?'],
       k: ['kimler uye', 'kim uye olabilir', 'depoda calis', 'depo iscisi', 'antrepoda', 'limanda calis', 'liman iscisi', 'tersanede calis', 'tersane iscisi', 'taseron', 'taseron isci', 'taseron firma', 'taseronda calis', 'alt isveren', 'gecici isci', 'forklift', 'kaynakci', 'boyaci', 'gemide calis', 'beni kapsar', 'kapsar mi', 'ben de uye olabilir miyim'],
       v: ['Tersanede, limanda, depoda ve antrepoda çalışan herkesin sendikasıyız. Üye olmak için:\n• İşçi olarak çalışıyor olmanız\n• 15 yaşını doldurmuş olmanız\n• İşyerinizin "Gemi Yapımı, Deniz Taşımacılığı, Ardiye ve Antrepoculuk" işkolunda olması gerekir\n\nTaşeron işçisiyseniz de üye olabilirsiniz; burada önemli olan kendi işvereninizin işkoludur. Emin değilseniz e-Devlet\'te bakabilir ya da bize sorabilirsiniz.',
         'Sendikamız 16 No\'lu işkolunda örgütlüdür: gemi yapımı, deniz taşımacılığı, ardiye ve antrepoculuk. Bu işkolunda çalışan bütün işçiler üye olabilir; kadrolu ya da taşeron olmanız fark etmez.\n\nİşyerinizde daha önce sendika olmaması da engel değildir. İşkolunuzdan emin değilseniz işyerinizin adını söyleyin, birlikte bakalım.'],
       acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(0, 1)); }, chips: ['Nasıl üye olurum?', 'Hangi işyerlerindesiniz?'] },
 
-    { id: 'avantaj', lead: 1, sec: 'Sendika ve TİS', label: 'Üyeliğin faydaları', ex: ['Üye olursam ne kazanırım?', 'Sendika ne işe yarar?', 'Neden üye olayım?'],
+    { id: 'avantaj', davet: 1, lead: 1, sec: 'Sendika ve TİS', label: 'Üyeliğin faydaları', ex: ['Üye olursam ne kazanırım?', 'Sendika ne işe yarar?', 'Neden üye olayım?'],
       k: ['ne kazanirim', 'ne kazandirir', 'faydasi', 'faydalari', 'avantaj', 'avantajlari', 'ne ise yarar', 'ne ise yariyor', 'neden uye', 'niye uye', 'ne getirir', 'katkisi', 'uyelerine ne', 'ne yapiyorsunuz', 'ne is yapar', 'sendika ne yapar'],
       v: ['Sendika üyesi olunca haklarınızı tek başınıza aramak zorunda kalmazsınız. Kazanımlarınız:\n• Ücretiniz ve sosyal haklarınız toplu iş sözleşmesiyle güvenceye girer\n• Ücretsiz hukuki danışmanlık ve dava desteği alırsınız\n• İş kazası ve hastalık durumunda sendika yardımı vardır\n• Eğitim, seminer ve mesleki gelişim programlarına katılırsınız\n• IndustriALL Global Union ile uluslararası dayanışmanın parçası olursunuz\n\nBaşvuru ücretsizdir ve yaklaşık 1 dakika sürer. Aramıza katılın, gerisini birlikte konuşalım.',
-        'Tek bir işçinin sesi bazen duyulmaz; birlikte konuşan işçilerin sesi ise masaya taşınır. Sendikanın farkı budur.\n\nÜyelerimiz şunlardan yararlanır:\n• Toplu sözleşmeyle güvence altına alınan ücret ve haklar\n• Ücretsiz hukuki danışmanlık ve dava desteği\n• İş kazası ve hastalıkta yardım\n• Eğitim ve seminerler\n• Danışabileceğiniz, sizi dinleyen bir ekip\n\nÜyeliğiniz işvereninize bildirilmez, kanunla da korunur. Hemen başlayabilirsiniz.'],
+        'Tek bir işçinin sesi bazen duyulmaz; birlikte konuşan işçilerin sesi ise masaya taşınır. Sendikanın farkı budur.\n\nÜyelerimiz şunlardan yararlanır:\n• Toplu sözleşmeyle güvence altına alınan ücret ve haklar\n• Ücretsiz hukuki danışmanlık ve dava desteği\n• İş kazası ve hastalıkta yardım\n• Eğitim ve seminerler\n• Danışabileceğiniz, sizi dinleyen bir ekip\n\nBaşvurunuz işvereninize bildirilmez, üyeliğiniz kanunla korunur. Hemen başlayabilirsiniz.'],
       acts: joinActs, chips: ['Nasıl üye olurum?', 'TİS nedir?'] },
 
     { id: 'sendika', lead: 1, sec: 'Sendika ve TİS', label: 'Sendika nedir?', ex: ['Sendika nedir?', 'Sendika ne demek?'],
@@ -366,7 +371,7 @@
       offer: { to: 'isyerleri', q: ['İsterseniz sözleşmemiz olan işyerlerini de sayayım.', 'Sözleşmemiz olan işyerlerini görmek ister misiniz?'] },
       chips: ['TİS\'ten nasıl yararlanırım?', 'Nasıl üye olurum?'] },
 
-    { id: 'tisyararlan', sec: 'Sendika ve TİS', label: 'TİS\'ten yararlanma', ex: ['TİS\'ten nasıl yararlanırım?', 'Üye değilim, sözleşmeden yararlanır mıyım?'],
+    { id: 'tisyararlan', davet: 1, sec: 'Sendika ve TİS', label: 'TİS\'ten yararlanma', ex: ['TİS\'ten nasıl yararlanırım?', 'Üye değilim, sözleşmeden yararlanır mıyım?'],
       k: ['tisten yararlan', 'tis ten yararlan', 'tis ten nasil', 'sozlesmeden yararlan', 'nasil yararlan', 'yararlanabilir miyim', 'yararlanir miyim', 'tis kapsam', 'kapsamina gir', 'zamdan yararlan', 'sozlesme haklari'],
       v: ['Toplu iş sözleşmesinin haklarından esas olarak sendika üyeleri yararlanır (6356 sayılı Kanun, madde 39).\n• Sözleşme imzalandığında üyeyseniz, sözleşmenin yürürlük tarihinden itibaren yararlanırsınız\n• Sonradan üye olursanız, üyeliğiniz işverene bildirildikten sonra yararlanmaya başlarsınız\n\nYani beklemek yerine erken üye olmak sizin yararınızadır. İşyerinizdeki sözleşmenin ayrıntıları için bizi arayın.',
         'TİS\'ten yararlanmanın yolu sendikamıza üye olmaktır. İşyerinizde sözleşmemiz varsa e-Devlet\'ten üye olun; üyeliğiniz işverene bildirildikten sonra haklarınız başlar.\n\nSözleşmede hangi hakların olduğunu ve sizin için ne zaman başlayacağını arkadaşlarımız size anlatır. İşyerinizin adını yazarsanız listemizde olup olmadığına bakabilirim.'],
@@ -390,7 +395,7 @@
         'Türk-İş Konfederasyonu çatısı altındayız. Uluslararası alanda da IndustriALL Global Union\'a üyeyiz.\n\nBunun anlamı şu: işyerinizde bir sorun olduğunda arkanızda yalnızca bizim sendikamız değil, daha geniş bir dayanışma ağı da olur.'] },
 
     { id: 'isyerleri', lead: 1, sec: 'İşyerlerimiz', label: 'Örgütlü olduğumuz işyerleri', ex: ['Hangi işyerlerinde örgütlüsünüz?', 'Sözleşmeniz olan işyerleri hangileri?', 'Kaç işyerinde varsınız?'],
-      k: ['hangi isyerleri', 'hangi isyerinde', 'isyerleri', 'isyerleriniz', 'hangi firmalar', 'firmalar', 'hangi sirketler', 'sirketler', 'hangi tersaneler', 'tersaneler', 'orgutlu', 'orgutlusunuz', 'nerelerde', 'nerede orgut', 'kapsam listesi', 'liste$', 'listesi', 'sozlesmeli isyerleri', 'tis isyerleri', 'uyeleriniz nerede', 'kac isyeri', 'kac firmada', 'kac tersane'],
+      k: ['is yerler', 'isyerler', 'hangi isyerleri', 'hangi isyerinde', 'isyerleri', 'isyerleriniz', 'hangi firmalar', 'firmalar', 'hangi sirketler', 'sirketler', 'hangi tersaneler', 'tersaneler', 'orgutlu', 'orgutlusunuz', 'nerelerde', 'nerede orgut', 'kapsam listesi', 'liste$', 'listesi', 'sozlesmeli isyerleri', 'tis isyerleri', 'uyeleriniz nerede', 'kac isyeri', 'kac firmada', 'kac tersane'],
       v: function (D) {
         var names = D.tis.map(function (t) { return t.n; });
         if (!names.length) return 'İşyeri listemize Sözleşmeler sayfasından ulaşabilirsiniz.';
@@ -427,7 +432,7 @@
       acts: function (D) { return contactActs(D, true).concat(D.addr.length ? [{ t: 'Yol tarifi', href: mapHref(D), kind: 'ghost', ext: true }] : []); } },
 
     { id: 'telefon', sec: 'İletişim', label: 'Telefon', ex: ['Telefon numaranız ne?', 'Sizi nasıl ararım?'],
-      k: ['telefon', 'telefonunuz', 'tel no', 'ararim', 'aramak', 'arayabilirim', 'santral', 'sabit hat'],
+      k: ['numaraniz kac', 'telefon', 'telefonunuz', 'tel no', 'ararim', 'aramak', 'arayabilirim', 'santral', 'sabit hat'],
       v: function (D) {
         return vary('telefon', [
           'Telefonumuz: ' + telDisp(D.tel1) + (D.tel2 ? '\nİkinci hat: ' + telDisp(D.tel2) : '') + '\n\n' + hoursText(D),
@@ -519,7 +524,7 @@
       news: 3,
       acts: function () { return [{ t: 'Tüm haberler', go: 'haberler', kind: 'ghost' }]; } },
 
-    { id: 'sorun', gen: 1, sec: 'Çalışma hayatı', label: 'Sorunum var / acil', wa: 'yaşadığım bir sorun', ex: ['Bir sorunum var', 'Şikayetim var', 'Acil yardım lazım', 'Hakkımı yediler'],
+    { id: 'sorun', gen: 1, sec: 'Çalışma hayatı', label: 'Sorunum var / acil', wa: 'yaşadığım bir sorun', ex: ['Ne yapmalıyım?', 'Acil yardım lazım'],
       k: ['sorunum var', 'bir sorunum', 'sorun yasiyorum', 'sorun yasadim', 'problemim var', 'sikayetim var', 'sikayet', 'sikayetciyim', 'magdurum', 'magdur', 'acil$', 'acil yardim', 'yardim edin', 'yardim lazim', 'hakkimi yedi', 'haksizlik', 'haksizliga', 'ne yapmaliyim', 'ne yapmam lazim', 'ne yapacagim', 'zor durumdayim', 'basim dertte', 'onemli bir konu', 'ozel bir konu', 'durumumu anlat', 'derdim var'],
       u: ['Anlıyorum, bu önemli. Sizi sorularla oyalamayalım: durumunuzu WhatsApp\'tan yazın, ilgili arkadaşımız doğrudan sizinle ilgilensin.',
         'Bunu sizinle birebir konuşmak en doğrusu. WhatsApp\'tan kısaca yazın ya da arayın; arkadaşlarımız hemen ilgilensin.',
@@ -552,7 +557,7 @@
       chips: ['Kıdem tazminatı', 'İşe iade'] },
 
     { id: 'cikarma', wa: 'işten çıkarılma', u: ['Geçmiş olsun, yalnız değilsiniz. Haklarınızı birlikte koruyalım: durumunuzu WhatsApp\'tan yazın, uzmanımız doğrudan sizinle ilgilensin. İşe iade için başvuru süresi 1 ay olduğundan erken yazmanız iyi olur.', 'Üzüldüm, geçmiş olsun. Böyle durumlarda atılacak adımlar bellidir ve size yol gösterebiliriz. WhatsApp\'tan kısaca yazın, birebir ilgilenelim. İmzalamanız istenen bir belge varsa önce bize gösterin.'], legal: 1, sec: 'Çalışma hayatı', label: 'İşten çıkarılma', ex: ['İşten çıkarıldım, ne yapmalıyım?', 'Patron beni kovdu', 'Tazminatsız çıkardılar'],
-      k: ['isten cikar', 'isten cikarildim', 'isten atildim', 'isten atti', 'kovuldum', 'kovdu', 'kovdular', 'isime son', 'cikis verdi', 'cikisimi verdi', 'cikis yapti', 'fesih', 'feshedildi', 'cikarildim', 'atildim', 'tazminatsiz', 'kod 29', 'kod29', 'isten cikis'],
+      k: ['isten attilar', 'isten cikardilar', 'isten kovuldum', 'isten atildim', 'isten cikar', 'isten cikarildim', 'isten atildim', 'isten atti', 'kovuldum', 'kovdu', 'kovdular', 'isime son', 'cikis verdi', 'cikisimi verdi', 'cikis yapti', 'fesih', 'feshedildi', 'cikarildim', 'atildim', 'tazminatsiz', 'kod 29', 'kod29', 'isten cikis'],
       v: ['Geçmiş olsun. İlk günlerde yapmanız gerekenler:\n1. Önünüze konan belgeyi okumadan imzalamayın. "İstifa", "ikale" ya da "ibraname" yazıyorsa haklarınızı etkileyebilir\n2. Çıkarılma sebebini yazılı isteyin\n3. e-Devlet\'ten SGK işten çıkış kodunuza bakın\n4. Bordro, mesaj ve banka dökümlerinizi saklayın\n\nHaklarınız neler olabilir?\n• En az 1 yıl çalıştıysanız kıdem tazminatı\n• Süre verilmediyse ihbar tazminatı\n• Kullanmadığınız yıllık izinlerin ücreti\n• 30 ve üzeri işçi varsa ve 6 aydır çalışıyorsanız işe iade\n\nİşe iade için 1 ay içinde arabulucuya başvurmak gerekir. Beklemeden bize ulaşın.',
         'Çok üzüldüm. Böyle durumlarda zaman önemlidir: işe iade için arabulucuya başvuru süresi, bildirimden itibaren 1 aydır. İşsizlik maaşı için de 30 gün içinde İŞKUR\'a başvurmalısınız.\n\nBunların yanında şartlarınız varsa kıdem ve ihbar tazminatı, kullanılmayan izin ücreti ve ödenmemiş mesai alacağınız olabilir.\n\nElinizdeki belgeleri (bildirim, bordro, banka dökümü, mesajlar) saklayın ve hiçbir şey imzalamadan önce bizimle görüşün.'],
       chips: ['Kıdem tazminatı', 'İşe iade', 'Arabulucu nedir?'] },
@@ -594,13 +599,13 @@
       chips: ['Fazla mesai', 'Yıllık izin'] },
 
     { id: 'mesai', legal: 1, sec: 'Çalışma hayatı', label: 'Fazla mesai', ex: ['Fazla mesai ücreti nasıl hesaplanır?', 'Mesai ücretimi alamıyorum'],
-      k: ['fazla mesai', 'fazla calisma', 'mesai ucret', 'mesai parasi', 'mesaiye kal', 'fazla saat', 'ekstra saat', 'mesai odenmiyor', 'mesaimi', 'haftalik 45', '45 saat', 'gece calisma', 'mesai$'],
+      k: ['mesaim odenmiyor', 'mesaimiz odenmiyor', 'mesai odenmiyor', 'mesai vermiyorlar', 'fazla mesai', 'fazla calisma', 'mesai ucret', 'mesai parasi', 'mesaiye kal', 'fazla saat', 'ekstra saat', 'mesai odenmiyor', 'mesaimi', 'haftalik 45', '45 saat', 'gece calisma', 'mesai$'],
       v: ['Haftalık 45 saati aşan çalışma fazla mesaidir.\n• Her saati, normal saat ücretinizin yüzde 50 fazlasıyla ödenir\n• İsterseniz ücret yerine her fazla saat için 1,5 saat serbest zaman alabilirsiniz\n• Bir yılda en fazla 270 saat yapılabilir\n• Fazla mesai için onayınız gerekir\n• Günlük çalışma 11 saati geçemez\n\nDayanak: 4857 sayılı İş Kanunu, madde 41 ve 63.\n\nÖdenmiyorsa giriş-çıkış saatlerinizi tarihleriyle yazın; mesaj, vardiya listesi ve servis kaydı gibi kanıtları saklayın.',
         'Kanuna göre haftada 45 saatin üzerindeki çalışma fazla mesaidir ve her saati yüzde 50 zamlı ödenir (4857 sayılı Kanun, madde 41).\n\nÖrnek: bir hafta 50 saat çalıştıysanız 5 saat fazla mesainiz vardır ve bu 5 saat, 7,5 saatlik ücret olarak hesaplanır.\n\nBordronuzu imzalamadan önce mesai satırına bakın. Yaptığınız mesai eksik görünüyorsa itirazınızı yazılı yapmanız önemlidir. Geriye dönük alacaklarda zamanaşımı 5 yıldır.'],
       chips: ['Maaşım ödenmiyor', 'Yıllık izin'] },
 
     { id: 'maas', wa: 'ücretimin ödenmemesi', u: ['Emeğinizin karşılığını zamanında almak hakkınız ve kanun bu konuda sizin yanınızda. Durumunuzu WhatsApp\'tan iletin, uzmanımız ne yapılabileceğini size anlatsın.', 'Geçmiş olsun, bunun çözüm yolları var. WhatsApp\'tan yazın, arkadaşlarımız sizinle doğrudan ilgilensin. Bordro ve banka dökümlerinizi hazır tutarsanız daha hızlı ilerleriz.'], legal: 1, sec: 'Çalışma hayatı', label: 'Maaş ödenmemesi', ex: ['Maaşım ödenmiyor, ne yapayım?', 'Maaşlar geç yatıyor'],
-      k: ['maaslar gec', 'maas gec', 'gec yatiyor', 'maaslar yatmadi', 'maas odenmiyor', 'maasim odenmiyor', 'maasimi alamadim', 'maas yatmadi', 'maasim yatmadi', 'maaslar gecik', 'ucretim odenmiyor', 'ucret odenmedi', 'para vermiyor', 'odeme yapmiyor', 'odeme yapilmiyor', 'odemesi yapilmiyor', 'maas odemesi', 'maas gec', 'eksik maas', 'maasim eksik', 'maas$', 'maasim$'],
+      k: ['maasimi vermiyor', 'maasimi vermiyorlar', 'maasimizi vermiyorlar', 'maaslar gec', 'maas gec', 'gec yatiyor', 'maaslar yatmadi', 'maas odenmiyor', 'maasim odenmiyor', 'maasimi alamadim', 'maas yatmadi', 'maasim yatmadi', 'maaslar gecik', 'ucretim odenmiyor', 'ucret odenmedi', 'para vermiyor', 'odeme yapmiyor', 'odeme yapilmiyor', 'odemesi yapilmiyor', 'maas odemesi', 'maas gec', 'eksik maas', 'maasim eksik', 'maas$', 'maasim$'],
       v: ['Ücretiniz en geç ayda bir ödenmelidir. Ödeme gününden itibaren 20 gün geçtiği halde zorlayıcı bir sebep olmadan ödenmezse:\n• İş görmekten kaçınabilirsiniz; bu yüzden işten çıkarılamazsınız (4857 sayılı Kanun, madde 34)\n• Geciken ücret için faiz isteyebilirsiniz\n• Haklı sebeple ayrılıp kıdem tazminatı isteyebilirsiniz (madde 24)\n\nMaaşın bir kısmı elden veriliyor ya da SGK\'ya düşük bildiriliyorsa bu da önemli bir sorundur. Bu adımların sırası önemlidir; atmadan önce mutlaka uzmanımızla görüşün.',
         'Maaşın ödenmemesi ciddi bir konu. Kanun, 20 gün içinde ödenmeyen ücret için işçiye iş görmekten kaçınma hakkı tanır (4857 sayılı Kanun, madde 34). Ayrıca haklı nedenle fesih ve kıdem tazminatı gündeme gelebilir.\n\nŞimdiden yapabilecekleriniz:\n• Banka dökümünüzü ve bordrolarınızı saklayın\n• Hangi ayın eksik olduğunu yazın\n• İşverenle yazışmalarınızı silmeyin\n\nKarar vermeden önce bizi arayın; haklarınızı koruyarak ilerleyelim.'],
       chips: ['Kıdem tazminatı', 'Fazla mesai'] },
@@ -630,7 +635,7 @@
       chips: ['İşten çıkarıldım'] },
 
     { id: 'mobbing', wa: 'işyerinde yaşadığım baskı', u: ["Bunu yaşamak zorunda değilsiniz ve yalnız değilsiniz. Durumunuzu WhatsApp'tan yazın, uzmanımız sizinle gizlilik içinde ilgilensin. Yaşadıklarınızı tarihleriyle not etmeniz işinize yarar.", "Üzüldüm. Bu konuyu sizinle birebir konuşmak en doğrusu. WhatsApp'tan yazın ya da arayın; arkadaşlarımız sizi dinlesin."], legal: 1, sec: 'Çalışma hayatı', label: 'Mobbing ve baskı', ex: ['İşyerinde mobbing görüyorum', 'Amirim baskı yapıyor'],
-      k: ['mobbing', 'psikolojik taciz', 'yildirma', 'hakaret', 'kufur ediyor', 'kufur etti', 'bagiriyor', 'asagiliyor', 'taciz', 'zorbalik', 'kotu davraniyor', 'ayrimcilik yapiyor', 'baski yapiyor', 'baski goruyorum', 'tehdit ediyor'],
+      k: ['baski goruyorum', 'baski yapiyorlar', 'mobink', 'mobbing', 'psikolojik taciz', 'yildirma', 'hakaret', 'kufur ediyor', 'kufur etti', 'bagiriyor', 'asagiliyor', 'taciz', 'zorbalik', 'kotu davraniyor', 'ayrimcilik yapiyor', 'baski yapiyor', 'baski goruyorum', 'tehdit ediyor'],
       v: ['Yalnız değilsiniz. Mobbing; işyerinde bir kişiye tekrar tekrar yapılan baskı, aşağılama, dışlama ya da yıldırmadır. Tek bir tartışmadan farkı, sürekli olmasıdır.\n\nŞimdiden yapabilecekleriniz:\n• Olayları tarih, saat ve yer olarak yazın\n• Mesajları ve e-postaları silmeyin\n• Tanık olan arkadaşlarınızın adını not edin\n• Sağlığınız etkilendiyse doktora gidin, raporu saklayın\n• Şikayetinizi yazılı yapın\n\nİsterseniz ALO 170 hattından da bilgi alabilirsiniz. Ne yapılabileceğini durumunuza göre uzmanımız değerlendirir; bizi arayın.',
         'İşyerinde sistematik baskı, aşağılama ya da yıldırma kabul edilemez. İşveren, işçinin kişiliğini korumak ve bunları önlemekle yükümlüdür (6098 sayılı Türk Borçlar Kanunu, madde 417).\n\nOlayları tarihleriyle yazın, kanıtları saklayın. Ayrılmayı düşünüyorsanız önce konuşalım; haklarınızı koruyan bir yol bulunabilir. Uzmanımız sizi dinler ve yol gösterir.'],
       chips: ['Haklarım neler?'] },
@@ -671,31 +676,31 @@
         'Sigortasız çalıştırmak ya da maaşı düşük göstermek kanuna aykırıdır. Maaşın bir kısmı elden veriliyorsa primleriniz düşük yatar; bu da ileride emekli aylığınızı ve tazminatınızı azaltır.\n\nBanka dökümü, mesajlar, işyeri giriş kaydı ve iş arkadaşlarınızın tanıklığı çalıştığınızı göstermeye yarar; bunları saklayın.\n\nÜcretin gerçek tutardan bildirilmemesi, haklı sebeple ayrılma hakkı da verebilir. Yapılacakları birlikte konuşalım; bizi arayabilirsiniz.'],
       chips: ['Maaşım ödenmiyor', 'Kıdem tazminatı'] },
 
-    { id: 'sendikalhak', lead: 1, sec: 'Sendika ve TİS', label: 'Sendikal haklar', ex: ['Sendikal haklarım neler?', 'Sendika hakkı nedir?', 'Sendikaya üye olmak yasal mı?'],
+    { id: 'sendikalhak', davet: 1, lead: 1, sec: 'Sendika ve TİS', label: 'Sendikal haklar', ex: ['Sendikal haklarım neler?', 'Sendika hakkı nedir?', 'Sendikaya üye olmak yasal mı?'],
       k: ['sendikal hak', 'sendikal haklar', 'sendikal haklarim', 'sendikal haklarimiz', 'sendika hakki', 'sendika haklari', 'sendikali haklari', 'sendikalinin haklari', 'sendikali iscinin haklari', 'uyelik hakki', 'uye olmak yasal mi', 'sendika yasal mi', 'anayasal hak', 'sendika ozgurlugu', 'sendika kanunu', '6356'],
       v: ['Sendikal haklarınız Anayasa ve 6356 sayılı Kanun ile korunur:\n• Dilediğiniz sendikaya izin almadan üye olabilirsiniz (Anayasa, madde 51)\n• Toplu iş sözleşmesinden yararlanırsınız (Anayasa, madde 53)\n• Kanundaki şartlarla greve katılabilirsiniz (Anayasa, madde 54)\n• Sendika faaliyetlerine iş saatleri dışında serbestçe katılabilirsiniz\n• Üyeliğiniz nedeniyle size farklı davranılamaz (6356, madde 25)\n• Sendikanız sizin adınıza hukuki yollara başvurabilir (6356, madde 26)\n\nBu hakları kullanmaya e-Devlet\'ten üye olarak başlayabilirsiniz.',
         'Sendikaya üye olmak, seyahat etmek ya da oy kullanmak gibi anayasal bir haktır. Kimseden izin almanız gerekmez, kimse de sizi üye olmaya ya da olmamaya zorlayamaz (6356 sayılı Kanun, madde 17).\n\nBu hak size şunu sağlar: işverenle tek başınıza değil, arkadaşlarınızla ve sendikanızla birlikte konuşursunuz. Anlaşılan her şey de toplu iş sözleşmesiyle yazılı güvenceye girer.\n\nMerak ettiğiniz bir nokta varsa sorun, açıkça anlatayım.'],
       acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)); }, chips: ['Üye olursam ne kazanırım?', 'İşverenim öğrenir mi?', 'Sendikal güvence nedir?'] },
 
-    { id: 'guven', sec: 'Üyelik', label: 'Çekinenler için', ex: ['Üye olmaya çekiniyorum', 'Üye olursam başıma bir şey gelir mi?', 'Size güvenebilir miyim?'],
+    { id: 'guven', davet: 1, sec: 'Üyelik', label: 'Çekinenler için', ex: ['Üye olmaya çekiniyorum', 'Üye olursam başıma bir şey gelir mi?', 'Size güvenebilir miyim?'],
       k: ['korkuyorum', 'korkuyoruz', 'korkuyorlar', 'cekiniyorum', 'cekiniyoruz', 'cekiniyorlar', 'tedirginim', 'emin degilim', 'kararsizim', 'uye olmaya cekiniyorum', 'uye olmaktan korkuyorum', 'basima is gelir mi', 'basima bir sey gelir mi', 'basim belaya', 'risk var mi', 'riskli mi', 'guvenilir misiniz', 'guvenebilir miyim', 'guvenli mi', 'zarari var mi', 'zarar gorur muyum', 'patronum kizar mi', 'arkadaslarim cekiniyor', 'arkadaslarim korkuyor'],
-      v: ['Bunu düşünmeniz çok doğal. Bilmeniz gerekenler:\n• Üyeliğiniz işvereninize bildirilmez\n• Sendikaya üye olmak anayasal hakkınızdır\n• Kanun, üyeliğiniz nedeniyle size farklı davranılmasını yasaklar\n• Bir sorun yaşarsanız ücretsiz hukuki destek veririz\n• İstediğiniz zaman e-Devlet\'ten ayrılabilirsiniz\n\nKarar vermeden önce arkadaşlarımızla konuşabilirsiniz. Sormak sizi hiçbir şeye bağlamaz.',
-        'Acele etmenize gerek yok; önce sorularınızın cevabını alın. 1946\'dan beri işçilerin yanında olan, Türk-İş üyesi bir sendikayız.\n\nÜyelik tamamen sizin kontrolünüzdedir: başvuruyu siz yaparsınız, işvereninize bildirim gitmez, isterseniz ayrılabilirsiniz. Üye olduğunuzda da yalnız kalmazsınız.\n\nİsterseniz WhatsApp\'tan yazın, arkadaşlarımız aklınıza takılanları birebir cevaplasın.'],
+      v: ['Bunu düşünmeniz çok doğal. Kimse size yüzde yüz garanti veremez, ama bilmeniz gerekenler şunlar:\n• Başvurunuz işvereninize bildirilmez\n• Sendikaya üye olmak anayasal hakkınızdır\n• Kanun, üyeliğiniz nedeniyle size farklı davranılmasını yasaklar\n• Bir sorun yaşarsanız ücretsiz hukuki destek veririz\n• İstediğiniz zaman e-Devlet\'ten ayrılabilirsiniz\n\nKarar vermeden önce arkadaşlarımızla konuşabilirsiniz. Sormak sizi hiçbir şeye bağlamaz.',
+        'Acele etmenize gerek yok; önce sorularınızın cevabını alın. 1946\'dan beri işçilerin yanında olan, Türk-İş üyesi bir sendikayız.\n\nÜyelik tamamen sizin kontrolünüzdedir: başvuruyu siz yaparsınız, işvereninize bildirim gitmez, isterseniz ayrılabilirsiniz. Bir sorun yaşarsanız da yalnız kalmazsınız; hukuki desteğimiz yanınızdadır.\n\nİsterseniz WhatsApp\'tan yazın, arkadaşlarımız aklınıza takılanları birebir cevaplasın.'],
       cta: 'üyelik', chips: ['İşverenim öğrenir mi?', 'Sendikal haklarım neler?', 'Nasıl üye olurum?'] },
 
-    { id: 'uyeolunca', lead: 1, sec: 'Üyelik', label: 'Üye olduktan sonra', ex: ['Üye olduktan sonra ne olacak?', 'Üye olunca ne değişir?'],
-      k: ['uye olduktan sonra', 'uye olunca ne', 'uye olunca ne olacak', 'uye olunca ne degisir', 'uye oldum ne olacak', 'uye oldum simdi', 'uye oldum', 'uyelikten sonra', 'uye olursam ne olur', 'sonrasinda ne olacak'],
+    { id: 'uyeolunca', davet: 1, lead: 1, sec: 'Üyelik', label: 'Üye olduktan sonra', ex: ['Üye olduktan sonra ne olacak?', 'Üye olunca ne değişir?'],
+      k: ['uye olduktan sonra', 'uye olunca ne', 'uye olunca ne olacak', 'uye olunca ne degisir', 'uye oldum ne olacak', 'uye oldum simdi', 'uyelikten sonra', 'uye olursam ne olur', 'sonrasinda ne olacak'],
       v: ['Aramıza katıldığınızda süreç şöyle ilerler:\n1. Başvurunuz sendikamıza ulaşır, en geç 30 gün içinde kesinleşir\n2. İşyerinizde sözleşmemiz varsa ondan yararlanmaya başlarsınız\n3. Sözleşme yoksa, arkadaşlarınız da üye oldukça toplu sözleşme için yetki aşamasına geçilir\n4. Bu sırada hukuki danışmanlık, eğitim ve dayanışma desteğimiz sizinledir\n\nİşinizde günlük olarak değişen bir şey olmaz; arkanızda bir sendika olur.',
         'Üye olduktan sonra çalışmaya aynen devam edersiniz. Farkı şudur: bir sorunuz ya da sorununuz olduğunda danışabileceğiniz bir sendikanız vardır.\n\nİşyerinizde toplu sözleşme varsa üyeliğiniz işverene bildirildikten sonra sözleşmedeki haklar size de uygulanır. Yoksa çoğunluğa birlikte ulaşmak için çalışırız.\n\nBize WhatsApp\'tan işyerinizin adını yazarsanız durumu size özel anlatalım.'],
       acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)); }, chips: ['TİS\'ten nasıl yararlanırım?', 'İşverenim öğrenir mi?'] },
 
-    { id: 'nedenbiz', lead: 1, sec: 'Sendika ve TİS', label: 'Neden bizim sendikamız?', ex: ['Neden sizin sendikanız?', 'Diğer sendikalardan farkınız ne?', 'Neden size üye olayım?'],
+    { id: 'nedenbiz', davet: 1, lead: 1, sec: 'Sendika ve TİS', label: 'Neden bizim sendikamız?', ex: ['Neden sizin sendikanız?', 'Diğer sendikalardan farkınız ne?', 'Neden size üye olayım?'],
       k: ['neden siz', 'neden sizin', 'neden bu sendika', 'neden sizi', 'niye siz', 'neden size', 'farkiniz ne', 'farkiniz', 'diger sendikalar', 'diger sendikalardan', 'baska sendikalardan fark', 'neden dok gemi', 'sendikaniz hakkinda', 'sendikanizi tanit', 'sendikanizi anlat', 'kendinizi tanitin', 'siz kimsiniz'],
       v: ['Bizi tanımanız için birkaç neden:\n• 1946\'da Haliç Tersanesi\'nde kurulduk; 80 yıllık deneyimimiz var\n• Tersane, liman, depo ve antrepo işçilerinin sendikasıyız; işinizi ve sorunlarınızı biliriz\n• Türk-İş ve IndustriALL Global Union üyesiyiz\n• Pek çok işyerinde imzalanmış toplu iş sözleşmemiz var\n• Üyelerimize ücretsiz hukuki danışmanlık ve dava desteği veriyoruz\n\nBizimle konuşun, kararınızı sonra verin.',
         'Biz bu işkolunun sendikasıyız: gemi yapımı, deniz taşımacılığı, ardiye ve antrepoculuk. Vardiyayı, ağır işi, limanı ve depoyu biliriz.\n\n1946\'dan beri işçilerin yanındayız. Sözleşmemiz olan işyerlerini Sözleşmeler sayfasında, yaptıklarımızı Haberler sayfasında açıkça görebilirsiniz. Arvato davasındaki gibi üyelerimizin hakkını mahkemede de savunuyoruz.\n\nTanışmak isterseniz bir mesaj yeter.'],
       acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)); }, chips: ['Hangi işyerlerindesiniz?', 'Arvato davası ne oldu?', 'Üye olursam ne kazanırım?'] },
 
-    { id: 'hukukdestek', lead: 1, sec: 'Sendika ve TİS', label: 'Hukuki destek', ex: ['Hukuki destek veriyor musunuz?', 'Sendika avukatı ücretli mi?'],
+    { id: 'hukukdestek', davet: 1, lead: 1, sec: 'Sendika ve TİS', label: 'Hukuki destek', ex: ['Hukuki destek veriyor musunuz?', 'Sendika avukatı ücretli mi?'],
       k: ['hukuki destek', 'hukuk destegi', 'hukuki yardim', 'hukuki danismanlik', 'avukat destegi', 'sendika avukati', 'avukat ucretli mi', 'ucretsiz avukat', 'dava destegi', 'davami acar misiniz', 'bana avukat', 'destek veriyor musunuz'],
       v: ['Evet. Üyelerimize ücretsiz hukuki danışmanlık ve dava desteği veriyoruz. Örneğin şu konularda bize danışabilirsiniz:\n• İşten çıkarma ve işe iade\n• Kıdem, ihbar, mesai ve ücret alacakları\n• İş kazası\n• Sendika üyeliği nedeniyle yaşanan sorunlar\n• Önünüze konan bir belgeyi imzalayıp imzalamamak\n\nBir sorun çıkmasını beklemenize gerek yok; aklınıza takılanı önceden de sorabilirsiniz.',
         'Üyelerimiz hukuki süreçte yalnız kalmaz: ücretsiz hukuki danışmanlık ve dava desteği sağlıyoruz. Kanun da sendikaya, üyesi adına dava açma ve onu temsil etme yetkisi verir (6356 sayılı Kanun, madde 26).\n\nArvato davası bunun bir örneği. Durumunuzu WhatsApp\'tan kısaca yazın, uzmanımız sizi dinlesin.'],
@@ -707,7 +712,7 @@
         'Sözleşmemiz olan işyerlerinde sorununuzu ilk iletebileceğiniz kişi işyeri temsilcinizdir. Temsilciler, yetkili sendika tarafından işyerinde çalışan üyeler arasından belirlenir ve kanunla korunur (6356 sayılı Kanun, madde 24 ve 27).\n\nToplu sözleşme taslaklarını da temsilcilerimizle birlikte hazırlıyoruz. Temsilcinizin kim olduğunu öğrenmek ya da görev almak isterseniz bizi arayın.'],
       acts: function (D) { return contactActs(D); }, chips: ['TİS nedir?', 'Sendikal haklarım neler?'] },
 
-    { id: 'yetki', sec: 'Sendika ve TİS', label: 'Yetki ve çoğunluk', ex: ['Kaç kişi üye olması lazım?', 'Yetki süreci nasıl işler?', 'Çoğunluk nedir?'],
+    { id: 'yetki', davet: 1, sec: 'Sendika ve TİS', label: 'Yetki ve çoğunluk', ex: ['Kaç kişi üye olması lazım?', 'Yetki süreci nasıl işler?', 'Çoğunluk nedir?'],
       k: ['kac kisi lazim', 'kac kisi uye', 'kac uye lazim', 'kac kisi gerekiyor', 'cogunluk', 'cogunluk lazim', 'yetki', 'yetki sureci', 'yetki tespiti', 'yetki almak', 'yuzde kac', 'yarisi uye', 'yuzde elli', 'baraj'],
       v: ['Toplu iş sözleşmesi yapabilmek için işyerinde çoğunluk gerekir:\n• Tek işyerinde: çalışanların yarıdan fazlası\n• Birden çok işyeri olan işletmede: çalışanların en az yüzde 40\'ı\n\nSayı tamamlanınca Çalışma Bakanlığı\'na yetki için başvurulur, ardından görüşmeler başlar (6356 sayılı Kanun, madde 41 ve 42).\n\nHer üyelik bu hedefe bir adım yaklaştırır; yani sizin üyeliğiniz arkadaşlarınız için de değerlidir.',
         'Örneğin 100 kişinin çalıştığı tek bir işyerinde 51 üye çoğunluğu sağlar. Şirketin birden fazla işyeri varsa bütün işletmede yüzde 40 yeterlidir (6356 sayılı Kanun, madde 41).\n\nBaşlangıçta kaç kişi olduğunuzun önemi yok; pek çok örgütlenme birkaç kişiyle başlar. İşyerinizde kaç kişi çalıştığını yazın, arkadaşlarımız sizinle bir yol haritası çıkarsın.'],
@@ -718,6 +723,111 @@
       v: ['Bu soruyu sormanız çok yerinde. Sendikanın amacı işyerini zora sokmak değil, işçinin hakkını işveren ile masada konuşarak almaktır. Toplu sözleşme iki tarafın da imzaladığı bir anlaşmadır.\n\nTersane, liman, lojistik ve depo alanında pek çok işyeri bizimle toplu iş sözleşmesi imzalamış durumda. Listeyi Sözleşmeler sayfasında kendiniz görebilirsiniz.\n\nİsterseniz kendi işyerinizi bizimle konuşun; sorularınızı açıkça cevaplayalım.',
         'En iyi cevap yapılan işlerdir: imzaladığımız sözleşmeleri, temsilci toplantılarını ve etkinliklerimizi Haberler ve Sözleşmeler sayfalarında görebilirsiniz.\n\nBir sendikayı güçlü yapan üyeleridir. Sözleşme taslaklarını işyeri temsilcilerimizle birlikte hazırlıyoruz; üyelerin sözü bu yolla masaya gelir.\n\nMerak ettiklerinizi doğrudan arkadaşlarımıza da sorabilirsiniz.'],
       acts: function (D) { return [{ t: 'Sözleşmelerimiz', go: 'sozlesmeler', kind: 'ocean' }].concat(contactActs(D).slice(1)); }, chips: ['Hangi işyerlerindesiniz?', 'Üye olursam ne kazanırım?'] },
+
+    { id: 'isyerikontrol', sec: 'İşyerlerimiz', label: 'İşyerimi kontrol et', ex: ['İşyerimi kontrol et', 'Benim işyerimde sendika var mı?', 'Çalıştığım yerde sözleşme var mı?'],
+      k: ['isyerimi kontrol', 'isyerimi kontrol et', 'benim isyerimde sendika var mi', 'benim isyerimde var mi', 'isyerimde sendika var mi', 'isyerimde sozlesme var mi', 'calistigim yerde sozlesme', 'calistigim yerde sendika', 'calistigim yerde var mi', 'isyerim listede mi', 'isyerim var mi'],
+      v: ['Hemen bakayım. İşyerinizin adını yazmanız yeterli.\n\nKendi adınızı yazmanıza gerek yok. Yazdıklarınız kaydedilmez, hiçbir yere gönderilmez.',
+        'Çalıştığınız yerin adını yazın, sözleşmemiz olan işyerleri arasında olup olmadığına bakayım.\n\nAdınızı ya da başka bir kişisel bilgiyi yazmanıza gerek yok; bu sohbet kaydedilmez.'],
+      chips: ['Hangi işyerlerindesiniz?', 'İşyerimde sendika yok'] },
+
+    { id: 'dert', sec: 'Çalışma hayatı', label: 'İşyerimde bir sorunum var', ex: ['İşyerimde bir sorunum var', 'Bir derdim var', 'Şikayetim var'],
+      k: ['derdim var', 'bir derdim', 'derdimi', 'dert$', 'sorunum var', 'bir sorunum var', 'isyerimde bir sorunum', 'isyerimde sorun', 'isyerinde sorun', 'iste sorun', 'sorun yasiyorum', 'sorunlarim var', 'sikayetim var', 'sikayetciyim', 'mutsuzum', 'memnun degilim', 'isimden memnun degilim', 'sikintilar var', 'haksizlik', 'haksizliga ugradim', 'hakkimi yiyorlar', 'hakkimi vermiyorlar'],
+      v: ['Sizi dinliyorum. İşyerinizde sizi en çok ne zorluyor?\n\nAşağıdan birine dokunabilir ya da kendi cümlelerinizle yazabilirsiniz. Bir kişiyle konuşmak isterseniz WhatsApp\'tan doğrudan arkadaşlarımıza ulaşın.',
+        'İyi ki yazdınız. En çok hangi konu canınızı sıkıyor?\n\nBirini seçin, haklarınızı ve sendikanın bu konuda ne yapabileceğini anlatayım. İsterseniz beklemeden WhatsApp\'tan arkadaşlarımıza da yazabilirsiniz.'],
+      acts: function (D) { return contactActs(D); }, chips: ['Ücretim düşük', 'Mesaim ödenmiyor', 'Baskı görüyorum', 'İş güvenliği önlemi alınmıyor', 'Yemek ve servis kötü', 'İşten çıkarılmaktan korkuyorum'] },
+
+    { id: 'zam', davet: 1, sec: 'Çalışma hayatı', label: 'Düşük ücret ve zam', ex: ['Ücretim düşük', 'Zam alamıyoruz', 'Geçinemiyorum'],
+      k: ['ucretim dusuk', 'ucretler dusuk', 'ucretimiz dusuk', 'maasim dusuk', 'maaslar dusuk', 'maasimiz dusuk', 'maasim az', 'maasimiz az', 'maaslar az', 'az maas', 'dusuk maas', 'dusuk ucret', 'zam alamiyoruz', 'zam alamiyorum', 'zam almak', 'zam istiyorum', 'zam istiyoruz', 'zam yapmiyorlar', 'zam yapmadilar', 'zam vermiyorlar', 'zam yok', 'zam gelmedi', 'gecinemiyorum', 'gecinemiyoruz', 'para yetmiyor', 'maas yetmiyor', 'ay sonunu getiremiyorum'],
+      v: ['Emeğinizin karşılığını istemeniz çok doğal. Zam isteğini tek başınıza dile getirmek zordur; cevap da çoğu zaman işverenin kararına kalır.\n\nToplu iş sözleşmesiyle bu değişir:\n• Zam oranı ve zamanı yazılı olur\n• Yol, yemek, ikramiye gibi haklar pazarlığa girer\n• İşveren sözleşmeyi tek başına değiştiremez\n\nBuna giden ilk adım, sizin ve arkadaşlarınızın üye olmasıdır.',
+        'Bunu yaşayan tek kişi siz değilsiniz; aynı işyerinde çalışan arkadaşlarınız da büyük ihtimalle aynı şeyi düşünüyor.\n\nSendika bu isteği bir araya getirir ve işverenle masaya oturur. Sonuç size sözle değil, imzalı bir sözleşmeyle döner. Ne kadar zam alınacağını önceden söyleyemem, ama birlikte istemek tek başına istemekten güçlüdür.'],
+      acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)); }, chips: ['TİS nedir?', 'Kaç kişi üye olması lazım?', 'İşverenim öğrenir mi?'] },
+
+    { id: 'sosyal', davet: 1, sec: 'Çalışma hayatı', label: 'Yemek, servis, ikramiye', ex: ['Yemek ve servis kötü', 'İkramiye almıyoruz', 'Yol parası verilmiyor'],
+      k: ['yemek ve servis', 'yemek kotu', 'yemekler kotu', 'yemekler cok kotu', 'yemek vermiyorlar', 'yemek parasi', 'yemek ucreti', 'servis yok', 'servis kotu', 'servis vermiyorlar', 'servis sorunu', 'ikramiye yok', 'ikramiye almiyoruz', 'ikramiye vermiyorlar', 'ikramiye alamiyoruz', 'yol parasi', 'yol ucreti', 'bayram parasi', 'bayram harcligi', 'erzak', 'yakacak', 'sosyal hak', 'sosyal haklar'],
+      v: ['Yemek, servis, yol, ikramiye ve bayram ödemesi gibi haklar çoğunlukla kanunda yazmaz; işyerindeki anlaşmaya bağlıdır. Bu yüzden toplu iş sözleşmesi burada çok önemlidir.\n\nSözleşmeye yazılan bir sosyal hak artık işverenin iyi niyetine değil, imzaya bağlıdır. İşyerinizde sözleşme varsa haklarınızı öğrenelim; yoksa nasıl başlatılacağını konuşalım.',
+        'Bunlar küçük şeyler değildir; her gün yaşadığınız konulardır. Toplu sözleşme görüşmelerinde ücretin yanında yemek, servis, yol ve ikramiye de masaya gelir.\n\nHangi konunun öncelikli olduğunu işçiler belirler. Üye olduğunuzda sizin sözünüz de bu listeye girer.'],
+      acts: function (D) { return joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)); }, chips: ['İşyerimi kontrol et', 'TİS nedir?'] },
+
+    { id: 'isguvencesi', davet: 1, sec: 'Üyelik', label: 'İşimi kaybetme endişesi', ex: ['İşten çıkarılmaktan korkuyorum', 'Üye olursam işten çıkarırlar diye çekiniyorum', 'İşimi kaybetmek istemiyorum'],
+      k: ['cikarilmaktan korkuyorum', 'isten cikarilmaktan korkuyorum', 'isten cikarilmaktan', 'cikarilma korkusu', 'atilmaktan korkuyorum', 'isten atilmaktan', 'isimi kaybetmek', 'isimi kaybederim', 'isimi kaybetme', 'isimden olurum', 'isimden olmak', 'issiz kalirim', 'issiz kalmaktan', 'cikarirlar diye', 'atarlar diye', 'isten cikarirlar diye', 'isten atarlar diye'],
+      v: ['Bunu düşünmeniz çok doğal; işçilerin üyelikte en sık söylediği çekince budur. Açık konuşayım: kimse size yüzde yüz garanti veremez. Ama elinizde güçlü dayanaklar var:\n• Başvurunuz işvereninize bildirilmez\n• Üyelik nedeniyle işten çıkarmak kanunla yasaktır\n• Çıkarılırsanız sebebi ispatlamak işverene düşer; en az 1 yıllık ücret tutarında sendikal tazminat istenebilir (6356 sayılı Kanun, madde 25)\n• Üyelerimize ücretsiz hukuki destek veririz\n\nSendikasız işçinin böyle bir desteği yoktur. Karar sizin; önce konuşmak isterseniz arkadaşlarımız burada.',
+        'Sizi anlıyorum; evinize ekmek götürdüğünüz iş bu. O yüzden acele ettirmem.\n\nŞunu bilin: kanun sendika üyesini korur ve üyelerimizi mahkemede de yalnız bırakmıyoruz. Arvato davasında, sendikalı oldukları için çıkarılan işçiler için mahkeme sendikal tazminata hükmetti.\n\nHiç sorun çıkmaz diye söz veremem. Ama bir sorun çıkarsa tek başınıza olmazsınız. İsterseniz üye olmadan önce WhatsApp\'tan sorularınızı sorun.'],
+      cta: 'üyelik', chips: ['İşverenim öğrenir mi?', 'Arvato davası ne oldu?', 'Hukuki destek veriyor musunuz?'] },
+
+    { id: 'baskivar', legal: 1, wa: 'üyeliğim nedeniyle gördüğüm baskı', sec: 'Üyelik', label: 'Üyelik nedeniyle baskı', ex: ['Üyelikten çık diyorlar', 'e-Devlet şifremi istiyorlar', 'Sendikalı mısın diye soruyorlar'],
+      k: ['sifremi istiyorlar', 'sifremi istiyor', 'e devlet sifremi istiyorlar', 'edevlet sifremi istiyorlar', 'e devletimi acmami', 'edevletimi acmami', 'e devletimi goster', 'uyelikten cik diyorlar', 'uyelikten cik diyor', 'uyelikten cikmami istiyorlar', 'sendikadan cik diyorlar', 'sendikadan cikmami istiyorlar', 'sendikadan istifa et diyorlar', 'sendikali misin diye', 'sendikaya uye misin diye', 'uye misin diye soruyorlar', 'uye oldugumu ogrendi', 'sendikaya uye oldugumu ogrendi', 'uye oldugum icin baski'],
+      v: ['Önce şunu bilin: yalnız değilsiniz ve bu konuda haklısınız.\n• e-Devlet şifreniz size özeldir; işveren dahil kimseye vermek zorunda değilsiniz\n• Sendika üyesi olup olmadığınızı söylemek zorunda değilsiniz\n• Üyelikten ayrılmanız için size baskı yapılamaz (6356 sayılı Kanun, madde 17 ve 25)\n• Bunun için tehdit kullanmak suçtur (Türk Ceza Kanunu, madde 118)\n\nTartışmaya girmeyin. Kimin, ne zaman, ne söylediğini not edin ve bize yazın.',
+        'Böyle bir durumda sakin kalın; cevap vermek zorunda değilsiniz. \"Bu benim özel bilgim\" demeniz yeterlidir.\n\nÜyelik anayasal hakkınızdır. Kimse sizi üyelikten çıkmaya zorlayamaz, şifrenizi isteyemez. Olanları tarihleriyle not edin, mesaj varsa silmeyin.\n\nWhatsApp\'tan yazın, arkadaşlarımız ne yapılacağını sizinle birlikte belirlesin.'],
+      chips: ['Sendikal güvence nedir?', 'Hukuki destek veriyor musunuz?'] },
+
+    { id: 'sonra', sec: 'Üyelik', label: 'Sonra karar vermek', ex: ['Biraz düşüneyim', 'Sonra bakarım', 'Şu an vaktim yok'],
+      k: ['dusuneyim', 'dusunecegim', 'dusunmem lazim', 'dusunuyorum', 'sonra bakarim', 'sonra bakacagim', 'sonra olurum', 'sonra uye olurum', 'simdi degil', 'simdilik kalsin', 'vaktim yok', 'zamanim yok', 'karar veremedim', 'karar vermedim', 'esime danisayim', 'aileme danisayim'],
+      v: ['Elbette, karar sizin; acele etmenize gerek yok.\n\nHazır olduğunuzda başvuru yaklaşık 1 dakika sürer, ücretsizdir ve telefonunuzdan yapılır. O zamana kadar aklınıza takılan bir şey varsa sorabilirsiniz.',
+        'Tabii, düşünün. Karar vermenizi kolaylaştıracak bir bilgi varsa hemen vereyim: işvereninize bildirim gitmez, başvuru ücretsizdir ve istediğiniz zaman ayrılabilirsiniz.\n\nİsterseniz önce arkadaşlarımızla konuşun; bu sizi hiçbir şeye bağlamaz.'],
+      acts: function (D) { return contactActs(D).slice(1); }, chips: ['Üye olursam ne kazanırım?', 'İşverenim öğrenir mi?', 'Aidat var mı?'] },
+
+    { id: 'gerekyok', davet: 1, sec: 'Üyelik', label: 'İşinden memnun olanlar', ex: ['Patronum iyi, sendikaya gerek var mı?', 'İşimden memnunum'],
+      k: ['patronum iyi', 'patron iyi', 'isverenim iyi', 'isimden memnunum', 'halimden memnunum', 'sendikaya gerek var mi', 'sendikaya ne gerek var', 'sendikaya ihtiyacim yok', 'bir sorunum yok', 'sikayetim yok'],
+      v: ['Bunu duymak güzel, umarım hep böyle gider.\n\nSendika yalnızca sorun olduğunda gerekmez. İyi giden şeyler yazılı bir sözleşmeye girdiğinde yönetici ya da şirket değişse de korunur. Bugün konuşularak verilen bir hak, toplu sözleşmeyle güvenceye kavuşur.',
+        'Ne güzel. İyi bir işyerinde sendika kavga demek değildir; iki tarafın da imzaladığı açık kurallar demektir.\n\nÜyelik ayrıca size ücretsiz hukuki danışmanlık, eğitim ve dayanışma sağlar. İhtiyaç duymadan önce üye olmak, ihtiyaç anında yalnız kalmamaktır.'],
+      chips: ['Üye olursam ne kazanırım?', 'TİS nedir?'] },
+
+    { id: 'yeniisci', davet: 1, sec: 'Üyelik', label: 'Yeni işe başlayanlar', ex: ['Yeni işe başladım, üye olabilir miyim?', 'Deneme süresindeyim, üye olabilir miyim?'],
+      k: ['yeni ise basladim', 'yeni basladim', 'ise yeni basladim', 'yeni ise girdim', 'ise yeni girdim', 'yeni girdim', 'deneme suresindeyim uye', 'deneme suresinde uye', 'kac ay calismam lazim', 'uye olmak icin kac ay', 'ilk gunden uye'],
+      v: ['Yeni işiniz hayırlı olsun. Evet, üye olabilirsiniz; bunun için belli bir süre çalışmış olmanız gerekmez. Sigortanız başladıktan sonra e-Devlet\'ten başvurabilirsiniz.\n\nDeneme süresinde de başvurunuz işvereninize bildirilmez. İşyerinizde sözleşmemiz varsa erken üye olmanız sizin yararınızadır.',
+        'Hayırlı olsun. Üyelik için kıdem şartı yoktur; işe yeni başlayan bir işçi de üye olabilir.\n\nAdım adım gidelim: işyerinizin adını yazarsanız sözleşmemiz olup olmadığına bakayım, sonra e-Devlet\'ten başvurunuzu yaparsınız.'],
+      acts: joinActs, chips: ['İşyerimi kontrol et', 'Deneme süresi ne kadar?'] },
+
+    { id: 'calismasekli', davet: 1, sec: 'Üyelik', label: 'Part-time, sözleşmeli, emekli', ex: ['Part-time çalışıyorum, üye olabilir miyim?', 'Emekliyim ama çalışıyorum', 'Ofiste çalışıyorum, üye olabilir miyim?'],
+      k: ['part time', 'parttime', 'yari zamanli', 'sozlesmeli calisiyorum', 'sozlesmeliyim', 'belirli sureli', 'gecici isci', 'mevsimlik', 'emekliyim', 'emekli calisan', 'emekli olup', 'stajyer', 'stajyerim', 'cirak', 'ofiste calisiyorum', 'ofis calisani', 'beyaz yaka', 'beyaz yakali', 'muhendisim', 'idari personel', 'buro personeli', 'yoneticiyim', 'sefim uye', 'formenim', 'ustabasiyim'],
+      v: ['İş sözleşmesiyle çalışan işçiler, çalışma şekli ne olursa olsun üye olabilir:\n• Tam zamanlı ya da part-time\n• Belirli ya da belirsiz süreli sözleşmeli\n• Üretimde, depoda ya da ofiste çalışan\n• Emekli olup çalışmaya devam eden\n\nÖnemli olan işyerinizin bizim işkolumuzda olmasıdır. İşletmenin bütününü yöneten işveren vekilleri üye olamaz. Stajyer ve çırakların durumu farklıdır; bize sorun.',
+        'Evet, part-time, sözleşmeli ya da ofiste çalışıyor olmanız üyeliğe engel değildir. Emekli olup sigortalı çalışmaya devam ediyorsanız siz de üye olabilirsiniz.\n\nBakmanız gereken tek şey işkolunuzdur; e-Devlet üyelik sayfası bunu size gösterir. Stajyer ya da çıraksanız durumunuzu arkadaşlarımıza sorun.'],
+      acts: joinActs, chips: ['İşyerimi kontrol et', 'Aidat var mı?'] },
+
+    { id: 'takildim', sec: 'Üyelik', label: 'Başvuruda takılanlar', ex: ['Başvuruda takıldım', 'Üye olamadım', 'Sendikanızı bulamadım'],
+      k: ['takildim', 'basvuruda takildim', 'uye olamadim', 'uye olamiyorum', 'basvuramadim', 'basvuramiyorum', 'yapamadim', 'yapamiyorum', 'beceremedim', 'hata veriyor', 'hata aliyorum', 'sendikanizi bulamadim', 'sendikanizi bulamiyorum', 'sendikayi bulamadim', 'sendika cikmiyor', 'sendikaniz cikmiyor', 'sayfa acilmiyor', 'onaylanmiyor'],
+      v: ['Sorun değil, birlikte çözelim. Hangi adımda takıldınız? Aşağıdan seçebilirsiniz.\n\nEkran görüntüsünü WhatsApp\'tan gönderirseniz arkadaşlarımız size adım adım yol gösterir. Görüntüde kimlik numaranız ya da şifreniz görünüyorsa üzerini kapatın.',
+        'Bu sık yaşanır, hallederiz. En çok takılınan yerler: e-Devlet şifresi, işkolunun farklı görünmesi ve listede sendikayı bulmak.\n\nAşağıdan size uyanı seçin ya da bizi arayın, telefonda birlikte yapalım.'],
+      acts: function (D) { return contactActs(D).concat([{ t: 'Videolu anlatım', href: D.video, kind: 'ocean', ext: true }]); }, chips: ['e-Devlet şifrem yok', 'İşkolum farklı çıkıyor', 'Üyelik adımlarını yaz'] },
+
+    { id: 'uyeoldum', sec: 'Üyelik', label: 'Üye oldum', ex: ['Üye oldum', 'Başvurumu yaptım'],
+      k: ['uye oldum', 'ben de uye oldum', 'zaten uyeyim', 'uyeyim ben', 'ben uyeyim', 'basvurumu yaptim', 'basvuruyu yaptim', 'uyeligimi yaptim', 'uyelik tamam', 'uyeligim tamam', 'uyelik islemini yaptim'],
+      v: ['Aramıza hoş geldiniz. Güzel bir adım attınız; bundan sonra bir sorunuz olduğunda arkanızda sendikanız var.\n\nBaşvurunuzu e-Devlet\'ten takip edebilirsiniz. Birlikte ne kadar çok olursak sözümüz o kadar güçlü olur; isterseniz üyelik bağlantısını güvendiğiniz bir iş arkadaşınıza gönderin.',
+        'Hoş geldiniz, sizinle daha güçlüyüz. Sendika 30 gün içinde reddetmezse üyeliğiniz kabul edilmiş sayılır; ayrıca bir işlem yapmanız gerekmez.\n\nİşyerinizde konuşmak isteyen arkadaşlarınız varsa üyelik bağlantısını onlarla paylaşabilirsiniz.'],
+      acts: function (D) { return [paylasAct()].concat(contactActs(D).slice(1)); }, chips: ['Üye olduktan sonra ne olacak?', 'İşyeri temsilcisi ne yapar?'] },
+
+    { id: 'arkadas', sec: 'Üyelik', label: 'Arkadaşlarıma nasıl anlatırım?', ex: ['Arkadaşlarıma nasıl anlatırım?', 'İşyerinde tek başımayım', 'Arkadaşlarım üye değil'],
+      k: ['arkadasima nasil anlat', 'arkadaslarima nasil anlat', 'arkadaslarima anlat', 'arkadaslarimi ikna', 'arkadaslarimi nasil', 'arkadasimi uye', 'arkadaslarimi uye', 'arkadaslarim uye degil', 'arkadaslarim da uye olmak', 'kimse uye degil', 'tek basimayim', 'tek basima', 'yalnizim', 'yalniz kaldim', 'linki gonder', 'baglantiyi gonder', 'arkadasima gonder'],
+      v: ['Tek başınıza değilsiniz; pek çok işyerinde bu iş bir kişinin konuşmaya başlamasıyla başlar. Şunlar yardımcı olur:\n• Güvendiğiniz bir iki arkadaşınızla, iş dışında konuşun\n• Önce dinleyin: onu en çok ne zorluyor?\n• Birlikte ne değişebileceğini anlatın\n• Üyeliğin işverene bildirilmediğini söyleyin\n• Kimseye baskı yapmayın, karar herkesin kendisinindir\n\nİsterseniz bağlantıyı gönderin ya da bizi arayın, arkadaşlarımız sizinle birlikte anlatsın.',
+        'En iyi yol uzun uzun anlatmak değil, sormaktır: \"Sence burada en çok ne değişmeli?\" Çoğu arkadaşınızın aynı şeyleri söylediğini göreceksiniz.\n\nSonra birlikte bir adım atın. Aşağıdan üyelik bağlantısını paylaşabilir ya da işyerinizi bize yazabilirsiniz; nasıl ilerleyeceğinizi birlikte planlayalım.'],
+      acts: function (D) { return [paylasAct()].concat(contactActs(D).slice(1)); }, chips: ['İşyerimde sendika yok', 'Kaç kişi üye olması lazım?'] },
+
+    { id: 'kutlama', small: 1, sec: 'Sohbet', label: 'Kutlama ve iyi dilek', ex: ['İyi bayramlar', 'Mutlu yıllar', 'Hayırlı cumalar'],
+      k: ['iyi bayramlar', 'bayraminiz kutlu', 'bayramin kutlu', 'bayraminiz mubarek', 'mutlu yillar', 'iyi yillar', 'yeni yiliniz kutlu', 'yeni yilin kutlu', 'hayirli cumalar', 'hayirli kandiller', 'kandiliniz mubarek', 'hayirli ramazanlar', 'hayirli iftarlar', 'iyi seneler', 'iyi hafta sonlari', 'iyi haftalar', 'iyi tatiller', '1 mayis kutlu'],
+      v: ['Çok teşekkür ederim, size ve sevdiklerinize de güzel günler dilerim.', 'Teşekkürler, sizin için de hayırlı olsun. Ailenizle birlikte sağlıklı günler dilerim.', 'Sağ olun, aynı dileklerle. Gönlünüzce geçsin.'] },
+
+    { id: 'ozur', small: 1, sec: 'Sohbet', label: 'Özür', ex: ['Kusura bakma', 'Özür dilerim', 'Yanlış yazdım'],
+      k: ['kusura bakma', 'kusura bakmayin', 'ozur dilerim', 'pardon', 'yanlis yazdim', 'yanlislikla'],
+      v: ['Hiç önemli değil, buyurun.', 'Rica ederim, olur böyle şeyler. Devam edelim.', 'Sorun yok. Nasıl isterseniz öyle yazın, anlamaya çalışırım.'] },
+
+    { id: 'memnun', small: 1, sec: 'Sohbet', label: 'Tanışma', ex: ['Memnun oldum', 'Tanıştığımıza memnun oldum'],
+      k: ['memnun oldum', 'tanistigimiza memnun', 'tanisalim', 'memnun olduk'],
+      v: ['Ben de memnun oldum. Buyurun, sizi dinliyorum.', 'Ne güzel, ben de memnun oldum.'] },
+
+    { id: 'laf', small: 1, sec: 'Sohbet', label: 'Havadan sudan', ex: ['Canım sıkılıyor', 'Biraz sohbet edelim', 'Bir fıkra anlat'],
+      k: ['canim sikiliyor', 'canim sikildi', 'sohbet edelim', 'biraz konusalim', 'konusalim mi', 'laflayalim', 'fikra anlat', 'saka yap', 'bana bir sey anlat', 'sikildim'],
+      v: ['Fıkra konusunda pek iddialı değilim ama iki çift laf ederiz. Sizin işler nasıl gidiyor?', 'Olur, konuşalım. Hangi işte çalışıyorsunuz; tersane mi, liman mı, depo mu?', 'Buradayım. Bugün işte gününüz nasıl geçti?'] },
+
+    { id: 'yorgun', small: 1, sec: 'Sohbet', label: 'Yorgunluk', ex: ['Çok yorgunum', 'Bugün çok yorulduk'],
+      k: ['yorgunum', 'cok yorgunum', 'yoruldum', 'yorulduk', 'cok yorulduk', 'uykusuzum', 'vardiyadan ciktim'],
+      v: ['Emeğinize sağlık. Umarım biraz dinlenme fırsatı bulursunuz.', 'Kolay değil, elinize emeğinize sağlık. Dinlenmek en doğal hakkınız.', 'Ağır iş, biliyoruz. Kendinize dikkat edin.'],
+      chips: ['Mola hakkım kaç dakika?', 'Hafta tatili'] },
+
+    { id: 'isim', sec: 'Sohbet', label: 'Çalıştığı yeri söyleyen', ex: ['Tersanede çalışıyorum', 'Depoda çalışıyorum', 'Limanda çalışıyorum'],
+      k: ['tersanede calisiyorum', 'tersane iscisiyim', 'depoda calisiyorum', 'depo iscisiyim', 'antrepoda calisiyorum', 'limanda calisiyorum', 'liman iscisiyim', 'lojistikte calisiyorum', 'kaynakciyim', 'forklift', 'forkliftciyim', 'vinc operatoru', 'operatorum', 'tasaron iscisiyim', 'denizciyim'],
+      v: ['Emeğinize sağlık; o zaman tam yerindesiniz. Biz tersane, liman, depo ve antrepo işçilerinin sendikasıyız.\n\nİşyerinizin adını yazarsanız sözleşmemiz olup olmadığına bakayım. Sizi zorlayan bir konu varsa onu da konuşabiliriz.',
+        'Ne iyi, sizin gibi çalışanların sendikasıyız. Kolay gelsin.\n\nÜye olabilirsiniz; başvuru e-Devlet\'ten ve ücretsiz. İsterseniz önce işyerinize bakalım, adını yazmanız yeterli.'],
+      chips: ['İşyerimi kontrol et', 'Nasıl üye olurum?', 'İşyerimde bir sorunum var'] },
 
     { id: 'asgari', sec: 'Bilmediği konular', label: 'Asgari ücret, zam tutarları', ex: ['Asgari ücret ne kadar?', 'Bu yıl zam oranı ne?', 'İkramiye ne kadar?'],
       k: ['asgari ucret', 'asgari', 'zam orani', 'zam ne kadar', 'ne kadar zam', 'zam alacak miyiz', 'zam$', 'maas ne kadar', 'kac para maas', 'ucretler ne kadar', 'bayram parasi', 'ikramiye ne kadar', 'yakacak'],
@@ -748,7 +858,7 @@
   var BAD = prepAll(['aptal', 'salak', 'gerizekali', 'siktir', 'amk', 'aq$', 'mk$', 'orospu', 'pic$', 'yavsak', 'serefsiz', 'salaksin', 'aptalsin', 'ise yaramazsin', 'ise yaramiyorsun', 'mal misin']);
   var YES = prepAll(['evet', 'olur', 'tamam', 'tabi', 'tabii', 'isterim', 'goster', 'gonder', 'aynen', 'hadi', 'ok$', 'okey', 'lutfen']);
   var NO = prepAll(['hayir', 'yok$', 'gerek yok', 'istemem', 'istemiyorum', 'sonra', 'baska yok', 'yok sagol', 'yok tesekkur']);
-  var NO_EXC = prepAll(['sendika yok', 'sifrem yok', 'sifre yok', 'isyerim yok', 'iskolum yok']);
+  var NO_EXC = prepAll(['hayirli', 'sendika yok', 'sifrem yok', 'sifre yok', 'isyerim yok', 'iskolum yok']);
   var FOLLOW = prepAll(['anlamadim', 'anlamadik', 'tekrar anlat', 'daha basit', 'daha sade', 'aciklar misin', 'aciklayabilir misin', 'acar misin', 'detay', 'detayli', 'biraz daha', 'daha fazla', 'nasil yani', 'ne demek o', 'ornek ver', 'bir daha anlat']);
   var CO_CUE = prepAll(['calisiyorum', 'calisiyoruz', 'calistigim', 'var mi', 'varmi', 'var misiniz', 'orgutlu', 'sozlesme', 'tis', 'sendika', 'sendikali', 'uye', 'isyeri', 'isyerim', 'firma', 'firmasi', 'sirket', 'sirketi', 'fabrika', 'tersane', 'liman', 'depo', 'antrepo', 'kapsam', 'listede']);
   var CO_STEMS = ['tersane', 'shipyard', 'marine', 'denizcil', 'lojistik', 'yacht', 'gemi', 'liman', 'depo', 'antrepo', 'istanbul', 'tuzla', 'yalova', 'kilavuz', 'kuzey', 'park'];
@@ -800,8 +910,8 @@
     return out;
   }
 
-  var ctx = { last: null, lastTopic: null, miss: 0, offer: null, detail: null, turn: 0, closer: 0 };
-  function reset() { ctx.last = null; ctx.lastTopic = null; ctx.miss = 0; ctx.offer = null; ctx.detail = null; ctx.turn = 0; ctx.closer = 0; lastV = {}; }
+  var ctx = { last: null, lastTopic: null, miss: 0, offer: null, detail: null, turn: 0, davet: 0, davetT: 0, bekle: 0 };
+  function reset() { ctx.last = null; ctx.lastTopic = null; ctx.miss = 0; ctx.offer = null; ctx.detail = null; ctx.turn = 0; ctx.davet = 0; ctx.davetT = 0; ctx.bekle = 0; lastV = {}; }
   var DETAIL = prepAll(['genel bilgi', 'bilgi ver', 'haklarimi anlat', 'kanun ne diyor', 'maddeleri', 'once bilgi']);
   function waText(lbl) { return !lbl || lbl === 'bir konu' ? 'Merhaba, bir konuda görüşmek istiyorum.' : 'Merhaba, ' + lbl + ' hakkında görüşmek istiyorum.'; }
   function ctaFor(D, lbl) {
@@ -884,7 +994,7 @@
     return D.news.filter(function (h) { return tutar(fold(h.title + ' ' + (h.desc || '')).split(' '), T) === 1; }).slice(0, n)
       .map(function (h) { return { id: h.id, title: h.title, date: h.date }; });
   }
-  function decideOne(q, D, noLead) {
+  function karar(q, D, noLead) {
     var text = fold(q), W = text ? text.split(' ') : [];
     if (!text) return null;
     var bt = bestTopic(W, text), best = bt.t, bs = bt.s, strong = best && bs >= 4;
@@ -910,7 +1020,7 @@
     }
 
     var cos = (W.length <= 3 || has(W, text, CO_CUE)) ? findCompanies(D, W, text) : [];
-    if (cos.length && (!strong || bs < 9 || /^(isyerleri|orgutlenme|kimuye|tis|tisyararlan|uyelik|sendika)$/.test(best.id))) {
+    if (cos.length && (!strong || bs < 9 || /^(isim|isyerleri|orgutlenme|kimuye|tis|tisyararlan|uyelik|sendika)$/.test(best.id))) {
       var hb = cos.length === 1 ? haberBul(D, fold(cos[0]).split(' ').filter(function (w) { return !coGeneric(w); }), 2) : [];
       if (cos.length === 1) return A('isyeri', vary('isyeri1', S.isyeri1(cos[0])), { news: hb.length ? hb : null, tail: hb.length ? 'Bu işyeriyle ilgili haberlerimiz:' : '', acts: joinActs(D).slice(0, 1).concat(contactActs(D).slice(0, 1)), chips: ['TİS nedir?', 'Hangi işyerlerindesiniz?'] });
       return A('isyeri', 'Yazdıklarınızdan şu işyerlerini tanıdım; hepsi sözleşme listemizde:\n' + cos.map(function (n) { return '• ' + n; }).join('\n'), { acts: [{ t: 'Tüm listeyi gör', go: 'sozlesmeler', kind: 'ghost' }], chips: ['Nasıl üye olurum?'] });
@@ -918,6 +1028,7 @@
     if (ctx.detail && W.length <= 4 && (has(W, text, DETAIL) || has(W, text, YES)) && (!strong || best.gen || best.id === ctx.detail)) {
       return build(TOPIC(ctx.detail), D, W, text, true);
     }
+    if (strong && best.id === 'isim' && W.length > 3) best = TOPIC('kimuye');
     if (strong && best.u) return urgent(best, D);
     if (strong && best.id === 'haberler') {
       var ht = anlamli(text), hs = haberBul(D, ht, 4);
@@ -927,12 +1038,120 @@
     if (W.length >= 3 && has(W, text, CO_CUE) && /(var mi|varmi|var misiniz|orgutlu|sozlesme|tis|sendika|listede)/.test(text)) {
       return A('isyeriyok', vary('isyeriyok', S.isyeriyok), { acts: [{ t: 'Tüm listeyi gör', go: 'sozlesmeler', kind: 'ghost' }].concat(contactActs(D)), chips: ['İşyerimde sendika yok', 'Hangi işyerlerindesiniz?'] });
     }
+    if (ctx.bekle === ctx.turn && !strong && W.length <= 5 && !has(W, text, YES) && !has(W, text, NO)) {
+      return A('isyeriyok', vary('isyeriyok', S.isyeriyok), { acts: joinActs(D).slice(0, 1).concat(contactActs(D).slice(1)), chips: ['İşyerimde sendika yok', 'Hangi işyerlerindesiniz?'] });
+    }
     if (W.length >= 14) return A('uzun', vary('uzun', ['Anlattıklarınız önemli. Bunu buradan çözmeye çalışmak yerine doğrudan ilgili arkadaşımıza iletin; WhatsApp\'tan yazarsanız sizinle birebir ilgilenirler.', 'Yazdıklarınızı okudum; bu konu birebir ilgilenilmeyi hak ediyor. WhatsApp\'tan aynı şekilde yazın, arkadaşlarımız size dönüş yapsın.']), { cta: ctaFor(D, 'bir konu') });
     if (W.length <= 2 && has(W, text, YES)) return A('tamam', vary('tamam', S.tamam), { chips: ['Nasıl üye olurum?', 'Haklarım neler?', 'Size nasıl ulaşırım?'] });
     return null;
   }
 
-  function fallback(D) {
+  var UNLU = /[aeiou]/, EKLER = /^(?:lar|ler|lari|leri|im|um|m|in|un|n|i|u|si|su|yi|yu|a|e|ya|ye|na|ne|ni|nu|da|de|ta|te|dan|den|tan|ten|nda|nde|ndan|nden|la|le|yla|yle|nin|nun|imiz|umuz|miz|muz|iniz|unuz|niz|nuz|siniz|sunuz|yiz|yuz|iz|uz|yim|yum|sin|sun|li|lu|siz|suz|lik|luk|ligi|lugu|ci|cu|ki|dir|dur|tir|tur|ca|ce|digi|dugu|tigi|tugu|digim|dugum|tigim|tugum|mak|mek|ma|me|acak|ecek|acagim|ecegim|iyor|uyor|yor|an|en|ip|up|mis|mus|ti|di|tu|du|mali|meli|ir|ur|ar|er|maz|mez|sa|se|inca|ince)+$/;
+  var EKSOZ = 'yasinda numarami numaram baska zaman isyerlerini yararsin bulamiyorum birakayim yararlanirim kuruldu nedir nasil neden kac nerede nereden nereye kimdir hangi hangisi var yok misiniz musunuz miyim muyum yapilir yapacagim yapayim yapmaliyim istiyorum istiyoruz istiyorlar ediyorum ediyorlar oluyor olur olurum olurdu olacak olacagim olmak olmaz verir veriyor vermiyor vermiyorlar verilir verilmiyor aliyor alirim alabilir alabilirim alamadim alamiyorum calisiyorum calisiyoruz calisan calisma ogrenebilir hakkinda bilgi bilgi almak hesaplanir hesaplama suresi sureleri sartlari sart gun gunu hafta ay yil saat dakika zaman para ucret ucreti odenmiyor odenmedi odemiyor odemiyorlar yatmadi yatmiyor yapilmamis yapmiyor yapiyorlar attilar attiler cikardilar cikarildim cikarildi cikmak cikarma kovuldum atildim gecirdim oldum yerlerindesiniz isyerlerindesiniz numaraniz numarasi adresiniz sendika sendikaya sendikadan sendikasi uyelik uyelikten uyeligi maas maasim maasimi izin izni iznim grev mesai kidem ihbar tazminat tazminati kaza kazasi destek destegi mahkeme avukat bana beni bize sizi sizin bizim bizi ben biz siz merhaba selam tesekkurler lutfen tamam evet hayir simdi sonra once gibi icin kadar ama fakat cunku daha cok cok az hic herkes kimse sey seyler bir iki uc dort bes';
+  var KISA = { bisey: 'bir sey', bisi: 'bir sey', birsey: 'bir sey', bsey: 'bir sey', napicam: 'ne yapacagim', napcam: 'ne yapacagim', napayim: 'ne yapayim', napmaliyim: 'ne yapmaliyim', napmam: 'ne yapmam', nolur: 'ne olur', noldu: 'ne oldu', nolcak: 'ne olacak', nolacak: 'ne olacak', dakka: 'dakika', dk: 'dakika', nerde: 'nerede', nerden: 'nereden', bi: 'bir', mobink: 'mobbing', mobing: 'mobbing', mesay: 'mesai', sndka: 'sendika', snd: 'sendika', nsl: 'nasil', whatsap: 'whatsapp', watsap: 'whatsapp', vatsap: 'whatsapp', telfon: 'telefon', nail: 'nasil', nasi: 'nasil', nden: 'neden', sendkia: 'sendika' };
+  var KORU = {}; 'bile yer ayni oldugunu oldugu alan bazi bin kisa sure pek buna oyun beri surekli gorev tarih hazir takim harika nisan agir ifade resim sanat adim ders olay toplam sarki etme alip deger kullanilan yayin baba bilim genis haziran olma olmali ekim kara olmadigini tatli asil site osmanli tespit edip hasta basbakan dogu gelip musluman olduguna aydin disi ihtiyaci deli gucu sert ornegin gelin ismi asiri hasan park parca ogretim oldugundan olmadigi terk olamaz sari yan alman kismi yerli bagimsiz insa alarak kis ogretmen bilinen sunu koruma yapilmis almanya asik dahi haydi hepimiz ihtiyac arac iran yaptik yaparak sampiyon gurur karanlik tarihli cumhurbaskanligi hani kafa olacagini anayasa surece uretim alma degisik kayip seri zeki gelince kaya olmayacak osman evli cevre arap baglanti dile onur ordu oglum saha vakti akil esit sinir anlasma ilac anlam gul kati kedi lise olmuyor pasa sevdigim adil evin resmen yayinlanan dusunce ekmek olasi atan gercegi duzgun emir etki misir nesil bayrak dost koyu oldugunda hoca suru cekici vergi olen agri cami eser hastalik kimyasal dusun gezi karadeniz konuk haci sakarya verdik onem denilen degisiklik gelismis hazirlik kaptan kismini meydan selim surpriz yasak anlamak gunduz kuru banka eren fikri gelmek oldugun forma inan islem kursun yarali cirkin bayragi kurtulus moda problem acan oldugunuz yargi yemegi hepiniz kural sivi cekip direk duvar sinirli uretilen analiz ayakkabi gelistirme konser sevdigi geregi istegi manisa muhendislik olmek bilmiyor deri derim hukum italyan iskence yaris sor sunucu tasi yakit yara yedek burak dusunmek kadir olacagi oldugunun degisen hastane hazirlanan iman isletim masaj tehlike omur arayip acilis bildigim fen hadis kaldik kapak kurum kusursuz serisi sevdigini tadi uzman yapildigi ornegi alakali anlama anlamli isletme kol kisminda melek satan ozgu degisikligi degisim hatay hikmet masa mesafe sevimli yayimlanan acip beden ilerleyen sarisin sorusturma yanit yonetmen isigi akin guler ilgisi inci surec yonetici cekim alcak gerci secilen sinirsiz catisma ozgun basladik ihtiyaciniz yaprak batman hayran karin kole nadir tarif toplama yerlesim dusunen italya kaba nice gogus icten kalbini mil tim sarj aclik kalbim kanali sirin burun gelisim hirsizlik kurtulmak olgun olmamis yarisma yuzme sahit acin bilinmeyen dedik esir ilhan kurucu maksimum verilmis baglantili gri ihsan ilahi kader kutu tanik toplanan ureten ayin belirgin feda link meydani sevdigin veli etkinligi etmiyorum haberdar olanak yaratici onlemek seref bahcesi bicak dusunur gelisen kampanya ozan savunan cikarilan anlamsiz anlik delil elle faruk kaybettik koku oldugunuzu savci obur atma dusunme gelistirilen hazirladigi kismen olacagina olduren ozet amin anliyorum aksiyon almanca bank begeni bildigimiz gorevli isleme koru nehir noel secilmis topla anlasilan bicim cemil erkan kaybetmis men sirt tanismak oldurmek dovus ilerleme kanit karaman katli psikoloji satilik uyar yapacagi cogunlugu benzeyen inanmak kaplan kapsayan kaynakli mermi mevsim yarattigi oncu sarkici alici bilisim dede demet fare konut olmadigina takibi yapacagini sukru akar bahane bilge erdal kapli oran papa post yaratan akim bagimsizlik belirlemek dinleme kurus muhendis olmadigindan yayincilik ciktik acma belirlenen bilemiyorum degerlendirme kalbin okur etmeyen fikrini kapat otur yasagi yeme ogretmenlik almaz baglayan dustugu edeyim ilaci kurgu kurma osmaniye sabir sorma soylenen yagi oldurulen bagi basak etmeli izliyor kapagi kasa olmamali susan yatay yerle ayar dusunup gecit goruldugu istek katar kagidi meral okan olmamak ulan ulus cinli cinar safak belirtilen gelistirmek guce ihtiyacin kemer kurali kisminin toplamak yaratmak sise bagimli farz hazirlanmis kapatmak karaca koylu limon olasiligi yak yaramaz alanya almiyor beyni cadi satilan sevdigimi anliyor birazcik birakarak dusundugum inanan kana kaybolan ozluyorum oglen ogrendik balkan dusunmuyorum inanmiyorum irade kalbimi kazi kola topcu yasadik anlamis acacak edemiyorum elim ender enfeksiyon girdik kapatma kismina nasip niyet ozen ogretmenligi dere donuk etek evlenmek hakikaten secmen sini sulama sunan yemen calisarak urettigi hamdi icim kapatip kibar tura vefa yalin yapildigini cakmak odemek ozer alacagiz bant diyet edilip ehli kamil oldugunca satir uretmek isigin bedeni bilmiyoruz fikrim kalbine sabirli sakat takilan calistik cekin alacagi alis anladik bazli burs gectik hilal ilgilenen katilarak kiyi peri tarama toplayan yayinladigi yemege yerdir agliyor denemek gectikce inanci mars odun salt sureligine taniklik uzmanlik yasayacak yetisen isiginda atacak desen degismez dolayli kaan koklu kume oranla sevdiginiz anladigim atik bartin baglama bagimlilik denizcilik ilerliyor insanliga katliam koray olmaksizin oglan sokmak surum tuzlu vergisi yar capli belirlenmis bereket dana dusundugu fetih isleyen kalbinde kaybeder verildigi olcu sapka hamle ismiyle kirmak olmama vedat anlayan dusus gercegini ihale inanamiyorum icip kalbinin kurup olasilik soran temsili yedik aluminyum belirleyen burc dusup faik izliyorum isitme kapasiteli kosu kina sat tutacak oldurme bankacilik bassagligi beyan birakilan geyik islemci nadiren olmayip sara sureyya yanik yapilarak yarasi yonetmenligini gorulecek kapatilan kaz yenik oldugunde olcum alacagini almayan atli bagcilar eksi hakkari kademe liseli meslegi degismis dusunulen gecirdik gidis minimum savunmak tugla yen ozal bilinmiyor degisecek evliligi gercege gole gordugun isteyip kazak kont kurtulmus saci yakip yatmak yiyin caliskan uretici anla asili gelistirdigi goturen haberlesme hazirlamak istekli kabugu karaya nakil olusum soyunma yasayip zara acim bilmiyordum birader bozucu fonksiyon geregince getirilmis hazirlayan ihtiyacini islenmis kesik konusarak sabiha sarp yaya asigim bilmiyorsun dibe dusurmek gercegin hastaliga lisansi manken salata sarf yakmak yapilacagini alem atak etmeyecek gotur izole isledigi islenen kaplama konugu kursu soyluyorlar yanip yarayan calinan calip sukran anliyoruz baglanmis bilmiyorlar dogus kabus karinca kurmay tarihci tutarli ugradigi yapilmali onemsiz baglanan belde bildiri destan dusununce ekin etmemek gezmek goturmek ilin katan kaybediyor kurar kuruyor kusur orantili tehdidi yesim ceki oldurdugu ogut anlatilan dusundugunu etmedigi geregini sevismek takilip tedirgin balina bozulmus degersiz dilegiyle genisligi gururla ismim isteyecek istila istir kadim kapasite kurduk kutlamak olmadigim start yanmis yonetilen asir attik bayraktar bilinci destege dugum editor ellen gurultulu istegim istegini izliyoruz kalbimin olmayinca reaksiyon tutarak verebilecek yatili aciz aylin havalandirma hazirlikli hocalar istiyorsak kapanis kasitli kucak sakal satici talip versiyon yerlesen ahmak almamis anlayacak april goturup inanma icen isliyor kabuk koleksiyon kurtulan onarim resimli sindirim soyleyince takibe takiben taviz toplanmis sohret anlayamiyorum actik barut destani elci etmen egri gereginden nine osmanlica oturum secici tahil verilerek anlatildigi ayrilarak bini boluk degisikligine etkiliyor gezici guvenen guvenmiyorum had ilgilendiren iskelet kademeli kafali kagida kulu vaktinde vermeyecek yapacaginiz yayinlanacak yerlestirilen oldur oldurup azar bayragini bilinmez duskun dusundugunuz istege islev kalbimde mesafeli olacagindan olmadigin parmagi sanma savcilik sevdigimiz sevisme siper yapilmaz yaratmis yemegin yemeginde isigini asti bagimsizligini belirleyici dustugunu dusunecek etli etmedigini gelistiren gorulmemis ilgilendirmez kapa kisik olcay sadi secilme siyahi yakar yanar yapabilen cikarilmis almali atay banu dagilmis maras milletvekilligi sorgu yiyorum baro etmemis evlenmis gorulmus karanligin kaybolmus kot kutle surun takimla yaramiyor yayinlanmis oldurucu ordek anlamaz baglamak begenmis cat dusuren esin goturecek hayranlik isle kabile karate kurun kisir makas paha serum side yaratilan yerlestirme ogretmek serefli amir ayik ban bicakla degis dilemek eklem gururlu inandigim murad nazilli nedim toplanip yaratma yarayacak yarismaci yerlesmis camlica bagimsizligi bide degin dusunceli erer gedik hastalikli hayri inandirici islemis resme taci takili yakma cakil cikartmak ozguven almiyorum benzemez danismanligi dogulu dogup dusundugumuz etkinliginde fikrine kanarya kapatan kapagini kaybedersin korkutucu parka sadaka sine tabir tanis yanki yapmadik yasatmak yemegini cekic anmak anil azim boyali dustugunde evlenen evlenip gelinlik ger gulme hazirliyor hazirligi ilacin iple kasar kollu okay olamayan suni topladigi yapilacagi yayinlayan onleyici belirleme bolme degerlendirmek degistigini dustuk inandigi italyanca izci molla olmadiginin sevim sirke tasit yarak yarasa oren sahitlik anlasmazlik bayrakli bagimliligi fikrin firca gelis hazirlama kabine korumali kocu kurak kismindan parmagini uykusuzluk yaprakli yapilip calisilan cikartma olmez anlamadigim anliyorsun belle dolasim dusurme ekleme gizlemek gucle resat safa secmeli suregelen taki tanistigi yigin ozluyor belirti birikmis degismeyen durgun hazirlamis kabin korkmuyorum meram raki sorup sozcu turkes yayimladigi oldurecek dekan dinlenmek edersek evliligin gence gidi kaybediyoruz muhur olgu selma sumer tanistigim yatacak celiski ogreten baran demez dolabi dusunmuyor ejder evlen genisleme iznik karanligi oldugudur santim uykusuz verilmez cekmiyor orgu uretme adrenalin begenilen bilindigi dusunemiyorum etkinligini gorevlendirilen guvenme istegiyle kadri kopan mecnun olmadigimiz oranli yenmek cali cevreleyen bulamadik dileyen direksiyon direnen evre gebe harikasi kanitlamak karasu korkusuz kurtulma muhterem nail surme simsiki siginma takin tansiyon toplanma verilmeli yakismis yanal yaratacak yemegine calinti sark alamiyor atakan bayrampasa biriken bozulan camisi degisme eyle gelindiginde gucluk kalbime kaybederek kutlayan meslegini nafile sakla secip sorf veris yakisan yaymak cagir cagiran ogun alakasiz batan baglayici belirledigi benzemiyor begendigim etkinlige etkinligine kalbinden kaucuk kaybediyorum kurumus misirli oldugunuzda suresiz vaktini yapildiginda yayinci yelek isigina beynim bozkir bozulma dagilim denilince dusundugun endiseli ferman genisliginde gitmiyorum kapakli kapatilmis kayin olmadigimi operator uzmanligi verilmeyen yerlesme oldurdugunu oldurmus ozgul asisi baglanma bilmiyorsunuz birakmayacak dize isme katlanmak koza selman tutuldugu vaktin yasakli yatkin yoneticilik anlayip asim asmak baglanmak doldurulmus gelistirici gecmeyecek gizlenmis hasir ismimi kagan meslege olamiyor sagliga ugradigini verildigini yakilarak yanacak yayinlandigi odeyen ozgurluge selale semdinli sort aldatma bagaj cari evlenecek fikre gelmedigi gicik hart hazirla inandigini kusurlu mercimek neslin tanisip tutmuyor yapilma yapilmayan zile anlayinca bayragin bilincini duduk etmeme gelmeli ilah ilerliyoruz kabir kapatmis kayan kurtulup limonlu medyum siginan yali yanli yapacagina cekilerek bilgelik bilmiyordu getirildigi gorulme ilerici inanca inanmiyor islemek kalori kuraklik sefil subasi sureklilik tozlu cogunlugunun cikmayacak ornegini alamadik asar bali dilegi disko evlilige hoslanan iten kabuklu kaydetmek konmus kuruma lisan mescidi olgunluk service stat toplandigi yasaklayan yemiyor cogunlugunu alaca alacagin almadigi aciklayacak balkanlar derdini dilegim erin goturdugu ilerlemis kaka kurtul kutuk leman melisa nasibini parasut produksiyon tanismis yakici yaraticilik calmis soku ahir basilmis doyumsuz duydugun edilince hapsi ilerlemek karantina kayisi kurutma lagim olasiligini oluk yazilacak yerlestirmek odenen selalesi balli bara beypazari dilenci dinlenen dusunmus etkinligin guvendigim imzaladigi inanmis itme kalbimle kaplanmis kapsayacak kazma kurdele midilli olmadiginda olmadiginiz pala sad soruldugunda toplamis uyarlanan vezir yasaklanmis yonetme anlasmak degirmen dink doguran dogusu dusunmez gelistirmis gorevlendirme gurel istinaden katiyen kaybolup kota kutlar kismindaki menajer merkur olanaksiz olus takilmis uyarmak yakilan cagirip cikarildigi alabalik deva gorulmez guvendigi kanitlayan safari yazdik yoneticiligi cevreler onal ogret atildigi dagilan delili derdine desenli degistigi evliligini gelinen genislik gevrek ilgilendirmiyor izne isletmeciligi kapama katip kayboldugu kursunla saturn unuttuk verilmek yakarak yemez atilim dart degisikligini diledigin enjeksiyon etmiyorlar gorulmeyen hacer inanip islek islendigi kafir kaplica koli korkulu olacagin resepsiyon saba sevdik yala yansima yapilmak yarisacak celiskili cogunlugun senturk arkadasla asigi basri bender bicakli degerlendiren fikrinin gazli gelmedik goturme ilgilendigi istegine konulmus kilinan kismin sarili sokun tabip ture vermedik yakismiyor yayimlanmis zorba ornegidir almayacak ayten acmaz baha bayraginin beynimi bilmiyorsan cemile dagilin destansi dortyol eksigi inanmaz katir konugumuz kurdugunu kucugu kizdir meslegine misilleme salkim sarar suzan taniyip tire yapacagin yayim isiginin agliyorum bala baglamis bildigimi cezai dusurucu edilmiyor fikriniz guvenilmez inandigimiz inandigin karahan keza kumlu nesrin poster takil toplanacak vaktiniz yaradan yagacak odenecek ailece akcil almamak alismak anlamayan balim baskomutan bisi dama deste durgunluk hoslandigim isledigini karanliginda kasi katledilen kazara limonata nasir nevin rasit sabirsiz seki sofra tefekkur yama yanmaz yapistir yorgunlugu yika cevreci anladigi arayis bildirilen cezali dusunduren hipertansiyon imzalamak inanilan kapatacak karalama karan kavun kaybolmak oyum oglun rest tanigi uyaran verildiginde yapmayacak yasaklanan cakar cagirmak cekinme corak oner suur aldatan bilimci degismiyor helak ilgilenmek isletilen kalibre kapili kasasi kurtulun kutlanan meslegin salatalik yayimlandigi catti alamadigi almadik atki begendigi cereyan deha diyar dusurecek ediyorduk egim guvenlige hazirlanmak hazirlanip ihtiyacinin isteginiz isleten kabil kanitlanmis kapaginda karavan mesale saki sinirlama yarattigini oldugune sule aral arkadasligi ayrik belirlendigi buldugun diledigi evlendigi esik gulle hazirliksiz himmet irtifa kurala mera nefsin salam salagi takintili yonetmelik zekat cektirmek almadigini almama araban agin baca benzedigini bozulmamis dara diledigini etmeyip fars fazli gelistigi guvenc hara kurtulduk kuruldugunu paca piyon sani sevdiginizi siren sulak takilmak tanitilan tarife unuttugum yapis yaradigini yaratip yarik yenip yonetmeligi calik cagirma oldurmez ogrettigi alcakca anliyorsunuz asidi ayrimciliga cumhurbaskanligina degisikliginin genisleyen gulden hocali hoslandigi kahrolasi kon kucukbas sabote sarsinti secildigi sonuk yayinlamis yiyorsun atil bankaci biga daraliyor elenen guru hazirladigimiz inanmayan islemeli kapilip kumluca main salat sevimsiz solak sorulacak suspansiyon yuzle calinmis cekis alacagimiz anladigimiz ayir aysen bilegi celil edep emil etmedigim fikrimi gale girit goguslu hastanelik ilgilenmiyorum isteksiz istegin kabugunu kurtulacak oldugunuzdan orantisiz porsiyon sevdigine sevi soyun tab tanistigimiz vaktiyle yargilanma yasaginin yatsi yayinlamak odem onleyen anladigini anlasan araf aricilik atmaca atmaz atim babacigim baglandigi burunmus degerlendirilen degirmenci degismek dogmamis dusurmus emrin etmemeli fikrinden gerzek gribi iftar ilgilen imzalamis islemez kemerli pansiyon secilecek takinti unuttugu cikart aldatmak alinmayacak apar aysenur banliyo belirlenecek curet dala emmek kapatilacak karo mutsuzluk uluslu yapacaginizi yapit yapismis yarismak cekince odeyerek orgun ogretme ahlat bent dusunmuyoruz gidemiyorum gizlenen halifelik hayriye hazirlan kalbindeki korkmuyor sancar savciligi yakismaz yaristigi onemseyen sefik acidir anlatilacak baglanip bele begenen bicimli cariye dusurup eker erime getirilip goturmez hoslanmaz istegimiz olacaginiz sakliyor sinirlenen siginmaci uyarlanmis vaktinin verilip yikilacak uretip akacak aldatici bayragina bilincin bosalmak denildiginde dilediginiz kalibi kaybederse kaybediyorsun sandikli sargi sevdiginden takilma tarifeli uyarlama yarat yerlesmek catir oncel orneginde oznel ogretici asin agliyordu begendiginiz bilgic danismanligini ettir gerede goturmus kapagina karapinar karasi katibi kagidin kurmaca mas sakar solgun sorgun siginmak tali yakisacak yaramazlik yayinla cikilmaz araz bask bagrina degisiklikle dogurdugu ekliyorum ezmek geleli gundes guvenmiyor hanimla hazirladigim hazirliyorum hukumlu ilmin incisi kagidini kivi kizak memnu muslumanlik olamadigi olmuyorsun olmuyorum priz soylesen ulasilan yalayip cikarilacak ogretecek alacagina cezasiz civar degismemis dise hesaplasma inanacak kamastirici kandilli kapanik kapar kayi kayik korkusuzca kurusluk kursunlu mesken projeksiyon sarilan soguma yaramayan cekik anladigin bagla benzemeyen degisikligin doyum edildik etkinliginin ever hazirliyoruz hoslandigin ilacini insaf kabini kadem kahin kalbimdeki kanadinda konularak kutbu manas olmuyordu surmene tuyo yapistirici yaratigin yayinlama yasatma cekisme olduresiye ozay alacaginiz almiyorlar acmiyor bagimsizligina beynimin beyza bilincinde burunlu denek genetigi girilmis ikame kalbimden kasit kaybederiz kayboldugunu konusmadik kurdugun meslegim muslumanligi nefsini olanakli susurluk takildigi turp tuplu uyaninca yaratigi yemeginden yonetmenlik sukranla sukrediyorum anlasip agliyorsun agrili babaanne bedenen deneyen dusurulen eksigimiz gercegine ismidir kapkara kapliyor kapilma kokusmus ktu muradiye muhurlu misil olacaginin olmadigimizi onar parliyor sent soysal taniyacak yaliyor yasagini yasatacak yedekleme yemiyorum yonelim yonetmenligi serefe alanla beynime bildirmis bozulmaz harcadigi kaftan kalifiye katiksiz kaybol kizan oldugunuza olmadiginizi salan sarsici sokulan sunuculugunu yaran anlastigi bilmiyormus bozulacak bole dileyecek dolabin gelistigini gecilmez gizleme icmiyorum kahta kalbiniz karayilan kagidina kucugum mankenlik postal sarmak sirkeci vaktidir yapamadik yapildigina yapilmadigi yaralayan yayinlanmamis yasattigi yerlestigi opup arik atildigini ayrisma basvurarak demec derdinde degismeli genisleten gigi hoslanmiyorum ihtiyaca kalbinizi karaburun kayis kibarca kogus rami siginacak toplayici yasaklama cekiciligi isigiyla sinasi anladiginda anlasmali anlasmis asacak begendigini bozup degisikligiyle dogukan dusunmeli dusunmeyen enlem esli hastalikla hazirlandigi kanitliyor kapsadigi katleden kaydetme ogur sak surmeli toplandik ozru anlamadigi anlayamadigim agar bagimsizliginin belgin belirle bilmiyorsaniz bura dusur ediz gazel gulluk hayrina istiyorduk kadirli kanitlamis kaybolma korumasiz kusmak meni olamamis somun tarifsiz umar yerlestiren celisen isigindan acer atilip birkan denildigi ekli ekstrem elem embriyo emen getirilecek gorebilen kapilan kasin kolaj kurdan maskara mesane muzlu olamadigim orali pars resimle sabika sanci sevisen hava araba pasta bilmiyorum'.split(' ').forEach(function (w) { KORU[w] = 1; });
+  var SOZ = null, SOZL = [];
+  function sozluk() {
+    if (SOZ) return;
+    SOZ = {};
+    function koy(x) { fold(x).split(' ').forEach(function (w) { if (w.length >= 2 && SOZ[w] !== 1) { SOZ[w] = 1; if (w.length >= 4) SOZL.push(w); } }); }
+    TOPICS.forEach(function (t) { t.k.forEach(koy); (t.ex || []).forEach(koy); (t.chips || []).forEach(koy); koy(t.label || ''); });
+    koy(EKSOZ); Object.keys(DUR).forEach(koy); [POL_HARD, POL_SOFT, POL_OK, BAD, YES, NO, FOLLOW, DETAIL, CO_CUE].forEach(function (a) { a.forEach(koy); });
+  }
+  function ekliMi(w, S2) {
+    for (var n = w.length - 1; n >= 3; n--) if ((SOZ[w.slice(0, n)] === 1 || S2 && S2[w.slice(0, n)] === 1) && EKLER.test(w.slice(n))) return true;
+    return false;
+  }
+  function unluEksik(w, t) {
+    var i = 0, j, c = 0;
+    if (w.charAt(0) !== t.charAt(0) || t.length <= w.length) return 0;
+    for (j = 0; j < t.length; j++) { if (i < w.length && w.charAt(i) === t.charAt(j)) i++; else if (UNLU.test(t.charAt(j))) c++; else return 0; }
+    return i === w.length ? c : 0;
+  }
+  function uzaklik(w, t) {
+    var L = Math.max(w.length, t.length), f = Math.abs(w.length - t.length), e, i, n, d;
+    e = unluEksik(w, t);
+    if (e && e <= (w.length >= 6 ? 3 : w.length >= 4 ? 2 : 1)) return 0.4 + 0.3 * e;
+    if (f > 2 || w.length < 4 || t.length < 4) return 9;
+    if (w.length === t.length) {
+      n = 0; d = []; for (i = 0; i < L; i++) if (w.charAt(i) !== t.charAt(i)) { d.push(i); if (d.length > 2) break; }
+      if (d.length === 2 && d[1] === d[0] + 1 && w.charAt(d[0]) === t.charAt(d[1]) && w.charAt(d[1]) === t.charAt(d[0])) return 0.8;
+    }
+    if (w.charAt(0) !== t.charAt(0)) return 9;
+    if (L < 8 && f > 1) return 9;
+    d = lev(w, t);
+    return d <= (L >= 9 ? 2 : 1) ? (d === 1 && L < 5 ? 1.2 : d) : 9;
+  }
+  function kelime(w, D2) {
+    var liste = D2 ? SOZL.concat(D2.l) : SOZL, i, t, d, b = 9, r = null, n, kok, son;
+    for (i = 0; i < liste.length; i++) { t = liste[i]; d = uzaklik(w, t); if (d < b) { b = d; r = t; } }
+    if (b <= 1) return r;
+    if (w.length >= 6) for (i = 0; i < liste.length; i++) {
+      t = liste[i]; if (t.length < 5 || t.charAt(0) !== w.charAt(0)) continue;
+      for (n = t.length - 1; n <= t.length + 1 && n < w.length; n++) {
+        son = w.slice(n); if (n < 4 || !EKLER.test(son)) continue;
+        kok = w.slice(0, n); if (kok.lastIndexOf(t, 0) === 0) continue; d = uzaklik(kok, t) + 0.35;
+        if (d < b && d <= 1.4) { b = d; r = t + son; }
+      }
+    }
+    return b <= 2 ? r : null;
+  }
+  function duzelt(text, D) {
+    sozluk();
+    var W = text.split(' '), out = [], degisti = false, D2 = null, i, w, m, r, n;
+    function var_(x) { return SOZ[x] === 1 || KORU[x] === 1 || !!(D2 && D2.s[x] === 1); }
+    function tanidik(x) { return var_(x) || ekliMi(x, D2 && D2.s); }
+    function yeni(x) { out.push(x); degisti = true; }
+    for (i = 0; i < W.length; i++) {
+      w = W[i];
+      if (KISA[w]) { yeni(KISA[w]); continue; }
+      if (w.length < 3 || /\d/.test(w) || SOZ[w] === 1) { out.push(w); continue; }
+      if (!D2) {
+        D2 = { s: {}, l: [] };
+        companies(D).forEach(function (c) { c.tokens.forEach(function (t) { D2.s[t] = 1; if (t.length >= 5) D2.l.push(t); }); });
+        D.ek.forEach(function (x) { fold(x.q).split(' ').forEach(function (t) { D2.s[t] = 1; if (t.length >= 4) D2.l.push(t); }); });
+        D.news.forEach(function (h) { fold(h.title + ' ' + (h.desc || '')).split(' ').forEach(function (t) { D2.s[t] = 1; }); });
+      }
+      m = /^(.+[iu])yo(m|lar|z|n|sunuz|sun)?$/.exec(w);
+      if (m && !/siyon$/.test(w)) { w = m[1] + 'yor' + ({ m: 'um', z: 'uz', n: 'sun' }[m[2]] || m[2] || ''); if (tanidik(w)) { yeni(w); continue; } degisti = true; }
+      m = /^(.{2,})(mi|mu)(yim|yum|siniz|sunuz|yiz|yuz|dir|dur)?$/.exec(w);
+      if (m && SOZ[m[1]] === 1 && /(r|yok|maz|mez|cak|cek|yor|yasal|gerek|lazim|li|lu|du|di|ti|tu)$/.test(m[1])) { yeni(m[1] + ' ' + m[2] + (m[3] || '')); continue; }
+      r = null;
+      for (n = 3; w.length >= 8 && KORU[w] !== 1 && n <= w.length - 4; n++) if (SOZ[w.slice(0, n)] === 1 && SOZ[w.slice(n)] === 1) { r = w.slice(0, n) + ' ' + w.slice(n); break; }
+      if (r) { yeni(r); continue; }
+      if (tanidik(w)) { out.push(w); continue; }
+      m = /^(.{3,}?)(mi|mu)(yim|yum|siniz|sunuz|yiz|yuz|dir|dur)?$/.exec(w);
+      if (m && w.length >= 5) {
+        r = tanidik(m[1]) ? m[1] : m[1].length >= 5 ? kelime(m[1], D2) : null;
+        if (r) { yeni(r + ' ' + m[2] + (m[3] || '')); continue; }
+      }
+      r = null;
+      for (n = 3; w.length >= 7 && n <= w.length - 3; n++) if (SOZ[w.slice(0, n)] === 1 && SOZ[w.slice(n)] === 1) { r = w.slice(0, n) + ' ' + w.slice(n); break; }
+      if (!r) r = kelime(w, D2);
+      if (r) yeni(r); else out.push(w);
+    }
+    return degisti ? out.join(' ') : text;
+  }
+  function yakinKonular(text) {
+    var W = anlamli(text), P = [];
+    if (!W.length) return [];
+    TOPICS.forEach(function (t, i) {
+      if (t.small || !t.ex || !t.ex.length) return;
+      var en = 0, soru = t.ex[0];
+      t.ex.concat([t.label || '']).forEach(function (x, j) { var X = anlamli(fold(x)), c = 0; W.forEach(function (w) { for (var k = 0; k < X.length; k++) if (esKelime(w, X[k])) { c++; break; } }); if (c > en) { en = c; soru = j < t.ex.length ? x : t.ex[0]; } });
+      if (en) P.push({ q: soru, p: en, i: i });
+    });
+    P.sort(function (a, b) { return b.p - a.p || a.i - b.i; });
+    return P.slice(0, 3).map(function (x) { return x.q; });
+  }
+  function decideOne(q, D, noLead) {
+    var t = fold(q), d = t ? duzelt(t, D) : t, a;
+    if (d !== t) { a = karar(d, D, noLead); if (a) return a; }
+    return karar(q, D, noLead);
+  }
+  function fallback(D, q) {
+    var yk = yakinKonular(duzelt(fold(q || ''), D));
+    if (yk.length && ctx.miss < 2) { ctx.miss++; return A('bilmiyorum', vary('yakin', S.yakin), { cta: ctaFor(D, 'bir konu'), chips: yk }); }
     ctx.miss++;
     if (ctx.miss === 1) return A('bilmiyorum', vary('bilmiyorum1', S.bilmiyorum1), { cta: ctaFor(D, 'bir konu'), chips: ['Neler sorabilirim?', 'Nasıl üye olurum?', 'Haklarım neler?'] });
     if (ctx.miss === 2) return A('bilmiyorum', S.bilmiyorum2, { chips: ['Neler sorabilirim?', 'TİS nedir?', 'Size nasıl ulaşırım?'] });
@@ -999,7 +1218,7 @@
       if (parts.length > 1 && parts.length <= 3) {
         for (i = 0; i < parts.length; i++) {
           a = decideOne(parts[i], D, true);
-          if (!a || a.id === 'hayir' || a.id === 'tamam') { outs = null; break; }
+          if (!a || a.id === 'isim' || a.id === 'hayir' || a.id === 'tamam') { outs = null; break; }
           if (TOPIC(a.id) && TOPIC(a.id).small) continue;
           if (seen[a.id]) continue;
           seen[a.id] = 1; outs.push(a);
@@ -1009,7 +1228,7 @@
       }
       if (!ans) ans = decideOne(body, D, !!pre);
     }
-    if (!ans) ans = pd ? A('kisisel', '', { acts: contactActs(D) }) : fallback(D);
+    if (!ans) ans = pd ? A('kisisel', '', { acts: contactActs(D) }) : fallback(D, body || q);
     if (ans.id !== 'bilmiyorum') ctx.miss = 0;
     var t0 = TOPIC(ans.id);
     if (pre && ans.parts) ans.parts[0].t = pre + ans.parts[0].t;
@@ -1019,11 +1238,12 @@
     if (t0 && t0.offer) { ans.offerText = vary(t0.id + '-offer', t0.offer.q); ctx.offer = t0.offer.to; }
     else if (ans.id === 'isyeri') { ans.offerText = vary('isyeri-offer', ['Üyelik adımlarını anlatmamı ister misiniz?', 'İsterseniz nasıl üye olacağınızı da anlatayım.']); ctx.offer = 'uyelik'; }
     cleanChips(ans);
-    if (ans.offerText) ans.chips = ['Evet'].concat((ans.chips || []).filter(function (c) { return c !== 'Evet'; })).slice(0, 4);
-    if (!ans.offerText && !ans.legal && !ans.cta && !(t0 && t0.small) && !/^(bilmiyorum|siyaset|hayir|tamam|kaba|kisisel)$/.test(ans.id) && ctx.turn - ctx.closer >= 3 && Math.random() < 0.5) {
-      ans.closer = vary('closer', S.closers); ctx.closer = ctx.turn;
-    }
-    ctx.last = ans.closer ? 'kapanis' : ans.id;
+    if (ans.offerText) ans.chips = [ctx.offer === 'uyelik' ? 'Evet, üye olayım' : 'Evet'].concat((ans.chips || []).filter(function (c) { return c !== 'Evet'; })).slice(0, 4);
+    if (ans.id === 'uyeoldum' || ans.id === 'uyelik') ctx.davet = 9;
+    if (ans.id === 'hayir' || ans.id === 'sonra') ctx.davetT = ctx.turn + 3;
+    if (!ans.offerText && t0 && t0.davet && !ans.urgent && ctx.davet < 3 && ctx.turn >= ctx.davetT) { ans.offerText = vary('davet', S.davet); ctx.offer = 'uyelik'; ctx.davet++; ctx.davetT = ctx.turn + 3; }
+    ctx.bekle = ans.id === 'isyerikontrol' || ans.id === 'isim' || ans.id === 'yeniisci' ? ctx.turn + 1 : 0;
+    ctx.last = ans.id;
     if (t0 && !t0.small && !ans.urgent) ctx.lastTopic = t0.id;
     else if (ans.id === 'cift' && ans.ids) ctx.lastTopic = ans.ids[ans.ids.length - 1];
     return ans;
@@ -1038,14 +1258,14 @@
   function cleanChips(ans) {
     if (!ans.chips) return;
     var done = ans.ids || [ans.id];
-    ans.chips = ans.chips.filter(function (c) { return c === 'Evet' || done.indexOf(chipTopic(c)) < 0; });
+    ans.chips = ans.chips.filter(function (c) { return c === 'Evet' || c === 'Evet, üye olayım' || done.indexOf(chipTopic(c)) < 0; });
   }
   function greet() {
     var h = new Date().getHours(), g = h < 11 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar';
     return A('acilis', vary('acilis', S.acilis(g)), { welcome: g, chips: ['Nasıl üye olurum?', 'TİS nedir?', 'Hangi işyerlerindesiniz?', 'Size nasıl ulaşırım?', 'Haklarım neler?', 'Son haberler'] });
   }
 
-  var brain = { respond: respond, greet: greet, reset: reset, topics: TOPICS, special: S, steps: STEPS, fold: fold, data: siteData, ctx: ctx, mask: maskText };
+  var brain = { respond: respond, greet: greet, reset: reset, topics: TOPICS, special: S, steps: STEPS, fold: fold, data: siteData, ctx: ctx, mask: maskText, duzelt: function (q) { return duzelt(fold(q), siteData()); } };
 
   var root = null, body, inp, chipsEl, sendBtn, opened = false, busyT = null, lastFocus = null;
   var mq = window.matchMedia ? window.matchMedia('(max-width:800px)') : { matches: false };
@@ -1060,11 +1280,11 @@
   }
   var TILES = [
     { t: 'Nasıl üye olurum', q: 'Nasıl üye olurum?', i: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M19 8v6|M22 11h-6' },
-    { t: 'Sendikal haklarım', q: 'Sendikal haklarım neler?', i: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z|M9 12l2 2 4-4' },
     { t: 'Üyelik ne kazandırır', q: 'Üye olursam ne kazanırım?', i: 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z' },
-    { t: 'Toplu sözleşme', q: 'TİS nedir?', i: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z|M14 3v5h5|M9 13h6|M9 17h4' },
     { t: 'İşverenim öğrenir mi', q: 'İşverenim öğrenir mi?', i: 'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z|M8 11V7a4 4 0 0 1 8 0v4' },
-    { t: 'Çalışma haklarım', q: 'Haklarım neler?', i: 'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z|M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3|M4 13h16' }
+    { t: 'İşyerimi kontrol et', q: 'İşyerimi kontrol et', i: 'M4 21V6l7-3v18|M11 9h9v12H4|M7 9h1|M7 13h1|M7 17h1|M15 13h1|M15 17h1' },
+    { t: 'Sendikal haklarım', q: 'Sendikal haklarım neler?', i: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z|M9 12l2 2 4-4' },
+    { t: 'İşyerimde sorun var', q: 'İşyerimde bir sorunum var', i: 'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z|M9 11h7|M9 14h4' }
   ];
   var IC = {
     close: 'M18 6 6 18|M6 6l12 12', send: 'M5 12h14|M13 6l6 6-6 6', reset: 'M3 12a9 9 0 1 0 3-6.7|M3 4v5h5',
@@ -1301,8 +1521,8 @@
   function addWelcome(a) {
     var w = el('div', 'dga-m dga-hi'), ls = logoSrc();
     if (ls) { var lg = el('img', 'dga-hi-l'); lg.alt = ''; lg.src = ls; w.appendChild(lg); }
-    w.appendChild(el('h4', '', a.welcome + '!'));
-    w.appendChild(el('p', '', 'Haklarınızı ve üyeliği birlikte konuşalım. Bir konu seçin ya da sorunuzu yazın.'));
+    w.appendChild(el('h4', '', 'Size nasıl yardımcı olalım?'));
+    w.appendChild(el('p', '', 'Bir konuya dokunun ya da sorunuzu kendi cümlelerinizle yazın.'));
     var g = el('div', 'dga-tiles');
     TILES.forEach(function (t, i) {
       var b = el('button', 'dga-t'); b.type = 'button'; b.style.animationDelay = (0.14 + i * 0.05) + 's';
@@ -1339,7 +1559,6 @@
       }
     });
     if (a.offerText) renderText(m, a.offerText);
-    if (a.closer) renderText(m, a.closer);
     if (a.legal) m.appendChild(el('div', 'dga-note', a.legal));
     if (a.cta) {
       var cb = el('div', 'dga-cta'); cb.appendChild(el('b', '', a.cta.title)); cb.appendChild(el('small', '', a.cta.sub));
