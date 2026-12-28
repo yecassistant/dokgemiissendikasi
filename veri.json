@@ -1,8 +1,11 @@
 {
+ "asistan": {
+  "ek": []
+ },
  "news": [
   {
    "id": 1798448053055,
-   "date": "25 Aralık",
+   "date": "25 Aralık 2026",
    "title": "TÜRK-İŞ'teki Sosyal Güvenlik Çalıştayı'ndaydık",
    "c": "nc1",
    "img": "gorsel/e51c171cdbb1d76a71ff145f.jpg",
@@ -768,8 +771,5 @@
   "btn": "Detaylar",
   "url": ""
  },
- "published": "2026-12-28T08:54:23.540Z",
- "asistan": {
-  "ek": []
- }
+ "published": "2026-12-28T08:55:54.019Z"
 }
