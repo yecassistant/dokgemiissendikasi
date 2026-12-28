@@ -4,6 +4,15 @@
  },
  "news": [
   {
+   "id": 1798448459111,
+   "date": "16 Aralık 2026",
+   "title": "Genel Başkanımız Nalbantoğlu, Vatan Partisi Heyetini Kabul Etti",
+   "c": "nc1",
+   "img": "https://scontent.fyei6-1.fna.fbcdn.net/v/t39.30808-6/935915229_1600072602160916_8546475425531797634_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=WDRUedFk3zwQ7kNvwHU1Xye&_nc_oc=AdqRYNjyI2C7m2bHePjLW5MI9wjCwwJ1a0Z7WyYtTz-sd2NVO6NiSJDRgL_jirPVf-4&_nc_zt=23&_nc_ht=scontent.fyei6-1.fna&_nc_gid=SikqRdxCl6CLszuUX2CicQ&_nc_ss=723a8&oh=00_AQaHbPCz5Jngh4JqUHV8N1MC0XyLrzXvI9SaHpJEPoTCkA&oe=6B37E836",
+   "url": "https://www.facebook.com/share/p/1D3j6hE9oV/",
+   "desc": "Vatan Partisi İstanbul İl Başkanı Sayın İbrahim Okan Özkan, Vatan Partisi Merkez İşçi Sendika Büro Sekreteri Sayın Mevlüt Usta ve Vatan Partisi Tuzla İlçe Başkanı Makine Mühendisi Sayın Hüseyin Kılınç, 16 Aralık 2026 tarihinde Genel Merkezimizi ziyaret ederek Genel Başkanımız Sayın H. Necip Nalbantoğlu ile görüştü"
+  },
+  {
    "id": 1798448387293,
    "date": "24 Aralık 2026",
    "title": "Antalya Serbest Bölge'de Bering Naval Yat İşverenliğiyle Bir Araya Geldik",
@@ -780,5 +789,5 @@
   "btn": "Detaylar",
   "url": ""
  },
- "published": "2026-12-28T09:00:09.100Z"
+ "published": "2026-12-28T09:01:03.439Z"
 }
