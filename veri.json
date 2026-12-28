@@ -4,6 +4,15 @@
  },
  "news": [
   {
+   "id": 1798465759965,
+   "date": "28 Aralık 2026",
+   "title": "Dirk Rossmann Çalışanlarımızla Bir Araya Gelindi",
+   "c": "nc1",
+   "img": "gorsel/9cb2457e4b6512c0fb13fb3b.jpg",
+   "url": "https://www.facebook.com/share/p/1CeKL1FdXT/",
+   "desc": "Dirk Rossmann işyerimizde 2027-2029 yıllarını kapsayan 1. Dönem Toplu İş Sözleşmesi'nin imzalanmasının ardından, çalışma arkadaşlarımızla bir araya gelindi.\n\nTürkiye Liman, Dok ve Gemi Sanayi İşçileri Sendikası"
+  },
+  {
    "id": 1798455933200,
    "date": "28 Aralık 2026",
    "title": "Rossmann İşyerimizde 1. Dönem Toplu İş Sözleşmesi İmzalandı",
@@ -816,5 +825,5 @@
   "btn": "Detaylar",
   "url": ""
  },
- "published": "2026-12-28T11:16:53.362Z"
+ "published": "2026-12-28T13:49:25.059Z"
 }
