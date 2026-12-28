@@ -4,6 +4,15 @@
  },
  "news": [
   {
+   "id": 1798455933200,
+   "date": "28 Aralık 2026",
+   "title": "Rossmann İşyerimizde 1. Dönem Toplu İş Sözleşmesi İmzalandı",
+   "c": "nc2",
+   "img": "gorsel/23acefe7922be540d0ea2370.jpg",
+   "url": "https://x.com/gemiissendika",
+   "desc": "Sendikamız ile Rossmann arasında yürütülen ve 2027-2029 yıllarını kapsayan 1. Dönem Toplu İş Sözleşmesi görüşmeleri tamamlanmış, sözleşme imzalanmıştır.\n\nSürece katkı sunan herkese teşekkür eder, sözleşmenin işyerimize ve tüm çalışanlarımıza hayırlı olmasını dileriz."
+  },
+  {
    "id": 1798448053055,
    "date": "25 Aralık 2026",
    "title": "TÜRK-İŞ'teki Sosyal Güvenlik Çalıştayı'ndaydık",
@@ -807,5 +816,5 @@
   "btn": "Detaylar",
   "url": ""
  },
- "published": "2026-12-28T10:54:03.051Z"
+ "published": "2026-12-28T11:05:39.329Z"
 }
