@@ -127,8 +127,10 @@ nav{max-width:1260px;margin:0 auto;height:var(--navh);display:flex;align-items:c
 .quick-link{display:inline-block;margin-top:14px;font-size:.75rem;font-weight:700;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
 .news-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--white);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 .news-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1);border-color:transparent}
-.news-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;overflow:hidden}
-.news-thumb img{width:100%;height:100%;object-fit:cover}
+.news-thumb{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.news-thumb,.haber-media,.nf-foto{position:relative;isolation:isolate}
+.ff-arka{position:absolute;left:37.5%;top:37.5%;width:25%;height:25%;object-fit:cover;filter:blur(3px) brightness(.72) saturate(1.1);transform:scale(4.7)}
+.ff-on{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .nc1{background:linear-gradient(135deg,#060E20,#1257A8)}.nc2{background:linear-gradient(135deg,#1a0606,#C72119)}.nc3{background:linear-gradient(135deg,#040E16,#0b5c2e)}.nc4{background:linear-gradient(135deg,#0d0820,#5b21b6)}.nc5{background:linear-gradient(135deg,#0a0f04,#1a6e3a)}.nc6{background:linear-gradient(135deg,#140800,#8a4200)}
 .news-body{padding:20px}
 .news-date{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
@@ -356,13 +358,16 @@ tr:hover td{background:#fafbfc}
 .news-feat{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
 .nf-main{border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:box-shadow .2s;background:var(--white)}
 .nf-main:hover{box-shadow:0 14px 44px rgba(0,0,0,.1)}
-.nf-main .news-thumb{height:280px;font-size:4.5rem}
 .nf-main .news-body{padding:26px}
 .nf-main .news-title{font-size:1.15rem;line-height:1.45}
 .nf-side{display:flex;flex-direction:column;gap:14px}
-.nf-item{border:1px solid var(--border);border-radius:12px;padding:18px 20px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:var(--white);display:flex;gap:16px;align-items:flex-start;flex:1}
+.nf-item{border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s;background:var(--white);display:flex;gap:18px;align-items:center;flex:1}
 .nf-item:hover{border-color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.nf-item .nf-ico{width:46px;height:46px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff}
+.nf-foto{width:210px;aspect-ratio:3/2;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nf-yazi{min-width:0}
+.nf-yazi .news-desc{margin:7px 0 0}
+@media(max-width:1180px){.nf-foto{width:168px}}
+@media(max-width:600px){.nf-foto{width:124px}.nf-yazi .news-desc{display:none}}
 .nf-item .news-title{font-size:.86rem;margin-bottom:0}
 .date-chip{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);border:1px solid var(--border);border-radius:4px;padding:3px 9px;margin-bottom:9px;background:var(--bg)}
 @media(max-width:900px){.stats-band-inner{grid-template-columns:1fr 1fr}.sb-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);padding:20px}.sb-item:nth-last-child(-n+2){border-bottom:none}.pres-inner{grid-template-columns:1fr;gap:32px}.pres-photo{height:300px;max-width:300px}.mv-grid{grid-template-columns:1fr}.news-feat{grid-template-columns:1fr}}
@@ -393,7 +398,6 @@ tr:hover td{background:#fafbfc}
   .quick-card{padding:22px 20px}
   .mv-card{padding:28px 22px}
   .mv-num{font-size:2.4rem;top:18px;right:20px}
-  .nf-main .news-thumb{height:200px;font-size:3.2rem}
   .nf-main .news-body{padding:20px}
   .corp-band-inner{gap:10px}
   .corp-badge{padding:10px 14px;font-size:.74rem;flex:1;min-width:140px;justify-content:center}
@@ -562,7 +566,6 @@ tr:hover td{background:#fafbfc}
 .s-ico svg{width:20px;height:20px}
 .sr-ico{color:var(--ink);display:flex;margin-top:2px}
 .thumb-fb{display:flex;align-items:center;justify-content:center;color:#fff;opacity:.92}
-.nf-ico svg{color:#fff}
 .ns-ico{display:flex;align-items:center}
 .ns-ico svg{width:17px;height:17px}
 .btn svg{flex-shrink:0;vertical-align:-3px}
@@ -663,7 +666,6 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:480px){
   .tis-grid{grid-template-columns:1fr}
   .tis-card{padding:12px 14px}
-  .nf-item{padding:12px 0}
   .page-hero-inner h1{font-size:1.55rem}
   .footer-grid{gap:26px}
   .fcol ul a{padding:4px 0}
@@ -684,7 +686,6 @@ header.hdr-float{box-shadow:0 6px 24px rgba(11,22,40,.12)}
 .haber-close{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border:none;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
 .haber-close:hover{background:var(--red)}
 .haber-media{width:100%;aspect-ratio:16/9;background:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.haber-media img{width:100%;height:100%;object-fit:cover}
 .haber-media .thumb-fb{color:#fff;opacity:.9}
 .haber-content{padding:26px 28px 28px}
 .haber-date{font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
@@ -1041,7 +1042,25 @@ function sd(k,v){
     return false;
   }
 }
-function NEWS(){return gd(K.news, LIVE.news||D_NEWS);}
+const AYLAR=['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
+function tarihNo(t){
+  t=String(t||'').toLocaleLowerCase('tr').trim();
+  let m=/(\d{1,2})\s+([a-zçğıöşü]+)\s+(\d{4})/.exec(t);
+  if(m){const a=AYLAR.indexOf(m[2]);return a<0?0:+m[3]*10000+(a+1)*100+ +m[1];}
+  m=/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/.exec(t);
+  if(m)return +m[3]*10000+ +m[2]*100+ +m[1];
+  m=/(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  return m?+m[1]*10000+ +m[2]*100+ +m[3]:0;
+}
+function tarihSirala(L){
+  return Array.isArray(L)?L.map(function(n,i){return{n:n,i:i,t:tarihNo(n&&n.date)};}).sort(function(a,b){return b.t-a.t||a.i-b.i;}).map(function(x){return x.n;}):L;
+}
+function yeniMi(t){
+  const n=tarihNo(t);if(!n)return false;
+  const g=(Date.now()-new Date(Math.floor(n/10000),Math.floor(n/100)%100-1,n%100).getTime())/864e5;
+  return g<30;
+}
+function NEWS(){return tarihSirala(gd(K.news, LIVE.news||D_NEWS));}
 function CONTACT(){return gd(K.contact, LIVE.contact||D_CONTACT);}
 function SOCIAL(){return gd(K.social, LIVE.social||D_SOCIAL);}
 
@@ -1117,12 +1136,16 @@ const D_TIS=[
   {id:49,n:'Moliva Denizcilik',ab:'MOL',bg:'#2E7D32'},
 ];
 function TIS(){ return gd(K2.tis, LIVE.tis||D_TIS); }
+function haberFoto(n,boy){
+  const ikon='<span class="thumb-fb">'+svi('news',boy)+'</span>';
+  return ikon+(n.img?'<img class="ff-arka" src="'+n.img+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()"/><img class="ff-on" src="'+n.img+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"/>':'');
+}
 function nc(n){
-  const is26=n.date&&n.date.includes('2026');
+  const yeni=yeniMi(n.date);
   return `<div class="news-card" onclick="return openHaber(${n.id})">
-    <div class="news-thumb ${n.c||'nc1'}">${n.img?`<img src="${n.img}" alt="" loading="lazy"/>`:('<span class="thumb-fb">'+svi('news',46)+'</span>')}</div>
+    <div class="news-thumb ${n.c||'nc1'}">${haberFoto(n,46)}</div>
     <div class="news-body">
-      <div class="news-date">${n.date||''}${is26?'<span class="badge-new">YENİ</span>':''}</div>
+      <div class="news-date">${n.date||''}${yeni?'<span class="badge-new">YENİ</span>':''}</div>
       <div class="news-title">${n.title}</div>
       <p class="news-desc">${n.desc||''}</p>
       <span class="news-more">Devamını oku →</span>
@@ -1578,8 +1601,8 @@ SPAGES.home = function(){
   const feat = N[0], side = N.slice(1,4);
   const sideHTML = side.map(function(n){
     return '<div class="nf-item" onclick="return openHaber('+n.id+')">'
-      + '<div class="nf-ico '+(n.c||'nc1')+'">'+svi('news',22)+'</div>'
-      + '<div><span class="date-chip">'+(n.date||'')+'</span><div class="news-title">'+n.title+'</div></div></div>';
+      + '<div class="nf-foto '+(n.c||'nc1')+'">'+haberFoto(n,28)+'</div>'
+      + '<div class="nf-yazi"><span class="date-chip">'+(n.date||'')+'</span><div class="news-title">'+n.title+'</div><p class="news-desc">'+(n.desc||'')+'</p></div></div>';
   }).join('');
   return heroHTML()
   + '<div class="ticker2"><div class="ticker2-label">Duyurular</div><div class="ticker2-track-wrap"><div class="ticker-track">'+tick+'</div></div></div>'
@@ -1618,7 +1641,7 @@ SPAGES.home = function(){
   + '<span class="see-all" onclick="sGo(\'haberler\')">Tüm Haberler →</span></div>'
   + (feat ? '<div class="news-feat">'
   + '<div class="nf-main" onclick="return openHaber('+feat.id+')">'
-  + '<div class="news-thumb '+(feat.c||'nc1')+'">'+(feat.img?'<img src="'+feat.img+'" alt="" loading="lazy"/>':('<span class="thumb-fb">'+svi('news',46)+'</span>'))+'</div>'
+  + '<div class="news-thumb '+(feat.c||'nc1')+'">'+haberFoto(feat,56)+'</div>'
   + '<div class="news-body"><span class="date-chip">'+(feat.date||'')+'</span><div class="news-title">'+feat.title+'</div><p class="news-desc">'+(feat.desc||'')+'</p><span class="news-more">Devamını oku →</span></div></div>'
   + '<div class="nf-side">'+sideHTML+'</div>'
   + '</div>' : '<p class="sec-lead">Henüz haber eklenmedi.</p>')
@@ -1815,7 +1838,7 @@ function openHaber(id, push){
   for(var i=0;i<N.length;i++){ if(String(N[i].id)===String(id)){ n=N[i]; break; } }
   if(!n) return false;
   var m=document.getElementById('haber-media');
-  if(m){ m.className='haber-media '+(n.c||'nc1'); m.innerHTML = n.img?('<img src="'+n.img+'" alt=""/>'):('<span class="thumb-fb">'+svi('news',56)+'</span>'); }
+  if(m){ m.className='haber-media '+(n.c||'nc1'); m.innerHTML = haberFoto(n,56); }
   var de=document.getElementById('haber-date'); if(de) de.textContent=n.date||'';
   var ti=document.getElementById('haber-title'); if(ti) ti.textContent=n.title||'';
   var ds=document.getElementById('haber-desc'); if(ds) ds.textContent=n.desc||'';
@@ -1874,7 +1897,7 @@ function loadAsistan(cb){
   if(window.DGAsistan){ if(cb) cb(); return; }
   if(_dgaL){ if(cb) _dgaL.push(cb); return; }
   _dgaL=cb?[cb]:[];
-  var s=document.createElement('script'); s.src='asistan.js?v=6'; s.async=true;
+  var s=document.createElement('script'); s.src='asistan.js?v=8'; s.async=true;
   s.onload=function(){var q=_dgaL||[];_dgaL=0;q.forEach(function(f){try{f();}catch(e){}});};
   s.onerror=function(){var had=_dgaL&&_dgaL.length;_dgaL=0;if(s.parentNode)s.parentNode.removeChild(s);if(had)toast('Asistan şu an açılamadı. Lütfen sayfayı yenileyip tekrar deneyin.','err');};
   document.head.appendChild(s);

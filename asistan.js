@@ -121,6 +121,7 @@
         'Hoş geldiniz. Sorularınızı sitemizdeki bilgilerle cevaplıyorum. Nereden başlayalım?'
       ];
     },
+    konudisi: ['O konuda bilgim yok. Ben sendika, üyelik ve işyerindeki haklarla ilgili sorulara bakıyorum. O taraftan bir sorunuz varsa buyurun.', 'Bu benim bildiğim bir konu değil, sizi yanıltmak istemem. İşinizle ya da haklarınızla ilgili bir şey varsa hemen bakalım.'],
     yakin: [
       'Kusura bakmayın, tam anlayamadım. Bunlardan birini mi soruyordunuz? Değilse başka türlü yazın, tekrar bakayım.',
       'Bunu tam çıkaramadım, yanlış yönlendirmek de istemem. Aşağıdakilerden biri olabilir mi? Olmazsa WhatsApp\'tan sorun, arkadaşlarımız cevaplasın.'
@@ -473,7 +474,7 @@
       v: function (D) { return vary('eposta', ['E-posta adresimiz: ' + D.email, 'Bize ' + D.email + ' adresinden yazabilirsiniz. Acil durumlarda telefon daha hızlıdır.']); },
       acts: function (D) { return [{ t: 'E-posta gönder', href: 'mailto:' + D.email, kind: 'ghost' }]; } },
 
-    { id: 'sosyal', sec: 'İletişim', label: 'Sosyal medya', ex: ['Instagram hesabınız var mı?', 'Sosyal medyada neredesiniz?'],
+    { id: 'sosyalmedya', sec: 'İletişim', label: 'Sosyal medya', ex: ['Instagram hesabınız var mı?', 'Sosyal medyada neredesiniz?'],
       k: ['instagram', 'insta', 'facebook', 'twitter', 'sosyal medya', 'hesabiniz', 'takip etmek', 'x hesab'],
       v: ['Bizi Instagram, Facebook ve X\'te @gemiissendika adıyla bulabilirsiniz. Haberleri, duyuruları, toplu sözleşme gelişmelerini ve etkinliklerimizi oradan da paylaşıyoruz.\n\nÜyelikle ilgili bir sorunuz varsa WhatsApp ya da telefon daha hızlı olur.',
         'Sosyal medya hesaplarımız @gemiissendika adıyla açık. Takip ederseniz yeni imzalanan sözleşmelerden ve etkinliklerden haberdar olursunuz.\n\nAşağıdaki düğmelerden istediğinizi açabilirsiniz.'],
@@ -963,6 +964,21 @@
       k: ['ise gec kaldim ne olur'],
       v: ['Bir kere geç kaldınız diye işten çıkaramazlar. En fazla geç kaldığınız süreyi maaşınızdan düşebilirler. Ceza keseceklerse sözleşmede yazılı olması gerekir (4857 sayılı Kanun, madde 38).\n\nAma habersiz üst üste 2 iş günü gitmemek ciddi sonuç doğurur, tazminatsız çıkarma sebebi olabilir. Gidemeyecekseniz mutlaka mesajla haber verin, raporunuz varsa hemen gönderin.'],
       legal: 1, chips: ['Benden savunma istediler', 'Rapor aldım diye çıkarabilirler mi?'] },
+
+    { id: 'isciolumu', sec: 'Çalışma hayatı', label: 'İş kazasında ölüm', ex: ['İş arkadaşımız iş kazasında hayatını kaybetti'],
+      k: ['is arkadasimiz is kazasinda hayatini kaybetti'],
+      v: ['Başınız sağ olsun. Çok üzgünüm.\n\nŞu an önemli olanlar:\n• Polise ya da jandarmaya hemen, SGK\'ya 3 iş günü içinde haber verilmesi gerekiyor (5510 sayılı Kanun, madde 13)\n• Olay yeri değiştirilmesin, görenlerin adı yazılsın\n• Kimse aceleyle bir kâğıt imzalamasın\n\nAilenin SGK\'dan gelir ve işverenden tazminat hakkı doğabilir. Bizi hemen arayın ya da WhatsApp\'tan yazın, yanınızda olalım.'],
+      legal: 1, acts: function (D) { return contactActs(D); } },
+
+    { id: 'ibadet', sec: 'Çalışma hayatı', label: 'Namaz ve cuma izni', ex: ['Namaz için izin var mı?'],
+      k: ['namaz icin izin var mi'],
+      v: ['İş Kanunu\'nda namaz için ayrı bir izin yazmıyor. Ama mola sizin zamanınızdır, molada istediğinizi yaparsınız.\n\nMola saatinin cumaya denk getirilmesini isteyebilirsiniz, bunu birkaç arkadaş birlikte söylerseniz daha kolay olur. Toplu iş sözleşmesine de yazılabilir.\n\nİnancınız yüzünden size farklı davranmaları ise yasak (4857 sayılı Kanun, madde 5).'],
+      legal: 1, chips: ['Mola hakkım ne kadar?', 'Bana ayrımcılık yapıyorlar'] },
+
+    { id: 'darp', sec: 'Çalışma hayatı', label: 'İşyerinde şiddet', ex: ['Patron bana vurdu'],
+      k: ['patron bana vurdu'],
+      v: ['Çok geçmiş olsun. Kimsenin size el kaldırmaya hakkı yok, bu suçtur.\n\n• Hemen hastaneye gidip darp raporu alın\n• Karakola ya da savcılığa şikâyette bulunun, tehlike sürüyorsa 112\'yi arayın\n• Görenlerin adını yazın, kamera varsa söyleyin\n\nBu durumda işi haklı sebeple bırakıp kıdem tazminatınızı isteyebilirsiniz ama süre kısa, 6 iş günü (4857 sayılı Kanun, madde 24 ve 26). İstifa yazmadan önce bize yazın.'],
+      legal: 1, acts: function (D) { return contactActs(D); } },
 
     { id: 'istifabaski', sec: 'Çalışma hayatı', label: 'Sendikadan istifa baskısı', ex: ['Sendikadan istifa edin diyorlar'],
       k: ['sendikadan istifa edin diyorlar'],
@@ -1648,8 +1664,8 @@
     return out;
   }
 
-  var ctx = { last: null, lastTopic: null, miss: 0, offer: null, detail: null, turn: 0, davet: 0, davetT: 0, bekle: 0 };
-  function reset() { ctx.last = null; ctx.lastTopic = null; ctx.miss = 0; ctx.offer = null; ctx.detail = null; ctx.turn = 0; ctx.davet = 0; ctx.davetT = 0; ctx.bekle = 0; lastV = {}; }
+  var ctx = { last: null, lastTopic: null, miss: 0, offer: null, detail: null, turn: 0, davet: 0, davetT: 0, bekle: 0, kim: {} };
+  function reset() { ctx.last = null; ctx.lastTopic = null; ctx.miss = 0; ctx.offer = null; ctx.detail = null; ctx.turn = 0; ctx.davet = 0; ctx.davetT = 0; ctx.bekle = 0; ctx.kim = {}; lastV = {}; }
   var DETAIL = prepAll(['genel bilgi', 'bilgi ver', 'haklarimi anlat', 'kanun ne diyor', 'maddeleri', 'once bilgi']);
   function waText(lbl) { return !lbl || lbl === 'bir konu' ? 'Merhaba, bir konuda görüşmek istiyorum.' : 'Merhaba, ' + lbl + ' hakkında görüşmek istiyorum.'; }
   function ctaFor(D, lbl) {
@@ -1732,6 +1748,75 @@
     return D.news.filter(function (h) { return tutar(fold(h.title + ' ' + (h.desc || '')).split(' '), T) === 1; }).slice(0, n)
       .map(function (h) { return { id: h.id, title: h.title, date: h.date }; });
   }
+  var BYN = null, BYN_ID = {}, BYN_Y = 0;
+  function bynAc(buf) {
+    var v = new DataView(buf), i, n, o = 24, m = {};
+    if (buf.byteLength < 24 || v.getUint32(0, false) !== 0x44474231) return false;
+    m.B = v.getUint16(4, true); m.d = v.getUint16(6, true); m.C = v.getUint16(8, true); n = v.getUint32(12, true); m.so = v.getFloat32(16, true); o = 20;
+    var s = '', a8 = new Uint8Array(buf);
+    for (i = 0; i < n; i++) s += String.fromCharCode(a8[o + i]);
+    m.ids = s.replace(/ +$/, '').split(','); o += n;
+    m.b = []; for (i = 0; i < m.C; i++) m.b.push(v.getFloat32(o + i * 4, true)); o += m.C * 4;
+    m.O = new Int8Array(buf, o, m.C * m.d); o += m.C * m.d;
+    m.s = new Float32Array(m.B); for (i = 0; i < m.B; i++) m.s[i] = Math.pow(2, a8[o + i] / 16 - 14); o += m.B;
+    m.E = new Uint8Array(buf, o, m.B * m.d / 2);
+    if (m.ids.length !== m.C) return false;
+    BYN_ID = {}; for (i = 0; i < m.C; i++) BYN_ID[m.ids[i]] = i;
+    BYN = m; return true;
+  }
+  function bynKarma(s, B) {
+    var x = 2166136261, i;
+    for (i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = (x + (x << 1) + (x << 4) + (x << 7) + (x << 8) + (x << 24)) >>> 0; }
+    x ^= x >>> 15; return (x >>> 0) % B;
+  }
+  function bynBak(t) {
+    if (!BYN || !t) return null;
+    var m = BYN, W = t.split(' ').slice(0, 60), h = new Float32Array(m.d), n = 0, i, j, k, u, c, w, z, T = 0, mx = -1e9, P = new Float32Array(m.C), R = [];
+    function ekle(s) {
+      var r = bynKarma(s, m.B), p = r * m.d / 2, sc = m.s[r], y, e;
+      for (y = 0; y < m.d; y += 2) { e = m.E[p++]; h[y] += ((e & 15) - 8) * sc; h[y + 1] += ((e >> 4) - 8) * sc; }
+      n++;
+    }
+    for (i = 0; i < W.length; i++) {
+      w = W[i]; ekle('w' + w);
+      if (w.length > 4) ekle('p' + w.slice(0, 5));
+      if (i) ekle('b' + W[i - 1].slice(0, 5) + ' ' + w.slice(0, 5));
+      z = '<' + w + '>';
+      for (k = 3; k <= 4; k++) for (j = 0; j + k <= z.length; j++) ekle(z.slice(j, j + k));
+    }
+    for (c = 0; c < m.C; c++) { T = 0; for (u = 0; u < m.d; u++) T += m.O[c * m.d + u] * h[u]; P[c] = T * m.so / Math.sqrt(n) + m.b[c]; if (P[c] > mx) mx = P[c]; }
+    T = 0; for (c = 0; c < m.C; c++) { P[c] = Math.exp(P[c] - mx); T += P[c]; }
+    for (c = 0; c < m.C; c++) { P[c] /= T; if (P[c] > .04) R.push({ id: m.ids[c], p: P[c] }); }
+    R.sort(function (a, b) { return b.p - a.p; });
+    return { P: P, ilk: R[0] || { id: 'yok', p: 0 }, R: R };
+  }
+  function bynP(S, id) { var i = BYN_ID[id]; return S && i !== undefined ? S.P[i] : 0; }
+  var BYN_OZ = '696be22051587d0e28b9cbfcbe71660c0210e116d09524f815a6857838578c89', BYN_BOY = 424616;
+  function bynOz(b) {
+    if (b.byteLength !== BYN_BOY || !window.crypto || !crypto.subtle) return Promise.resolve(false);
+    return crypto.subtle.digest('SHA-256', b).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('') === BYN_OZ;
+    });
+  }
+  function bynYukle() {
+    if (BYN || BYN_Y || !window.fetch) return;
+    BYN_Y = 1;
+    fetch('asistan-beyin.bin?v=' + BYN_OZ.slice(0, 8), { credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return bynOz(b).then(function (ok) { if (ok) bynAc(b); }); }).catch(function () { BYN_Y = 0; });
+  }
+  var BYN_ES = { babaizni2: 'babaizni', izinvar: 'yabanci', tacizkime: 'taciz' };
+  function bynCevap(S, D, W, text, noLead) {
+    var id = BYN_ES[S.ilk.id] || S.ilk.id, t = TOPIC(id);
+    if (!t) return null;
+    if (t.u) return urgent(t, D);
+    if (S.ilk.p >= .55 || t.small || noLead || !t.label || /^(?:taciz|darp|isciolumu|ruhsal|kotuyum)/.test(id)) return build(t, D, W, text, noLead);
+    var c = build(t, D, W, text, true), o = S.R.slice(1).map(function (x) { return TOPIC(x.id); }).filter(function (x) { return x && x !== t && !x.small && x.ex && x.ex.length; }).slice(0, 2).map(function (x) { return x.ex[0]; });
+    if (c && c.t) {
+      c.t = 'Sorunuzu "' + t.label.replace(/[?.!]+$/, '') + '" diye anladım. Yanlış anladıysam aşağıdan seçin ya da başka türlü yazın.\n\n' + c.t;
+      c.chips = o.concat((c.chips || []).filter(function (x) { return o.indexOf(x) < 0; })).slice(0, 4);
+    }
+    return c;
+  }
+
   var HAM = '', YER_RE = /\b(?:(?:istanbul|ankara|izmir|kocaeli|bursa|sakarya|tekirdag|yalova|antalya|adana|mersin|hatay|samsun|trabzon|zonguldak|canakkale|balikesir|manisa|denizli|aydin|mugla|konya|kayseri|eskisehir|gaziantep|urfa|sanliurfa|diyarbakir|kirklareli|edirne|duzce|karabuk|bartin|kastamonu|giresun|ordu|rize|artvin|corum|amasya|afyon|kutahya|bilecik|isparta|burdur|malatya|elazig|erzurum|erzincan|sivas|yozgat|kirikkale|aksaray|nigde|nevsehir|osmaniye|kahramanmaras|adiyaman|mardin|batman|siirt|sirnak|hakkari|esenyurt|beylikduzu|hadimkoy|arnavutkoy|basaksehir|kirac|avcilar|kucukcekmece|buyukcekmece|catalca|silivri|bagcilar|esenler|gungoren|bahcelievler|bakirkoy|zeytinburnu|ambarli|halkali|ikitelli|sultangazi|gaziosmanpasa|eyup|tuzla|pendik|kartal|maltepe|kadikoy|umraniye|sancaktepe|sultanbeyli|cekmekoy|atasehir|dudullu|sile|beykoz|gebze|darica|dilovasi|cayirova|korfez|izmit|golcuk|derince|kartepe|corlu|cerkezkoy|kapakli|ergene|luleburgaz|muratli|altinova|gemlik|inegol|nilufer|orhangazi|mudanya|aliaga|torbali|kemalpasa|menemen|cigli|bornova|iskenderun|dortyol|payas|bandirma|eregli|adapazari|hendek|akyazi)\w{0,9}|(?:van|mus|agri|bolu|usak|kars|tokat|sinop)(?:da|de|ta|te|dayim|deyim|tayim|teyim))\b/;
   function birles(t) { return t.replace(/\bis (veren|yeri?)/g, 'is$1').replace(/\biskolu\b/g, 'iskolu'); }
   function hazir(id, D, W, text, on) { var a = build(TOPIC(id), D, W, text, true); if (on && !/^Evet/.test(a.t)) a.t = on + a.t;
@@ -1794,6 +1879,9 @@
     if (/^(?:burasi |orasi )?sendika mi(?:siniz)?(?: orasi| burasi)?$/.test(t)) return hazir('evetsendika', D, W, t);
     if (/\bhakkim\w* (?:nasil|nerede|kimden)|\bhakkimi (?:nasil )?(?:al|ara|iste)/.test(t)) return hazir('hakalma', D, W, t);
     if (/\bise gec|\bgec kal(?:dim|inca|irsam)\b.*\b(?:is|kes|ceza|ne olur)|\bdevamsizlik|\bise gitmedim/.test(t)) return hazir('gecisi', D, W, t);
+    if (/\bis kazasin\w* .*\b(?:hayatini kaybet|vefat|olen|olum)|\b(?:isci|is arkadas|usta|calisan)\w* .*\b(?:hayatini kaybet|vefat et|can verdi)/.test(t)) return hazir('isciolumu', D, W, t);
+    if (/\bnamaz|\bcumaya|\bcuma (?:nam|icin)|\bibadet|\bmescit/.test(t)) return hazir('ibadet', D, W, t);
+    if (/\b(?:patron|mudur|sef|amir|usta|ustabasi|isveren|formen)\w*\b(?: \w+){0,3} (?:dovdu|vurdu|tokat|tekme|yumruk|saldirdi|darp)|\bdayak (?:yed|at)|\bdarp/.test(t) && !/\b(?:kalca|popo|gogs)/.test(t)) return hazir('darp', D, W, t);
     if (/\bsendika\w* (?:istifa|cik|ayril)\w*\b.*\b(?:etmezse|etmezsen|etmezseniz|diyor|diyorlar|dedi|dediler|yoksa|goster\w*|istiyor|istiyorlar|zorluyor\w*|baski\w*)\b/.test(t) || /\be devlet\w*\b.*\b(?:actir|acti|bakti|baktilar|kontrol et|gosterin|gostermemi|istedi|istediler)/.test(t) && !/\bsifremi unut/.test(t)) return hazir('istifabaski', D, W, t);
     if (/\b(?:ses kayd|gizli cekim|gizlice (?:cek|kayd)|kayit alsam|video cek)/.test(t)) return hazir('seskaydi', D, W, t);
     if (/\b(?:adamlarim|elemanlarim|ekibim|iscilerim)\b.*\b(?:uye|sendika)|\b(?:engelle|vazgecir)\w*\b.*\b(?:diyor|istiyor|dedi)/.test(t)) return hazir('formenarada', D, W, t);
@@ -1946,13 +2034,15 @@
     if (/\b(?:paketleme|sevkiyat|mal kabul|elleclem|istif|raf|toplama|tasnif)\w*\b.*\b(?:bolum|calis|yim|eleman|gorev)/.test(t) && !uye) return hazir('isim', D, W, t);
     if (/\bguvenm(?:iyor|em)|\bbasima (?:is|bela|dert)|\bbasim agri/.test(t)) return hazir('guven', D, W, t);
     if (/\b(?:eleman|personel|isci) (?:al|ar)(?:iyor|ir|an|iyo)|\bise al(?:iyor|ir)|\bis basvuru|\bbana is (?:bul|ver)|\bis bul(?:ur|abil)|^is var mi$|\bissizim\b/.test(t) && !/issizlik/.test(t)) return hazir('isilani', D, W, t);
-    if (/\buyelik (?:para|ucret|bedel|kac)|\bpara\b(?: \w+)? (?:istiyor|ister|aliyor|alir|odeyece|odeyecek|odeniyor|odenir)|\bne kadar (?:kes|od)|\bkac (?:para|lira|tl) (?:od|kes|al|ver|tut)|\b(?:maas|ucret)\w* .*\bkes(?:ilecek|ilir|er mi|iyor mu)/.test(t) && !/\b(?:mesai|kidem|izin|ceza)/.test(t)) return hazir('aidat', D, W, t);
+    if (/\buyelik (?:para|ucret|bedel|kac)|\bpara\b(?: \w+)? (?:istiyor|ister|aliyor|alir|odeyece|odeyecek|odeniyor|odenir)|\bne kadar (?:kes|od)|\bkac (?:para|lira|tl) (?:od|kes|al|ver|tut)|\b(?:maas|ucret)\w* .*\bkes(?:ilecek|ilir|er mi|iyor mu)/.test(t) && !/\b(?:mesai|kidem|izin|ceza|cikar|cikis|attilar|ihbar|tazminat|greve?)/.test(t)) return hazir('aidat', D, W, t);
     if (/\b(?:istedigim zaman|sonradan|sonra|pisman).*\b(?:ayril|cikabil|cikar|vazgec|birak)|\bvazgec(?:er|ebil|mek|sem)|\buyelig?\w* .*\b(?:iptal|sonlandir|sildir)|\bnasil (?:ayril|iptal)/.test(t) && !oldu) return hazir('ayrilma', D, W, t);
+    if (/\b(?:kalca|popo|gogs|bacag)\w*\b(?: \w+){0,2} (?:vur|dokun|elle|sik|bak)/.test(t)) return hazir('taciz', D, W, t);
+    if (/^(?:kim|hangi)\w* .*\b(?:anlasma|sozlesme)\w*\b.*\b(?:imzala|yapt|var)|\bkimlerle (?:anlas|sozlesme)/.test(t)) return hazir('isyerleri', D, W, t);
     if (/\bzorla .*mesai|\bmesai\w* .*(?:zorla|zorunlu|mecbur)|\bmesaiye kalmak zorunda/.test(t)) return hazir('zorlamesai', D, W, t);
     if (/\bpara(?:mi|miz|mizi) (?:alam|verm|yatirm|vermiyor)/.test(t) && !/mesai|kidem|tazminat/.test(t)) return urgent(TOPIC('maas'), D);
     if (/\bkayd(?:imi|im|olmak) ?(?:yap|al|et)|\bbeni uye yap|\buye ol(?:ucam|cam|acagim|mak istiyorum).*\byardim/.test(t)) return hazir('uyelik', D, W, t);
     if (/\b(?:yabanci|suriyeli|afgan|ozbek|turkmen|iranli|multeci|calisma izni|vatandas degil)/.test(t) && !/yabanci dil|bayrak/.test(t)) return hazir('yabanci', D, W, t);
-    if (!/\bsube|\bnerede\w*|\badres|\btelefon|\bsaat|\bhaber|\betkinlik|\bis ari|\bdava|\bkacta/.test(t) && YER_RE.test(t) && !oldu && (alan || /\b(?:calis|isyer|firma|sirket|isci|fabrika|benim|bizim|burasi|orda|orada|yerim)/.test(t) || W.length <= 3 && ctx.bekle === ctx.turn) && !/\b(?:genel kurul|etkinlik|mac|gezi|tur)\b/.test(t) && !findCompanies(D, W, t).length && !baska) return hazir('yer', D, W, t);
+    if (!/\bsube|\btasin|\bnakl|\bgonder(?:iyor|ecek|mek)|\bgotur|\bdiger|\bobur|\bsehir degis|\bnerede\w*|\badres|\btelefon|\bsaat|\bhaber|\betkinlik|\bis ari|\bdava|\bkacta/.test(t) && YER_RE.test(t) && !/\b(?:zam|maas|mesai|cikar|izin|iznim|tazminat|sigorta|kaza|vardiya|bagir|hakaret|prim)/.test(t) && !oldu && (alan || /\b(?:calis|isyer|firma|sirket|isci|fabrika|benim|bizim|burasi|orda|orada|yerim)/.test(t) || W.length <= 3 && ctx.bekle === ctx.turn) && !/\b(?:genel kurul|etkinlik|mac|gezi|tur)\b/.test(t) && !findCompanies(D, W, t).length && !baska) return hazir('yer', D, W, t);
     if (/\b(?:taseron|forklift|depoc|operator|kaynakci|vinc|boyaci|elleclem|paketle|raspaci|montaj)\w*|\b(?:depo|antrepo|liman|tersane|gemi)\w* (?:calis|isci|gorev|uye)/.test(t) && /\b(?:uye ol|olur mu|olabil|olamam|olabilir|sorun olur|fark eder)/.test(t) && !findCompanies(D, W, t).length) return hazir('kimuye', D, W, t, 'Evet, olabilirsiniz. ');
     return null;
   }
@@ -1965,13 +2055,23 @@
     if (has(W, text, POL_HARD) && !has(W, text, POL_OK) || has(W, text, POL_SOFT) && !strong) {
       return A('siyaset', vary('siyaset', S.siyaset), { chips: ['Neler sorabilirim?', 'Haklarım neler?'] });
     }
-    if (has(W, text, BAD) && (!strong || best.small)) return A('kaba', vary('kaba', S.kaba), { acts: contactActs(D) });
 
     var ek = D.ek.length ? ekBul(D, W, text) : null;
     if (ek) return ekCevap(ek);
-    if (/\bintihar|\bcanima kiy|\bolmek ist|\bolsem de|\byasamak istemi|\bkendimi (?:oldur|as)|\bkendime zarar/.test(HAM || text)) return A('kriz', 'Bunu yazdığınız için teşekkür ederim, sizi ciddiye alıyorum.\n\nŞu an kendinize zarar vermeyi düşünüyorsanız lütfen hemen 112\'yi arayın ya da en yakın acile gidin. Yalnız kalmayın, güvendiğiniz birini şimdi arayın ve yanınıza çağırın.\n\nİş, para, patron, bunların hepsi sonra birlikte bakılacak şeyler. Önce siz. Şu anda yanınızda biri var mı?', {});
+    if (/\bintihar|\bcanima kiy|\bolmek ist|\bolsem de|\byasamak istemi|\bkendimi (?:oldur|as(?!ansor)|vur|yak)|\bkendime zarar/.test(HAM || text)) return A('kriz', 'Bunu yazdığınız için teşekkür ederim, sizi ciddiye alıyorum.\n\nŞu an kendinize zarar vermeyi düşünüyorsanız lütfen hemen 112\'yi arayın ya da en yakın acile gidin. Yalnız kalmayın, güvendiğiniz birini şimdi arayın ve yanınıza çağırın.\n\nİş, para, patron, bunların hepsi sonra birlikte bakılacak şeyler. Önce siz. Şu anda yanınızda biri var mı?', {});
     var ny = niyet(HAM || text, D) || (HAM && HAM !== text ? niyet(text, D) : null);
-    if (ny) return ny;
+    var Z = bynBak(HAM || text), zi = Z ? Z.ilk : null;
+    if (!ny && strong && best.small && W.length <= 3 && !(zi && zi.p >= .8)) return build(best, D, W, text, noLead);
+    if (/(?:^|\s)(?:öldü|ölmüş|ölen|öldüler|hayatını kaybet)/i.test(q) && /arkadaş|işçi|usta|iskele|makine|fabrika|tersane|depo|gemi|vinç|elektrik|işte|kazas/i.test(q) && !/anne|baba|dede|nine|kayın|dayı|amca|teyze|hala|eşim|çocuğ|kardeş/i.test(q)) return build(TOPIC('isciolumu'), D, W, text, true);
+    if (/(?:^|\s)(?:öldü|vefat et|kaybettik)/i.test(q) && /anne|baba|dede|nine|kayın|kaynan|dayı|amca|teyze|hala|eşim|kardeş/i.test(q) && W.length <= 8) return build(TOPIC('mazeret'), D, W, text, true);
+    if (/\bkime (?:soyle|anlat)\w* bilmiyorum/.test(text)) return build(TOPIC('tacizkime'), D, W, text, true);
+    if (/\bsahte (?:rapor|belge|evrak)/.test(text)) return A('konudisi', 'Buna yardımcı olamam, sahte belge başınızı ciddi derde sokar. Hastaysanız doktora gidin, raporunuzu alınca haklarınıza birlikte bakarız.', { chips: ['Raporluyken maaş alır mıyım?'] });
+    if (/\b(?:hangi ilac|ilac (?:ne|ic)|ne ilac)/.test(text)) return A('konudisi', 'İlaç konusunda bir şey söylemem doğru olmaz, eczacınıza ya da doktorunuza sorun. Kendinizi kötü hissediyorsanız 112\'yi arayın. Geçmiş olsun.', {});
+    if (/\b(?:kurt|alevi|arap|laz|dogulu|suriyeli|roman|sunni)(?:ler|lar|e|um|yim|lere|lara|im)?\b.*\b(?:is verm|almiyor|dislan|kotu davran|asagil|ayri)/.test(text)) return build(TOPIC('ayrimcilik'), D, W, text, true);
+    if (ny) {
+      if (zi && zi.p >= .7 && zi.id !== ny.id && zi.id !== 'yok' && ny.id !== 'uzun' && bynP(Z, ny.id) < .04 && W.length <= 14) return bynCevap(Z, D, W, text, noLead) || ny;
+      return ny;
+    }
 
     if (W.length <= 3 && ctx.offer && has(W, text, YES) && !has(W, text, NO) && (!strong || best.small)) {
       return build(TOPIC(ctx.offer), D, W, text);
@@ -1995,12 +2095,15 @@
       return build(TOPIC(ctx.detail), D, W, text, true);
     }
     if (strong && best.id === 'isim' && W.length > 3) best = TOPIC('kimuye');
-    if (strong && best.u) return urgent(best, D);
+    if (strong && best.u && !(zi && zi.p >= .5 && zi.id !== best.id && bynP(Z, best.id) < .05)) return urgent(best, D);
     if (strong && best.id === 'haberler') {
       var ht = anlamli(text), hs = haberBul(D, ht, 4);
       if (hs.length) return A('haberler', vary('haberara', ['Bu konuda bulduğum haberler:', 'Sitemizde şunları buldum:']), { news: hs, acts: [{ t: 'Tüm haberler', go: 'haberler', kind: 'ghost' }] });
     }
     if (strong && best.gen && W.length >= 4 && !/\b(?:nasil|olmak ist|olabil|olunur|olunuyor|basvur|kayit|kaydol|haklarim|haklarimiz|haklari|olayim|olcam|olucam|olacagim|yapmak ist|link|adim|kanun|yasa|hukuk)/.test(text)) strong = false;
+    if (strong && zi && zi.p >= .5 && zi.id === 'yok' && bynP(Z, best.id) < .1) return A('konudisi', vary('konudisi', S.konudisi), { chips: ['Neler sorabilirim?', 'Haklarım neler?'] });
+    if (Z && !(strong && (best.id === zi.id || bynP(Z, best.id) >= .15)) && !(/^(?:isyerikontrol|isyerleri|orgutlumu)$/.test(zi.id) && /\bsendika(?:niz|si)? var/.test(text) && W.length <= 7) && zi.id !== 'yok' && zi.p >= .35) return bynCevap(Z, D, W, text, noLead);
+    if (strong && zi && bs < 9 && bynP(Z, best.id) < .02) strong = false;
     if (strong) return build(best, D, W, text, noLead);
     if (W.length >= 3 && has(W, text, CO_CUE) && /\b(?:var mi|varmi|var misiniz|orgutlu|listede)/.test(text) && /\b(?:sendika|sozlesmeniz|orgutlu|uyeniz|misiniz|listede|firma|sirket|tersane|liman|depo|fabrika)/.test(text) && !/^(?:sendika|sendikanin|sendikali|uye)\b|\b(?:servis|yemek|izin|izni|hakki|yardim|payi|sozlesmede|mola|ikramiye)\b/.test(text)) {
       return A('isyeriyok', vary('isyeriyok', S.isyeriyok), { acts: [{ t: 'Tüm listeyi gör', go: 'sozlesmeler', kind: 'ghost' }].concat(contactActs(D)), chips: ['İşyerimde sendika yok', 'Hangi işyerlerindesiniz?'] });
@@ -2014,7 +2117,7 @@
   }
 
   var UNLU = /[aeiou]/, EKLER = /^(?:lar|ler|lari|leri|im|um|m|in|un|n|i|u|si|su|yi|yu|a|e|ya|ye|na|ne|ni|nu|da|de|ta|te|dan|den|tan|ten|nda|nde|ndan|nden|la|le|yla|yle|nin|nun|imiz|umuz|miz|muz|iniz|unuz|niz|nuz|siniz|sunuz|yiz|yuz|iz|uz|yim|yum|sin|sun|li|lu|siz|suz|lik|luk|ligi|lugu|ci|cu|ki|dir|dur|tir|tur|ca|ce|digi|dugu|tigi|tugu|digim|dugum|tigim|tugum|mak|mek|ma|me|acak|ecek|acagim|ecegim|iyor|uyor|yor|an|en|ip|up|mis|mus|ti|di|tu|du|mali|meli|ir|ur|ar|er|maz|mez|sa|se|inca|ince)+$/;
-  var EKSOZ = 'yasinda numarami numaram baska zaman isyerlerini yararsin bulamiyorum birakayim yararlanirim kuruldu nedir nasil neden kac nerede nereden nereye kimdir hangi hangisi var yok misiniz musunuz miyim muyum yapilir yapacagim yapayim yapmaliyim istiyorum istiyoruz istiyorlar ediyorum ediyorlar oluyor olur olurum olurdu olacak olacagim olmak olmaz verir veriyor vermiyor vermiyorlar verilir verilmiyor aliyor alirim alabilir alabilirim alamadim alamiyorum calisiyorum calisiyoruz calisan calisma ogrenebilir hakkinda bilgi bilgi almak hesaplanir hesaplama suresi sureleri sartlari sart gun gunu hafta ay yil saat dakika zaman para ucret ucreti odenmiyor odenmedi odemiyor odemiyorlar yatmadi yatmiyor yapilmamis yapmiyor yapiyorlar attilar attiler cikardilar cikarildim cikarildi cikmak cikarma kovuldum atildim gecirdim oldum yerlerindesiniz isyerlerindesiniz numaraniz numarasi adresiniz sendika sendikaya sendikadan sendikasi uyelik uyelikten uyeligi maas maasim maasimi izin izni iznim grev mesai kidem ihbar tazminat tazminati kaza kazasi destek destegi mahkeme avukat bana beni bize sizi sizin bizim bizi ben biz siz merhaba selam tesekkurler lutfen tamam evet hayir simdi sonra once gibi icin kadar ama fakat cunku daha cok cok az hic herkes kimse sey seyler bir iki uc dort bes';
+  var EKSOZ = 'babaanne babaannem anneanne anneannem kayinpeder kayinpederim kayinvalide dayim amcam teyzem halam dedem masal masallar masallari vefat kalca kalcama popoma namaz namazi cuma dovdu doverim imzaladiniz iskele iskeleden yasinda numarami numaram baska zaman isyerlerini yararsin bulamiyorum birakayim yararlanirim kuruldu nedir nasil neden kac nerede nereden nereye kimdir hangi hangisi var yok misiniz musunuz miyim muyum yapilir yapacagim yapayim yapmaliyim istiyorum istiyoruz istiyorlar ediyorum ediyorlar oluyor olur olurum olurdu olacak olacagim olmak olmaz verir veriyor vermiyor vermiyorlar verilir verilmiyor aliyor alirim alabilir alabilirim alamadim alamiyorum calisiyorum calisiyoruz calisan calisma ogrenebilir hakkinda bilgi bilgi almak hesaplanir hesaplama suresi sureleri sartlari sart gun gunu hafta ay yil saat dakika zaman para ucret ucreti odenmiyor odenmedi odemiyor odemiyorlar yatmadi yatmiyor yapilmamis yapmiyor yapiyorlar attilar attiler cikardilar cikarildim cikarildi cikmak cikarma kovuldum atildim gecirdim oldum yerlerindesiniz isyerlerindesiniz numaraniz numarasi adresiniz sendika sendikaya sendikadan sendikasi uyelik uyelikten uyeligi maas maasim maasimi izin izni iznim grev mesai kidem ihbar tazminat tazminati kaza kazasi destek destegi mahkeme avukat bana beni bize sizi sizin bizim bizi ben biz siz merhaba selam tesekkurler lutfen tamam evet hayir simdi sonra once gibi icin kadar ama fakat cunku daha cok cok az hic herkes kimse sey seyler bir iki uc dort bes';
   var KISA = { bisey: 'bir sey', bisi: 'bir sey', birsey: 'bir sey', bsey: 'bir sey', napicam: 'ne yapacagim', napcam: 'ne yapacagim', napayim: 'ne yapayim', napmaliyim: 'ne yapmaliyim', napmam: 'ne yapmam', nolur: 'ne olur', noldu: 'ne oldu', nolcak: 'ne olacak', nolacak: 'ne olacak', dakka: 'dakika', dk: 'dakika', nerde: 'nerede', nerden: 'nereden', bi: 'bir', mobink: 'mobbing', mobing: 'mobbing', mesay: 'mesai', sndka: 'sendika', snd: 'sendika', nsl: 'nasil', whatsap: 'whatsapp', watsap: 'whatsapp', vatsap: 'whatsapp', telfon: 'telefon', nail: 'nasil', nasi: 'nasil', nden: 'neden', sendkia: 'sendika' };
   var KORU = {}; 'bile yer ayni oldugunu oldugu alan bazi bin kisa sure pek buna oyun beri surekli gorev tarih hazir takim harika nisan agir ifade resim sanat adim ders olay toplam sarki etme alip deger kullanilan yayin baba bilim genis haziran olma olmali ekim kara olmadigini tatli asil site osmanli tespit edip hasta basbakan dogu gelip musluman olduguna aydin disi ihtiyaci deli gucu sert ornegin gelin ismi asiri hasan park parca ogretim oldugundan olmadigi terk olamaz sari yan alman kismi yerli bagimsiz insa alarak kis ogretmen bilinen sunu koruma yapilmis almanya asik dahi haydi hepimiz ihtiyac arac iran yaptik yaparak sampiyon gurur karanlik tarihli cumhurbaskanligi hani kafa olacagini anayasa surece uretim alma degisik kayip seri zeki gelince kaya olmayacak osman evli cevre arap baglanti dile onur ordu oglum saha vakti akil esit sinir anlasma ilac anlam gul kati kedi lise olmuyor pasa sevdigim adil evin resmen yayinlanan dusunce ekmek olasi atan gercegi duzgun emir etki misir nesil bayrak dost koyu oldugunda hoca suru cekici vergi olen agri cami eser hastalik kimyasal dusun gezi karadeniz konuk haci sakarya verdik onem denilen degisiklik gelismis hazirlik kaptan kismini meydan selim surpriz yasak anlamak gunduz kuru banka eren fikri gelmek oldugun forma inan islem kursun yarali cirkin bayragi kurtulus moda problem acan oldugunuz yargi yemegi hepiniz kural sivi cekip direk duvar sinirli uretilen analiz ayakkabi gelistirme konser sevdigi geregi istegi manisa muhendislik olmek bilmiyor deri derim hukum italyan iskence yaris sor sunucu tasi yakit yara yedek burak dusunmek kadir olacagi oldugunun degisen hastane hazirlanan iman isletim masaj tehlike omur arayip acilis bildigim fen hadis kaldik kapak kurum kusursuz serisi sevdigini tadi uzman yapildigi ornegi alakali anlama anlamli isletme kol kisminda melek satan ozgu degisikligi degisim hatay hikmet masa mesafe sevimli yayimlanan acip beden ilerleyen sarisin sorusturma yanit yonetmen isigi akin guler ilgisi inci surec yonetici cekim alcak gerci secilen sinirsiz catisma ozgun basladik ihtiyaciniz yaprak batman hayran karin kole nadir tarif toplama yerlesim dusunen italya kaba nice gogus icten kalbini mil tim sarj aclik kalbim kanali sirin burun gelisim hirsizlik kurtulmak olgun olmamis yarisma yuzme sahit acin bilinmeyen dedik esir ilhan kurucu maksimum verilmis baglantili gri ihsan ilahi kader kutu tanik toplanan ureten ayin belirgin feda link meydani sevdigin veli etkinligi etmiyorum haberdar olanak yaratici onlemek seref bahcesi bicak dusunur gelisen kampanya ozan savunan cikarilan anlamsiz anlik delil elle faruk kaybettik koku oldugunuzu savci obur atma dusunme gelistirilen hazirladigi kismen olacagina olduren ozet amin anliyorum aksiyon almanca bank begeni bildigimiz gorevli isleme koru nehir noel secilmis topla anlasilan bicim cemil erkan kaybetmis men sirt tanismak oldurmek dovus ilerleme kanit karaman katli psikoloji satilik uyar yapacagi cogunlugu benzeyen inanmak kaplan kapsayan kaynakli mermi mevsim yarattigi oncu sarkici alici bilisim dede demet fare konut olmadigina takibi yapacagini sukru akar bahane bilge erdal kapli oran papa post yaratan akim bagimsizlik belirlemek dinleme kurus muhendis olmadigindan yayincilik ciktik acma belirlenen bilemiyorum degerlendirme kalbin okur etmeyen fikrini kapat otur yasagi yeme ogretmenlik almaz baglayan dustugu edeyim ilaci kurgu kurma osmaniye sabir sorma soylenen yagi oldurulen bagi basak etmeli izliyor kapagi kasa olmamali susan yatay yerle ayar dusunup gecit goruldugu istek katar kagidi meral okan olmamak ulan ulus cinli cinar safak belirtilen gelistirmek guce ihtiyacin kemer kurali kisminin toplamak yaratmak sise bagimli farz hazirlanmis kapatmak karaca koylu limon olasiligi yak yaramaz alanya almiyor beyni cadi satilan sevdigimi anliyor birazcik birakarak dusundugum inanan kana kaybolan ozluyorum oglen ogrendik balkan dusunmuyorum inanmiyorum irade kalbimi kazi kola topcu yasadik anlamis acacak edemiyorum elim ender enfeksiyon girdik kapatma kismina nasip niyet ozen ogretmenligi dere donuk etek evlenmek hakikaten secmen sini sulama sunan yemen calisarak urettigi hamdi icim kapatip kibar tura vefa yalin yapildigini cakmak odemek ozer alacagiz bant diyet edilip ehli kamil oldugunca satir uretmek isigin bedeni bilmiyoruz fikrim kalbine sabirli sakat takilan calistik cekin alacagi alis anladik bazli burs gectik hilal ilgilenen katilarak kiyi peri tarama toplayan yayinladigi yemege yerdir agliyor denemek gectikce inanci mars odun salt sureligine taniklik uzmanlik yasayacak yetisen isiginda atacak desen degismez dolayli kaan koklu kume oranla sevdiginiz anladigim atik bartin baglama bagimlilik denizcilik ilerliyor insanliga katliam koray olmaksizin oglan sokmak surum tuzlu vergisi yar capli belirlenmis bereket dana dusundugu fetih isleyen kalbinde kaybeder verildigi olcu sapka hamle ismiyle kirmak olmama vedat anlayan dusus gercegini ihale inanamiyorum icip kalbinin kurup olasilik soran temsili yedik aluminyum belirleyen burc dusup faik izliyorum isitme kapasiteli kosu kina sat tutacak oldurme bankacilik bassagligi beyan birakilan geyik islemci nadiren olmayip sara sureyya yanik yapilarak yarasi yonetmenligini gorulecek kapatilan kaz yenik oldugunde olcum alacagini almayan atli bagcilar eksi hakkari kademe liseli meslegi degismis dusunulen gecirdik gidis minimum savunmak tugla yen ozal bilinmiyor degisecek evliligi gercege gole gordugun isteyip kazak kont kurtulmus saci yakip yatmak yiyin caliskan uretici anla asili gelistirdigi goturen haberlesme hazirlamak istekli kabugu karaya nakil olusum soyunma yasayip zara acim bilmiyordum birader bozucu fonksiyon geregince getirilmis hazirlayan ihtiyacini islenmis kesik konusarak sabiha sarp yaya asigim bilmiyorsun dibe dusurmek gercegin hastaliga lisansi manken salata sarf yakmak yapilacagini alem atak etmeyecek gotur izole isledigi islenen kaplama konugu kursu soyluyorlar yanip yarayan calinan calip sukran anliyoruz baglanmis bilmiyorlar dogus kabus karinca kurmay tarihci tutarli ugradigi yapilmali onemsiz baglanan belde bildiri destan dusununce ekin etmemek gezmek goturmek ilin katan kaybediyor kurar kuruyor kusur orantili tehdidi yesim ceki oldurdugu ogut anlatilan dusundugunu etmedigi geregini sevismek takilip tedirgin balina bozulmus degersiz dilegiyle genisligi gururla ismim isteyecek istila istir kadim kapasite kurduk kutlamak olmadigim start yanmis yonetilen asir attik bayraktar bilinci destege dugum editor ellen gurultulu istegim istegini izliyoruz kalbimin olmayinca reaksiyon tutarak verebilecek yatili aciz aylin havalandirma hazirlikli hocalar istiyorsak kapanis kasitli kucak sakal satici talip versiyon yerlesen ahmak almamis anlayacak april goturup inanma icen isliyor kabuk koleksiyon kurtulan onarim resimli sindirim soyleyince takibe takiben taviz toplanmis sohret anlayamiyorum actik barut destani elci etmen egri gereginden nine osmanlica oturum secici tahil verilerek anlatildigi ayrilarak bini boluk degisikligine etkiliyor gezici guvenen guvenmiyorum had ilgilendiren iskelet kademeli kafali kagida kulu vaktinde vermeyecek yapacaginiz yayinlanacak yerlestirilen oldur oldurup azar bayragini bilinmez duskun dusundugunuz istege islev kalbimde mesafeli olacagindan olmadigin parmagi sanma savcilik sevdigimiz sevisme siper yapilmaz yaratmis yemegin yemeginde isigini asti bagimsizligini belirleyici dustugunu dusunecek etli etmedigini gelistiren gorulmemis ilgilendirmez kapa kisik olcay sadi secilme siyahi yakar yanar yapabilen cikarilmis almali atay banu dagilmis maras milletvekilligi sorgu yiyorum baro etmemis evlenmis gorulmus karanligin kaybolmus kot kutle surun takimla yaramiyor yayinlanmis oldurucu ordek anlamaz baglamak begenmis cat dusuren esin goturecek hayranlik isle kabile karate kurun kisir makas paha serum side yaratilan yerlestirme ogretmek serefli amir ayik ban bicakla degis dilemek eklem gururlu inandigim murad nazilli nedim toplanip yaratma yarayacak yarismaci yerlesmis camlica bagimsizligi bide degin dusunceli erer gedik hastalikli hayri inandirici islemis resme taci takili yakma cakil cikartmak ozguven almiyorum benzemez danismanligi dogulu dogup dusundugumuz etkinliginde fikrine kanarya kapatan kapagini kaybedersin korkutucu parka sadaka sine tabir tanis yanki yapmadik yasatmak yemegini cekic anmak anil azim boyali dustugunde evlenen evlenip gelinlik ger gulme hazirliyor hazirligi ilacin iple kasar kollu okay olamayan suni topladigi yapilacagi yayinlayan onleyici belirleme bolme degerlendirmek degistigini dustuk inandigi italyanca izci molla olmadiginin sevim sirke tasit yarak yarasa oren sahitlik anlasmazlik bayrakli bagimliligi fikrin firca gelis hazirlama kabine korumali kocu kurak kismindan parmagini uykusuzluk yaprakli yapilip calisilan cikartma olmez anlamadigim anliyorsun belle dolasim dusurme ekleme gizlemek gucle resat safa secmeli suregelen taki tanistigi yigin ozluyor belirti birikmis degismeyen durgun hazirlamis kabin korkmuyorum meram raki sorup sozcu turkes yayimladigi oldurecek dekan dinlenmek edersek evliligin gence gidi kaybediyoruz muhur olgu selma sumer tanistigim yatacak celiski ogreten baran demez dolabi dusunmuyor ejder evlen genisleme iznik karanligi oldugudur santim uykusuz verilmez cekmiyor orgu uretme adrenalin begenilen bilindigi dusunemiyorum etkinligini gorevlendirilen guvenme istegiyle kadri kopan mecnun olmadigimiz oranli yenmek cali cevreleyen bulamadik dileyen direksiyon direnen evre gebe harikasi kanitlamak karasu korkusuz kurtulma muhterem nail surme simsiki siginma takin tansiyon toplanma verilmeli yakismis yanal yaratacak yemegine calinti sark alamiyor atakan bayrampasa biriken bozulan camisi degisme eyle gelindiginde gucluk kalbime kaybederek kutlayan meslegini nafile sakla secip sorf veris yakisan yaymak cagir cagiran ogun alakasiz batan baglayici belirledigi benzemiyor begendigim etkinlige etkinligine kalbinden kaucuk kaybediyorum kurumus misirli oldugunuzda suresiz vaktini yapildiginda yayinci yelek isigina beynim bozkir bozulma dagilim denilince dusundugun endiseli ferman genisliginde gitmiyorum kapakli kapatilmis kayin olmadigimi operator uzmanligi verilmeyen yerlesme oldurdugunu oldurmus ozgul asisi baglanma bilmiyorsunuz birakmayacak dize isme katlanmak koza selman tutuldugu vaktin yasakli yatkin yoneticilik anlayip asim asmak baglanmak doldurulmus gelistirici gecmeyecek gizlenmis hasir ismimi kagan meslege olamiyor sagliga ugradigini verildigini yakilarak yanacak yayinlandigi odeyen ozgurluge selale semdinli sort aldatma bagaj cari evlenecek fikre gelmedigi gicik hart hazirla inandigini kusurlu mercimek neslin tanisip tutmuyor yapilma yapilmayan zile anlayinca bayragin bilincini duduk etmeme gelmeli ilah ilerliyoruz kabir kapatmis kayan kurtulup limonlu medyum siginan yali yanli yapacagina cekilerek bilgelik bilmiyordu getirildigi gorulme ilerici inanca inanmiyor islemek kalori kuraklik sefil subasi sureklilik tozlu cogunlugunun cikmayacak ornegini alamadik asar bali dilegi disko evlilige hoslanan iten kabuklu kaydetmek konmus kuruma lisan mescidi olgunluk service stat toplandigi yasaklayan yemiyor cogunlugunu alaca alacagin almadigi aciklayacak balkanlar derdini dilegim erin goturdugu ilerlemis kaka kurtul kutuk leman melisa nasibini parasut produksiyon tanismis yakici yaraticilik calmis soku ahir basilmis doyumsuz duydugun edilince hapsi ilerlemek karantina kayisi kurutma lagim olasiligini oluk yazilacak yerlestirmek odenen selalesi balli bara beypazari dilenci dinlenen dusunmus etkinligin guvendigim imzaladigi inanmis itme kalbimle kaplanmis kapsayacak kazma kurdele midilli olmadiginda olmadiginiz pala sad soruldugunda toplamis uyarlanan vezir yasaklanmis yonetme anlasmak degirmen dink doguran dogusu dusunmez gelistirmis gorevlendirme gurel istinaden katiyen kaybolup kota kutlar kismindaki menajer merkur olanaksiz olus takilmis uyarmak yakilan cagirip cikarildigi alabalik deva gorulmez guvendigi kanitlayan safari yazdik yoneticiligi cevreler onal ogret atildigi dagilan delili derdine desenli degistigi evliligini gelinen genislik gevrek ilgilendirmiyor izne isletmeciligi kapama katip kayboldugu kursunla saturn unuttuk verilmek yakarak yemez atilim dart degisikligini diledigin enjeksiyon etmiyorlar gorulmeyen hacer inanip islek islendigi kafir kaplica koli korkulu olacagin resepsiyon saba sevdik yala yansima yapilmak yarisacak celiskili cogunlugun senturk arkadasla asigi basri bender bicakli degerlendiren fikrinin gazli gelmedik goturme ilgilendigi istegine konulmus kilinan kismin sarili sokun tabip ture vermedik yakismiyor yayimlanmis zorba ornegidir almayacak ayten acmaz baha bayraginin beynimi bilmiyorsan cemile dagilin destansi dortyol eksigi inanmaz katir konugumuz kurdugunu kucugu kizdir meslegine misilleme salkim sarar suzan taniyip tire yapacagin yayim isiginin agliyorum bala baglamis bildigimi cezai dusurucu edilmiyor fikriniz guvenilmez inandigimiz inandigin karahan keza kumlu nesrin poster takil toplanacak vaktiniz yaradan yagacak odenecek ailece akcil almamak alismak anlamayan balim baskomutan bisi dama deste durgunluk hoslandigim isledigini karanliginda kasi katledilen kazara limonata nasir nevin rasit sabirsiz seki sofra tefekkur yama yanmaz yapistir yorgunlugu yika cevreci anladigi arayis bildirilen cezali dusunduren hipertansiyon imzalamak inanilan kapatacak karalama karan kavun kaybolmak oyum oglun rest tanigi uyaran verildiginde yapmayacak yasaklanan cakar cagirmak cekinme corak oner suur aldatan bilimci degismiyor helak ilgilenmek isletilen kalibre kapili kasasi kurtulun kutlanan meslegin salatalik yayimlandigi catti alamadigi almadik atki begendigi cereyan deha diyar dusurecek ediyorduk egim guvenlige hazirlanmak hazirlanip ihtiyacinin isteginiz isleten kabil kanitlanmis kapaginda karavan mesale saki sinirlama yarattigini oldugune sule aral arkadasligi ayrik belirlendigi buldugun diledigi evlendigi esik gulle hazirliksiz himmet irtifa kurala mera nefsin salam salagi takintili yonetmelik zekat cektirmek almadigini almama araban agin baca benzedigini bozulmamis dara diledigini etmeyip fars fazli gelistigi guvenc hara kurtulduk kuruldugunu paca piyon sani sevdiginizi siren sulak takilmak tanitilan tarife unuttugum yapis yaradigini yaratip yarik yenip yonetmeligi calik cagirma oldurmez ogrettigi alcakca anliyorsunuz asidi ayrimciliga cumhurbaskanligina degisikliginin genisleyen gulden hocali hoslandigi kahrolasi kon kucukbas sabote sarsinti secildigi sonuk yayinlamis yiyorsun atil bankaci biga daraliyor elenen guru hazirladigimiz inanmayan islemeli kapilip kumluca main salat sevimsiz solak sorulacak suspansiyon yuzle calinmis cekis alacagimiz anladigimiz ayir aysen bilegi celil edep emil etmedigim fikrimi gale girit goguslu hastanelik ilgilenmiyorum isteksiz istegin kabugunu kurtulacak oldugunuzdan orantisiz porsiyon sevdigine sevi soyun tab tanistigimiz vaktiyle yargilanma yasaginin yatsi yayinlamak odem onleyen anladigini anlasan araf aricilik atmaca atmaz atim babacigim baglandigi burunmus degerlendirilen degirmenci degismek dogmamis dusurmus emrin etmemeli fikrinden gerzek gribi iftar ilgilen imzalamis islemez kemerli pansiyon secilecek takinti unuttugu cikart aldatmak alinmayacak apar aysenur banliyo belirlenecek curet dala emmek kapatilacak karo mutsuzluk uluslu yapacaginizi yapit yapismis yarismak cekince odeyerek orgun ogretme ahlat bent dusunmuyoruz gidemiyorum gizlenen halifelik hayriye hazirlan kalbindeki korkmuyor sancar savciligi yakismaz yaristigi onemseyen sefik acidir anlatilacak baglanip bele begenen bicimli cariye dusurup eker erime getirilip goturmez hoslanmaz istegimiz olacaginiz sakliyor sinirlenen siginmaci uyarlanmis vaktinin verilip yikilacak uretip akacak aldatici bayragina bilincin bosalmak denildiginde dilediginiz kalibi kaybederse kaybediyorsun sandikli sargi sevdiginden takilma tarifeli uyarlama yarat yerlesmek catir oncel orneginde oznel ogretici asin agliyordu begendiginiz bilgic danismanligini ettir gerede goturmus kapagina karapinar karasi katibi kagidin kurmaca mas sakar solgun sorgun siginmak tali yakisacak yaramazlik yayinla cikilmaz araz bask bagrina degisiklikle dogurdugu ekliyorum ezmek geleli gundes guvenmiyor hanimla hazirladigim hazirliyorum hukumlu ilmin incisi kagidini kivi kizak memnu muslumanlik olamadigi olmuyorsun olmuyorum priz soylesen ulasilan yalayip cikarilacak ogretecek alacagina cezasiz civar degismemis dise hesaplasma inanacak kamastirici kandilli kapanik kapar kayi kayik korkusuzca kurusluk kursunlu mesken projeksiyon sarilan soguma yaramayan cekik anladigin bagla benzemeyen degisikligin doyum edildik etkinliginin ever hazirliyoruz hoslandigin ilacini insaf kabini kadem kahin kalbimdeki kanadinda konularak kutbu manas olmuyordu surmene tuyo yapistirici yaratigin yayinlama yasatma cekisme olduresiye ozay alacaginiz almiyorlar acmiyor bagimsizligina beynimin beyza bilincinde burunlu denek genetigi girilmis ikame kalbimden kasit kaybederiz kayboldugunu konusmadik kurdugun meslegim muslumanligi nefsini olanakli susurluk takildigi turp tuplu uyaninca yaratigi yemeginden yonetmenlik sukranla sukrediyorum anlasip agliyorsun agrili babaanne bedenen deneyen dusurulen eksigimiz gercegine ismidir kapkara kapliyor kapilma kokusmus ktu muradiye muhurlu misil olacaginin olmadigimizi onar parliyor sent soysal taniyacak yaliyor yasagini yasatacak yedekleme yemiyorum yonelim yonetmenligi serefe alanla beynime bildirmis bozulmaz harcadigi kaftan kalifiye katiksiz kaybol kizan oldugunuza olmadiginizi salan sarsici sokulan sunuculugunu yaran anlastigi bilmiyormus bozulacak bole dileyecek dolabin gelistigini gecilmez gizleme icmiyorum kahta kalbiniz karayilan kagidina kucugum mankenlik postal sarmak sirkeci vaktidir yapamadik yapildigina yapilmadigi yaralayan yayinlanmamis yasattigi yerlestigi opup arik atildigini ayrisma basvurarak demec derdinde degismeli genisleten gigi hoslanmiyorum ihtiyaca kalbinizi karaburun kayis kibarca kogus rami siginacak toplayici yasaklama cekiciligi isigiyla sinasi anladiginda anlasmali anlasmis asacak begendigini bozup degisikligiyle dogukan dusunmeli dusunmeyen enlem esli hastalikla hazirlandigi kanitliyor kapsadigi katleden kaydetme ogur sak surmeli toplandik ozru anlamadigi anlayamadigim agar bagimsizliginin belgin belirle bilmiyorsaniz bura dusur ediz gazel gulluk hayrina istiyorduk kadirli kanitlamis kaybolma korumasiz kusmak meni olamamis somun tarifsiz umar yerlestiren celisen isigindan acer atilip birkan denildigi ekli ekstrem elem embriyo emen getirilecek gorebilen kapilan kasin kolaj kurdan maskara mesane muzlu olamadigim orali pars resimle sabika sanci sevisen hava araba pasta bilmiyorum'.split(' ').forEach(function (w) { KORU[w] = 1; });
   var SOZ = null, SOZL = [];
@@ -2023,7 +2126,7 @@
     SOZ = {};
     function koy(x) { fold(x).split(' ').forEach(function (w) { if (w.length >= 2 && SOZ[w] !== 1) { SOZ[w] = 1; if (w.length >= 4) SOZL.push(w); } }); }
     TOPICS.forEach(function (t) { t.k.forEach(koy); (t.ex || []).forEach(koy); (t.chips || []).forEach(koy); koy(t.label || ''); });
-    koy(EKSOZ); Object.keys(DUR).forEach(koy); [POL_HARD, POL_SOFT, POL_OK, BAD, YES, NO, FOLLOW, DETAIL, CO_CUE].forEach(function (a) { a.forEach(koy); });
+    koy(EKSOZ); Object.keys(DUR).forEach(koy); [POL_OK, BAD, YES, NO, FOLLOW, DETAIL, CO_CUE].forEach(function (a) { a.forEach(koy); });
   }
   function ekliMi(w, S2) {
     for (var n = w.length - 1; n >= 3; n--) if ((SOZ[w.slice(0, n)] === 1 || S2 && S2[w.slice(0, n)] === 1) && EKLER.test(w.slice(n))) return true;
@@ -2120,7 +2223,10 @@
   function fallback(D, q) {
     var fq = fold(q || '');
     if (fq.split(' ').length < 2 && ctx.miss < 2) { ctx.miss++; return A('kisa', vary('kisa', ['Biraz daha açar mısınız? Mesela "maaşım geç yatıyor" ya da "depoda çalışıyorum, üye olabilir miyim" gibi yazabilirsiniz.', 'Tam olarak neyi merak ettiğinizi bir cümleyle yazar mısınız? Yazım hatası önemli değil, anlarım.']), { chips: ['İşyerimde bir sorunum var', 'Üye olursam ne kazanırım?', 'Haklarım neler?'] }); }
-    var yk = yakinKonular(duzelt(fold(q || ''), D));
+    var Z = bynBak(fq), yk = null;
+    if (Z && Z.ilk.id === 'yok' && Z.ilk.p >= .35) return A('konudisi', vary('konudisi', S.konudisi), { chips: ['Neler sorabilirim?', 'Nasıl üye olurum?', 'Haklarım neler?'] });
+    if (Z) { yk = Z.R.filter(function (x) { var t = TOPIC(x.id); return x.p >= .07 && t && !t.small && t.ex && t.ex.length; }).slice(0, 3).map(function (x) { return TOPIC(x.id).ex[0]; }); if (!yk.length) yk = null; }
+    yk = yk || yakinKonular(duzelt(fold(q || ''), D));
     if (yk.length && ctx.miss < 2) { ctx.miss++; return A('bilmiyorum', vary('yakin', S.yakin), { cta: ctaFor(D, 'bir konu'), chips: yk }); }
     ctx.miss++;
     if (ctx.miss === 1) return A('bilmiyorum', vary('bilmiyorum1', S.bilmiyorum1), { cta: ctaFor(D, 'bir konu'), chips: ['Neler sorabilirim?', 'Nasıl üye olurum?', 'Haklarım neler?'] });
@@ -2176,13 +2282,217 @@
     return m;
   }
 
+  var ADLAR = {}, ADMUG = {};
+  'ahmet mehmet mustafa ali huseyin hasan ibrahim ismail osman yusuf murat omer ramazan halil suleyman abdullah mahmut recep salih fatih hakan emre serkan yasin kemal gokhan orhan kadir metin adem burak ugur ilker erkan volkan cengiz ercan erdal erhan erol ersin ertan ertugrul faruk ferhat fikret furkan gurkan halit hamza haydar huseyn idris ilhan ilyas irfan ishak isa kaan kazim kenan koray levent mert mesut mevlut muhammed muhammet muhammad muhittin musa muzaffer necati nihat nuri oguz oguzhan okan oktay onder ozan ozkan rasim refik ridvan riza sabri sahin samet sedat sefa selahattin selcuk selim semih serdar serhat sezer sinan soner suat sukru taner tarik tayfun tekin temel tolga tuncay tugrul turan turgay turgut turhan umit veli veysel yakup yalcin yavuz yilmaz yunus yucel zafer zeki ziya bilal bora berk berkay berke batuhan baran azad azat bayram bekir bulent can canberk cem cemal cemil cihan cuneyt dogan dogukan dursun efe ege emin emir emirhan enes engin enver eren eyup gorkem harun hikmet hilmi kerem kerim melih melik miran nazim nurettin nusret oktay omur orcun polat resul resat rustem sadik sait savas sercan seyfi sami tahir taha tamer tufan utku vedat yigit yasar zekeriya abdulkadir abdurrahman abuzer alper alperen altan anil aras arda arif asim ata atilla aydin ayhan aykut aytac aziz bahadir baris basar behcet besim cafer celal cevat coskun davut deniz derya devrim dincer duran ediz ekrem ender ergin ergun fahri fehmi feridun fevzi galip gurhan habib hayati hayri hidir ihsan izzet kamil kutay latif lutfi mazlum memet mikail mirza nedim nevzat niyazi okay rahmi ramiz rauf remzi rifat sabahattin seckin servet sezai sevket sitki talat talha ufuk umut onur ozgur vahap vahit vural yahya zeynel fatma ayse emine hatice zeynep elif meryem serife zehra sultan hanife merve havva zeliha esra fadime ozlem hacer melek yasemin hulya cemile sevim gulsum leyla dilek busra buse aysel songul kubra halime esma aynur hayriye kadriye tugba rabia sevgi asli aslihan ayten aysun ayfer bahar banu belgin beren berfin berna betul beyza beyda burcu canan cansu ceren ceyda cigdem damla defne demet derya didem dilara dilan duygu ebru ece eda ela elcin emel esin eylem eylul fadik feride figen filiz funda gamze gizem gonca gonul gozde gul gulay gulcan guler gulnur gulsah gulsen gulten hande handan hilal hatun ilknur inci ipek irem ismigul kader kezban kiymet lale mehtap meltem melike melis mine muge mukaddes nalan nazan nazli necla neriman nermin nese nesrin nevin nihal nilgun nilufer nur nuran nuray nurcan nurten oya ozge pelin perihan pinar reyhan rukiye saadet saliha seda seher selin selma semra sema serap serpil sevda sevgul sevilay sevinc seyma sibel simge sinem suheyla sule sumeyye sirin tuba tulay tulin turkan ulku yeliz yesim yildiz zekiye zuhal zubeyde mervenur busranur nurgul birgul aygul songul serra azra nisa ecrin'.split(' ').forEach(function (a) { ADLAR[a] = 1; });
+  'can deniz sultan bahar baris savas umut ufuk devrim kader sevgi sevda duygu gul nur melek yildiz inci ipek damla eylem eylul hilal lale simge pinar bayram temel polat aydin dogan duran zafer umit onur ozgur sahin yasar yilmaz tekin coskun metin servet saadet kiymet gonul guler nese sevinc ela sirin ender okay ata ege aras isa ziya musa hayati sadik aziz galip kamil latif omur derya engin bora berk yigit yucel yavuz kerim emin emir melik hikmet mine oya nihal hatun usta efe tufan turan'.split(' ').forEach(function (a) { ADMUG[a] = 1; });
+  function adYaz(s) { return s.split(/\s+/).map(function (w) { var a = w.charAt(0); a = a === 'i' ? 'İ' : a === 'ı' ? 'I' : a.toUpperCase(); return a + w.slice(1).replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase(); }).join(' '); }
+  function adKok(w) { if (ADLAR[w]) return w; var m = /^(.{2,}?)(?:y?im|y?um)$/.exec(w); return m && ADLAR[m[1]] ? m[1] : ''; }
+  function adAyir(q) {
+    var H = String(q).match(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+/g) || [], F = H.map(fold), i = 0, n = 0, k, say = 0, bos = { ad: '', rest: q };
+    if (!H.length || /\d{5,}/.test(q)) return bos;
+    var et = /^(?:ben im |benim )?(?:adim|ismim) (?!ne\b|neydi|cik|gec|gizli|var|yok|veril|duyul|belli|soyle|yaz|kay|ogren|gorun|bilin|sorul|lazim|gerek)/.exec(F.join(' ') + ' ');
+    if (et) { i = et[0].trim().split(' ').length; n = 1; if (F[i + 1] && (ADLAR[F[i + 1]] && !/^(?:ben|usta)$/.test(F[i + 1])) || H.length === i + 2 && F[i + 1] && !/^(?:bu|dir|benim|abi|ya)$/.test(F[i + 1])) n = 2; }
+    else if (F[0] === 'ben' && F[1] || F[0] === 'bana' && F[2] === 'derler' && ADLAR[F[1]]) {
+      i = 1; k = adKok(F[1]);
+      if (k && (H.length === 2 || !ADMUG[k] || F[1] !== k)) { n = 1; if (F[2] && ADLAR[F[2]] && (!ADMUG[F[2]] || H.length === 3)) n = 2; }
+      else if (H.length === 2 && !k && /^[A-ZÇĞİÖŞÜ]/.test(H[1]) && !/[iuıü]m$/.test(H[1]) && H[1].length > 2 && !SOZ[F[1]] && !KORU[F[1]] && !ekliMi(F[1], null)) n = 1;
+      if (k && F[1] !== k) { H[1] = H[1].slice(0, k.length); }
+      if (F[0] === 'bana') say = 1;
+    }
+    else if (H.length === 2 && F[1] === 'ben' && adKok(F[0])) { i = 0; n = 1; say = 1; }
+    else if (H.length <= 2 && ADLAR[F[0]] && !ADMUG[F[0]] && (H.length === 1 || ADLAR[F[1]] && !ADMUG[F[1]]) && !/[?]/.test(q)) { i = 0; n = H.length; }
+    if (!n || F[i].length < 2) return bos;
+    if (F.slice(i, i + n).some(function (w) { return KUF.test(w); })) return bos;
+    var re = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+/g, m, end = 0, c = 0, son = i + n + say;
+    while (c < son && (m = re.exec(q))) { c++; end = m.index + m[0].length; }
+    var rest = q.slice(end).replace(/^['’][a-zçğıöşü]+/i, '').replace(/^[\s,.!;:?\-]+/, '');
+    return { ad: adYaz(H.slice(i, i + n).join(' ')), rest: fold(rest) ? rest : '' };
+  }
+
+  var SAYI = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, onbir: 11, oniki: 12, onuc: 13, ondort: 14, onbes: 15, onalti: 16, onyedi: 17, onsekiz: 18, ondokuz: 19, yirmi: 20, yirmibes: 25, otuz: 30 };
+  var YERDE = { depo: 'depoda', antrepo: 'antrepoda', tersane: 'tersanede', liman: 'limanda' };
+  function sayiYap(t) {
+    return t.replace(/\bon (bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz)\b(?= (?:yil|sene|ay|saat|gun))/g, 'on$1').replace(/\b([a-z]+)(?= (?:bucuk )?(?:yil|sene|ay|saat|gun))/g, function (x, w) { return SAYI[w] ? String(SAYI[w]) : x; });
+  }
+  function taniT(t) {
+    var K = ctx.kim, y = {}, m; t = sayiYap(t);
+    m = /\b(\d{1,2})(?: (bucuk))? (?:yil|sene)\w*(?: (\d{1,2}) ay\w*)?/.exec(t);
+    if (m && +m[1] <= 45 && !/\b(?:babam|annem|esim|kocam|karim|abim|ablam|kardesim|oglum|kizim|arkadasim|dayim|amcam)/.test(t) && !(/\b(?:zam|dava|borc|evli|sendika|uye)/.test(t) && !/\b(?:calis|isci|depo|liman|tersane|antrepo)/.test(t)) && !/\b(?:once|sonra|icinde|kaldi|yasinda|emekli)/.test(t.slice(m.index, m.index + m[0].length + 9)) && (/\b(?:yil|sene)(?:dir|lik|imi|im)\b/.test(m[0]) || /\b(?:calis|isci|emek|oldu|doldu|depo|liman|tersane|cik|kidem|ihbar|iznim|izin|tazminat)/.test(t) || t.split(' ').length <= 3)) y.yil = +m[1] + (m[2] ? .5 : 0) + (m[3] ? +m[3] / 12 : 0);
+    m = /\b(\d{1,2}) ay(?:dir|lik|imi)?\b/.exec(t);
+    if (m && y.yil === undefined) { if (/\b(?:maas|ucret|para)\w*/.test(t)) y.gecik = +m[1]; else if (/\b(?:calis|isci|oldu|girel)/.test(t)) y.yil = +m[1] / 12; }
+    m = /\b(gunde|gunluk|haftada|haftalik) (\d{1,2}) saat/.exec(t); if (m) y[/^gun/.test(m[1]) ? 'gs' : 'hs'] = +m[2];
+    m = /\b(depo|antrepo|tersane|liman)(?:da|de|dayim|deyim|sinda|ci|cuyum)?\w*\b/.exec(t);
+    if (m && /\b(?:calis|isci|gorev|yil|sene|usta|kaynak|depoda\b|limanda\b|tersanede\b|antrepoda\b|depocu)/.test(t) && !/\b(?:arkadas|kardes|oglum|esim|kocam|babam)/.test(t)) y.yer = m[1];
+    m = /\b(kaynakci|forkliftci|vinc operatoru|vincci|boyaci|montajci|raspaci|elektrikci|borucu|tornaci|depocu|yuklemeci|paketleme\w*|temizlikci|halatci|puantor|operator)\w*/.exec(t);
+    if (m && /\b\w+(?:yim|yum|im|um)\b/.test(m[0]) || m && /olarak/.test(t)) y.is = m[1];
+    for (m in y) K[m] = y[m];
+    return y;
+  }
+  function yilYaz(y) { var a = Math.floor(y), b = Math.round((y - a) * 12); if (b === 12) { a++; b = 0; } return (a ? a + ' yıl' : '') + (a && b ? ' ' : '') + (b ? b + ' ay' : ''); }
+  function tl(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' TL'; }
+  function virgul(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function izinGun(y) { return y < 1 ? 0 : y <= 5 ? 14 : y < 15 ? 20 : 26; }
+  function ihbarHafta(y) { return y < .5 ? 2 : y < 1.5 ? 4 : y <= 3 ? 6 : 8; }
+  function hitap() { return ctx.kim.ad ? ctx.kim.ad + ', ' : ''; }
+  function bas(s) { return hitap() ? hitap() + s : s.charAt(0) === 'i' ? 'İ' + s.slice(1) : s.charAt(0).toUpperCase() + s.slice(1); }
+  function kendiHesap(a, y, t) {
+    var K = ctx.kim, Y = K.yil, eski = y.yil === undefined, m, s = '', g;
+    if (!a || a.ids) return a;
+    var gir = eski ? 'demin ' + (Y ? yilYaz(Y) : '') + ' çalıştığınızı yazmıştınız. ' : '';
+    if (a.id === 'izin' && Y && /\bkac\b|\bne kadar|\bhakkim|\bgun\b|\biznim\b/.test(t)) {
+      g = izinGun(Y);
+      s = g ? bas(gir ? gir + 'Buna göre yıllık izniniz en az ' + g + ' gün.' : yilYaz(Y) + ' çalıştığınıza göre yıllık izniniz en az ' + g + ' gün.') + (Y >= 4.5 && Y <= 5 ? ' 5 yılı geçince 20 güne çıkar.' : Y >= 14 && Y < 15 ? ' 15 yılı doldurunca 26 güne çıkar.' : '') + ' Pazar ve resmî tatiller bu sayının içinde değil, üstüne eklenir.' + (g < 20 ? ' 18 yaşından küçük ya da 50 yaş ve üstündeyseniz en az 20 gündür.' : '') + ' Sözleşmenizde daha fazlası yazıyorsa o geçerli (4857 sayılı Kanun, madde 53 ve 56).\n\nBu yıl hiç kullandınız mı, yoksa kullandırmıyorlar mı?'
+        : bas(gir ? gir + 'Yıllık izin için 1 yılın dolması gerekiyor' : 'yıllık izin için 1 yılın dolması gerekiyor') + ', siz ' + yilYaz(Y) + ' olmuşsunuz. ' + yilYaz(1 - Y) + ' sonra en az 14 gün izniniz olacak (4857 sayılı Kanun, madde 53). O zamana kadar evlilik, ölüm, doğum gibi durumlarda ayrı izin hakkınız var.';
+    }
+    else if ((a.id === 'kidem' || a.id === 'kendimcikarsam' || a.id === 'cikarma' && Y) && Y) {
+      m = /\b(\d{2,3})\.?(\d{3})\b/.exec(t) || (/\b(\d{2,3}) bin\b/.exec(t) || []).concat('000'); var ucret = m && m[1] ? +(m[1] + m[2]) : 0;
+      if (a.id === 'cikarma') {
+        a.t += '\n\n' + (Y >= 1 ? yilYaz(Y) + ' çalıştığınız için, haklı bir sebep göstermeden çıkardılarsa yaklaşık ' + virgul(Y) + ' aylık brüt ücretiniz kadar kıdem ve önceden haber vermedilerse ' + ihbarHafta(Y) + ' haftalık ihbar tazminatı gündeme gelir.' : '1 yıl dolmadığı için kıdem tazminatı çıkmaz ama önceden haber vermedilerse ' + ihbarHafta(Y) + ' haftalık ihbar tazminatı isteyebilirsiniz. Ödenmemiş maaş ve mesainiz de duruyor.') + ' İşe iade düşünüyorsanız 1 ay içinde arabulucuya başvurmak gerekiyor, geç kalmayın.';
+        return a;
+      }
+      if (a.id === 'kendimcikarsam') s = '';
+      else s = Y >= 1 ? bas(gir ? gir + 'Kıdem tazminatınız' : yilYaz(Y) + ' için kıdem tazminatınız') + ' yaklaşık ' + virgul(Y) + ' aylık brüt ücretiniz eder.' + (ucret >= 15000 ? ' Yazdığınız ' + tl(ucret) + ' brüt ise bu ' + tl(ucret * Y) + ' civarı demek. Net ise brütü bordronuzda yazar, ona göre daha yüksek çıkar.' : '') + '\n\nBir yasal üst sınır var, küçük bir damga vergisi de kesilir. Düzenli yol, yemek, ikramiye alıyorsanız hesaba eklenir.\n\nBu parayı sizi haklı sebep olmadan çıkarırlarsa ya da siz maaş ödenmemesi gibi haklı bir sebeple ayrılırsanız alırsınız. Durup dururken istifa ederseniz kural olarak alamazsınız.\n\nSiz mi ayrıldınız, onlar mı çıkardı?'
+        : bas('kıdem tazminatı için aynı işverende 1 yılı doldurmak gerekiyor, siz ' + yilYaz(Y) + ' çalışmışsınız. Yani kıdem çıkmıyor.') + '\n\nAma hakkınız sıfır değil: önceden haber vermeden çıkardılarsa ' + ihbarHafta(Y) + ' haftalık ihbar tazminatı, ödenmemiş maaş ve mesainiz istenebilir (4857 sayılı Kanun, madde 17).';
+    }
+    else if (a.id === 'ihbar' && Y) s = bas(gir ? gir + 'Sizin' : yilYaz(Y) + ' çalıştığınıza göre sizin') + ' ihbar süreniz ' + ihbarHafta(Y) + ' hafta (4857 sayılı Kanun, madde 17).\n\nBu süreyi vermeden çıkarırlarsa ' + ihbarHafta(Y) + ' haftalık ücretinizi tazminat olarak öderler. Siz istifa ederken de aynı süreyi beklemeniz gerekir, yoksa onlar sizden isteyebilir. Haklı bir sebeple hemen ayrılma durumu ayrı.\n\nÇıkarıldınız mı, yoksa siz mi ayrılmayı düşünüyorsunuz?';
+    else if (a.id === 'maas' && y.gecik) { a.t += '\n\n' + y.gecik + ' ay çok uzun. Kanun 20 günden fazla gecikmeyi bile işçi lehine görüyor: ödenene kadar çalışmaktan kaçınabilir ya da haklı sebeple ayrılıp kıdem isteyebilirsiniz (4857 sayılı Kanun, madde 34 ve 24). Yine de böyle bir adım atmadan önce bize yazın, yanlış yapılırsa aleyhinize döner.'; return a; }
+    else if (a.id === 'vardiya' && y.gs > 7) {
+      g = y.gs - 1;
+      s = bas('günde ' + y.gs + ' saat işyerindeyseniz 1 saat molayı düşünce ' + g + ' saat çalışıyorsunuz demektir.') + (g > 11 ? ' Bu, kanundaki 11 saat sınırını aşıyor.' : g === 11 ? ' Bu tam sınırda, günde 11 saatten fazlası yasak. Mola vermiyorlarsa sınır aşılıyor.' : ' Günlük üst sınır 11 saat, yani tek başına yasak değil.') + (y.gs > 8 ? ' Haftada 5 gün böyleyse ' + g * 5 + ', 6 gün böyleyse ' + g * 6 + ' saat eder. 45 saatin üstü fazla mesaidir ve yüzde 50 zamlı ödenir.' : '') + ' Gece çalışması ise kural olarak 7,5 saati geçemez (4857 sayılı Kanun, madde 41, 63 ve 69).\n\nMesainizi ödüyorlar mı, molanızı tam veriyorlar mı?';
+    }
+    else if (a.id === 'mesai' && y.hs > 45 && y.hs < 100) s = bas('haftada ' + y.hs + ' saatin 45 saati normal, ' + (y.hs - 45) + ' saati fazla mesai.') + ' Bu ' + (y.hs - 45) + ' saatin parası yüzde 50 zamlı ödenir, yani ' + virgul((y.hs - 45) * 1.5) + ' saatlik ücret eder (4857 sayılı Kanun, madde 41).\n\nBordronuzda mesai satırına bakın, bu saatler orada görünüyor mu? Görünmüyorsa giriş çıkış saatlerinizi not almaya başlayın.';
+    if (s) { a.t = s; a.tail = null; a.kendi = 1; }
+    return a;
+  }
+
+  function soruSor() {
+    var K = ctx.kim, L;
+    if (!K.yer && !K.is && !K.s1) { K.s1 = 1; return ' Siz nerede çalışıyorsunuz, tersane mi, liman mı, depo mu?'; }
+    if ((K.yer || K.is) && K.yil === undefined && !K.s2) { K.s2 = 1; return ' Kaç yıldır ' + (YERDE[K.yer] || 'bu işte') + ' çalışıyorsunuz?'; }
+    L = [' İşler nasıl gidiyor?', ' İşyerinde canınızı sıkan bir şey var mı?', ' Merak ettiğiniz bir şey varsa yazın.'];
+    if (K.yer) L.push(' ' + YERDE[K.yer].charAt(0).toUpperCase() + YERDE[K.yer].slice(1) + ' işler nasıl bu ara?');
+    return vary('sorusor', L);
+  }
+  var SHB = [
+    [/^(?:sen )?nereli(?:sin|siniz)$|^memleket nere/, ['Ben bir yazılımım, memleketim yok. Ama sendikamız Haliç\'te doğdu, oralı sayılırım.']],
+    [/^(?:sen )?kac yasinda(?:sin|siniz)$|^yasin kac$/, ['Ben çok yeniyim ama sendikamız 1946\'dan beri var.']],
+    [/^(?:sen |siz )?(?:ne is yap|ne yap)(?:iyorsun|iyorsunuz|arsin|arsiniz)$|^isin ne$|^gorevin ne$/, ['İşçi arkadaşların sorularını cevaplıyorum. Üyelik, maaş, izin, işten çıkarma, ne varsa.']],
+    [/^(?:sen )?(?:evli|bekar|sevgilin var|cocugun var|askerlik yaptin)(?: mi\w*)?$/, ['Yok, ben yazılımım, öyle dertlerim yok. Sizin dertlerinizle ilgileniyorum.']],
+    [/^(?:sen )?(?:uyuyor|yoruluyor|sikiliyor|aciktin|ac|yemek yiyor) ?(?:mu|mi)?(?:sun|sin|sunuz|siniz)?$/, ['Ben yorulmam, uyumam, gece vardiyasında da buradayım.']],
+    [/^(?:ben )?(?:su an )?(?:is ?te|isyerinde|mesaide|vardiyada)y?im(?: su an| simdi)?$/, ['Kolay gelsin. İş arasında uzun tutmayalım, sorunuzu kısaca yazın, hemen bakayım.'], 'yok'],
+    [/^(?:su an |simdi )?(?:molada|cay molasinda|ogle arasinda|yemekte)y?im$|^(?:cay|kahve) (?:iciyorum|iciyoruz|keyfi)$/, ['Afiyet olsun, iyi dinlenin.']],
+    [/^(?:bugun |yarin )?(?:izinliyim|izin gunum|tatildeyim|bos gunum|evdeyim)$/, ['Ne güzel, hak ettiniz. Dinlenmenin tadını çıkarın.']],
+    [/^(?:isten|vardiyadan|mesaiden) (?:yeni )?(?:geldim|ciktim|dondum)$|^eve (?:yeni )?(?:geldim|gectim)$/, ['Elinize sağlık, geçmiş olsun. Bir çay koyun, sonra konuşuruz.']],
+    [/^(?:hava|disari)(?: bugun)? (?:cok )?(?:soguk|sicak|guzel|kotu)(?: bugun| valla)?$|^hava(?:lar)? (?:cok )?(?:sogudu|isindi)$/, ['Dışarıda çalışanlar için zor oluyor bu havalar. Kendinize dikkat edin.']],
+    [/^(?:ha|he|hi|ah|eh|ja|ks){2,}\w*$|^(?:gul(?:dum|uyorum)|komiksin|cok komik)$|^(?:asdf|sjsj|dkdk|random)\w*$/, ['Güldürebildiysem ne güzel.', 'Neşeniz bol olsun.']],
+    [/^h+m+$|^hi+m+$|^dusunuyorum$|^bakalim$/, ['Acele etmeyin, düşünün. Aklınıza takılanı yazarsınız.'], 'yok'],
+    [/^(?:tamam(?:dir)?|peki|anladim|anlasildi|tmm|tm|okey|oldu|iyi o zaman|tamam anladim|peki tamam|he tamam)$/, ['Tamamdır.', 'Güzel, anlaştık.', 'Peki.'], 'tamam'],
+    [/^(?:test|deneme|deneme yapiyorum|test ediyorum|1 2 3|calisiyor mu(?:sun)?|calisiyo mu)$/, ['Çalışıyorum, buradayım. İstediğinizi sorun, deneyin.'], 'yok'],
+    [/^(?:sana |size )?(?:bir|bi) ?(?:sey|soru)(?: sey)? (?:sor(?:acagim|ucam|cam|abilir miyim|ayim|acaktim|acam)|soyle(?:yecegim|yim|yeyim|ycem)|danis\w+)(?: mi)?$|^soru sor(?:abilir miyim|mak istiyorum|acagim)$|^(?:vaktin|vaktiniz|zamanin) var mi$|^musait mi(?:sin|siniz)$/, ['Tabii, sorun. Aklınızda ne varsa olduğu gibi yazın.', 'Buyurun, dinliyorum.', 'Her zaman. Buyurun, sorun.'], 'yok'],
+    [/^(?:oha|cus|vay|vay be|vay canina|yok artik|yok artik daha neler|hadi ya|hadi canim|deme ya|ciddi mi(?:sin|siniz)|harbi mi|gercekten mi|oyle mi|sahi mi|cidden mi)$/, ['Evet, ciddiyim.', 'Valla öyle.'], 'ciddi'],
+    [/^(?:neyse|bos ver|bosver|gec|gecelim|unut|onemli degil|bir sey yok|yok bir sey)$/, ['Peki, zorlamayayım. İçinizde kalmasın yalnız, ne zaman isterseniz yazın.', 'Olur, geçelim.'], 'yok'],
+    [/^(?:cok )?(?:iyi|guzel|hos|iyiymis|guzelmis|harika)(?: valla| ya)?$/, ['Sevindim.', 'Ne güzel.']],
+    [/^(?:abi|abla|hocam|reis|kardes|kardesim|kanka|kankam|kral|patron|baskan|baskanim|usta|ustam|dayi|moruk|bro|gardas|hemserim|la bebe|lan|ulan|hey|hop|hisst|pist|dostum|birader|panpa|aga)(?: ya| be| bak| bi bak)?$/, ['Buyurun, dinliyorum.', 'Efendim, buyurun.', 'Buradayım, söyleyin.'], 'yok'],
+    [/^(?:eyw|eyv|eyvallah|eywallah|sagol|saol|tsk|tesekkur|ss)(?: (?:reis|kral|kanka|abi|usta|hocam|kardes|bro|dostum|kardesim))$|^(?:eyw|eyv|saol|tsk)$/, ['Eyvallah, ne demek.', 'Rica ederim, her zaman.'], 'yok'],
+    [/^(?:(?:hocam|abi|reis|kanka|usta|kral|la|moruk) )?(?:naber|nbr|napiyon|napion|napiyosun|naptin|ne var ne yok|nasil gidiyo\w*|noluyo|ne ayaksin)(?: (?:ya|la|lan|gardas|kanka|abi|reis|moruk|hocam|usta|kral|kardes))?$/, ['İyiyim, sağ olun. Sizden naber?', 'İyilik, buradayız. Sizde ne var ne yok?', 'Çalışıyoruz işte. Siz nasılsınız?'], 'yok'],
+    [/^(?:seni|sizi) (?:cok )?sev(?:iyorum|dim|iyoz)$|^ask(?:im|isin|iniz)$|^canim(?:sin)?$|^tatlisin$/, ['Sağ olun, ben de sizinle konuşmaktan memnunum. Ama ben bir yazılımım, unutmayın.']],
+    [/^(?:kizim|oglum|bebegim|cocugum|torunum|kizimiz|oglumuz|bebegimiz) (?:dogdu|oldu|dunyaya geldi)(?: bugun| dun| yeni)?$|^baba oldum\b.*|^anne oldum\b.*/, ['Gözünüz aydın, Allah analı babalı büyütsün. Eşi doğum yapan işçinin 10 gün ücretli izni var (4857 sayılı Kanun, Ek madde 2). Doğumu işyerine bildirip bu izni isteyin, doğum yapan sizseniz ayrıca doğum izniniz var.'], 'yok'],
+    [/^(?:cok |kendimi (?:cok )?)?(?:yalniz|yanliz)(?:im| hissediyorum| kaldim)(?: iste| isyerinde)?$/, ['Zor bir duygu, yazdığınız iyi oldu. İşyerinde mi yalnız hissediyorsunuz, yoksa genel olarak mı? Güvendiğiniz bir arkadaşınızı ya da ailenizden birini de arayın, tek başınıza taşımayın. İşle ilgiliyse birlikte bakalım.'], 'yok'],
+    [/\b(?:kafay\w* yedim|kafayi yiycem|tepem att\w*|ayar oldum|kafam bozuk|kafam att\w*|sinirden|cok sinirliyim|sinirliyim|delirecegim|delircem|cildiracagim|kudur\w+|illallah|bikt\w+|yeter artik|canima tak\w*|burama kadar|(?:is|tempo|patron|mudur|sef)\w* (?:beni|bizi) (?:oldurecek|bitirecek|bitirdi)|(?:kopek|esek|kole|hayvan|robot) gibi cali\w+|(?:ulan |lan )?(?:bu )?ne bicim (?:bir )?(?:is|isyeri)(?: bu)?)\b/, ['Belli ki dolmuşsunuz. Ne oldu, anlatın. Maaş mı, mesai mi, yoksa biri mi canınızı sıktı?', 'Haklısınızdır, insan bir yere kadar dayanıyor. Ne yaptılar size? Yazın, ne yapabileceğimize bakalım.'], 'yok', 7]
+  ];
+  function sohbet(q, W, D) {
+    var t = fold(q), t2 = t.replace(/\b(\w+?)yo(?:m|z|n)?\b/g, function (x) { return x; }), i, r, s, K = ctx.kim, y;
+    if (/\b(?:adimi|ismimi|beni) (?:biliyor|hatirliyor|taniyor|unuttun)|^(?:benim )?(?:adim|ismim) ne(?:ydi)?$|^ben kimim$/.test(t)) return A('sohbet', K.ad ? K.ad + ' demiştiniz.' + (K.yer ? ' ' + YERDE[K.yer].charAt(0).toUpperCase() + YERDE[K.yer].slice(1) + ' çalıştığınızı da yazmıştınız.' : '') + ' Bunu sadece bu sohbet açıkken aklımda tutuyorum, sayfayı kapatınca silinir.' : 'Daha adınızı söylemediniz. İsterseniz yazın, öyle hitap edeyim. Bir yere kaydetmem.', {});
+    if (/^(?:ben )?(?:isciyim|emekciyim|calisanim|iscilerdenim)$/.test(t)) return A('sohbet', bas('emeğinize sağlık.') + (K.yer ? ' Size nasıl yardımcı olayım?' : ' Nerede çalışıyorsunuz, tersane mi, liman mı, depo mu?'), { chips: ['Depoda çalışıyorum', 'Tersanede çalışıyorum', 'Limanda çalışıyorum'] });
+    if (/^(?:ben )?(?:depocu|depo iscisi|forkliftci|kaynakci|vincci|boyaci|raspaci|elektrikci|borucu|montajci|paketlemeci|halatci)\w*$/.test(t)) return build(TOPIC('isim'), D, W, t, true);
+    if (/\bdolandirici|\bsahtekar|\bhirsiz(?:sin|lar)/.test(t) && W.length <= 5 && !/\b(?:patron|mudur|sef|firma|sirket)/.test(t)) return build(TOPIC('parayiyor'), D, W, t, true);
+    if (/\b(?:kopek|esek|kole|hayvan|robot) gibi cali\w+.*\b(?:para|maas|zam)/.test(t) && W.length <= 9) return build(TOPIC('zam'), D, W, t, true);
+    if (/\b(?:oldurecek|bitirecek)\b/.test(t) && /\b(?:beni|bizi)\b/.test(t) && /\b(?:is|tempo\w*|patron|sef|mudur|mesai\w*)\b/.test(t) && W.length <= 7) return A('sohbet', 'Belli ki çok yıpratıyorlar. Kaç saat çalıştırıyorlar, mola veriyorlar mı? Yazın, sınırı aşıyorlarsa söyleyeyim.', { chips: ['Günde kaç saat çalışılır?', 'Zorla mesaiye bırakıyorlar'] });
+    if (/^(?:ben )?(?:\d+ (?:yil|sene|ay)(?:dir|lik)? |eski |zaten )uye(?:yim|nizim|siyim)$/.test(sayiYap(t))) return build(TOPIC('uyemiz'), D, W, t, true);
+    if (/\bkendimi (?:hic |pek )?(?:iyi hissetmiyorum|kotu hissediyorum)/.test(t) && W.length <= 6) return build(TOPIC('ruhsal'), D, W, t, true);
+    if (/^(?:sizi |onlari |patronu |onu )?sikayet (?:edecem|edecegim|edicem|etcem|etmek istiyorum|edecegiz)$/.test(t)) return A('sohbet', 'Edebilirsiniz, hakkınız. Kimi, ne için şikâyet edeceksiniz? Konuya göre yolu değişiyor, yazın anlatayım.', { chips: ['Maaşım ödenmiyor', 'Mesaim ödenmiyor', 'Şikâyet edersem adım çıkar mı?'] });
+    if (/^(?:ben )?yeni(?:yim| basladim| girdim)?$/.test(t)) return A('sohbet', 'Hoş geldiniz. İşe mi yeni başladınız, yoksa sendikayı mı yeni duyuyorsunuz?', { chips: ['İşe yeni başladım', 'Sendika nedir?'] });
+    if (/^(?:nasil yani|ne diyorsun|ne alaka|ne|efendim|nasil|neden|niye|kim|nicin)$/.test(t) && !(ctx.lastTopic && TOPIC(ctx.lastTopic))) return A('sohbet', vary('neyi', ['Tam olarak neyi soruyorsunuz? Birkaç kelime daha yazın, anlatayım.', 'Biraz açın, neyi merak ettiniz?']), { chips: ['Neler sorabilirim?', 'Haklarım neler?'] });
+    y = sayiYap(t);
+    if (/^(?:yaklasik |asagi yukari )?\d{1,2}(?: bucuk)? (?:yil|sene)\w*(?: \d+ ay\w*)?(?: (?:depoda|limanda|tersanede|antrepoda)(?:yim)?)?(?: oldu| olacak| doldu| calisiyorum| calistim)?(?: (?:depoda|limanda|tersanede|antrepoda))?$/.test(y) && K.yil) {
+      r = izinGun(K.yil);
+      return A('sohbet', bas(yilYaz(K.yil) + (K.yer && /depo|liman|tersane/.test(t) ? ' ' + YERDE[K.yer] + ',' : '') + (K.yil >= 10 ? ' büyük emek.' : K.yil >= 3 ? ' az değil.' : ' olmuş, anladım.')) + (r ? ' Bu süreyle yıllık izniniz en az ' + r + ' gün, ihbar süreniz de ' + ihbarHafta(K.yil) + ' hafta.' : ' Yıllık izin ve kıdem için 1 yılın dolması gerekiyor, az kalmış.') + '\n\nİzin mi soracaktınız, tazminat mı, yoksa başka bir şey mi?', { chips: ['İznim kaç gün?', 'Kıdem tazminatım ne kadar?', 'Nasıl üye olurum?'] });
+    }
+    for (i = 0; i < SHB.length; i++) {
+      r = SHB[i]; if (r[3] && W.length > r[3] || !r[0].test(t)) continue;
+      if (r[3] && /\b(?:maas|para|mesai|izin|cikar|kovul|vardiya|sef|mudur|patron|zam|sigorta)/.test(t)) continue;
+      s = vary('sh' + i, r[1]);
+      if (r[2] === 'ciddi') s = ctx.lastTopic ? s + ' Aklınıza yatmayan yeri yazın, tekrar bakalım.' : 'Neye şaşırdınız? Yazın, konuşalım.';
+      else if (r[2] === 'tamam') { if (ctx.offer) return null; s += ctx.lastTopic ? ' Başka aklınıza takılan olursa buradayım.' : soruSor(); }
+      else if (r[2] !== 'yok') s += soruSor();
+      if (K.ad && Math.random() < .3 && !/^(?:İyiyim|İyilik)/.test(s)) s = K.ad + ', ' + (/^(?:Allah|Haliç)/.test(s) ? s : (s.charAt(0) === 'İ' ? 'i' : s.charAt(0) === 'I' ? 'ı' : s.charAt(0).toLowerCase()) + s.slice(1));
+      return A('sohbet', s, { chips: ctx.kim.s1 === 1 && /nerede çalışıyorsunuz/.test(s) ? ['Depoda çalışıyorum', 'Tersanede çalışıyorum', 'Limanda çalışıyorum'] : null });
+    }
+    return null;
+  }
+  function tanis(ad) {
+    var K = ctx.kim, yeni = K.ad !== ad; K.ad = ad;
+    if (!yeni) return A('sohbet', 'Evet ' + ad + ', aklımda.' + soruSor(), {});
+    var s = vary('tanis', ['Memnun oldum ' + ad + '. Ben de sendikanın asistanıyım.', 'Hoş geldiniz ' + ad + ', memnun oldum.', 'Merhaba ' + ad + ', tanıştığımıza sevindim.']) + soruSor();
+    return A('sohbet', s, { chips: /nerede çalışıyorsunuz/.test(s) ? ['Depoda çalışıyorum', 'Tersanede çalışıyorum', 'Limanda çalışıyorum'] : ['İşyerimde bir sorunum var', 'Haklarım neler?', 'Nasıl üye olurum?'] });
+  }
+
+  var KUF = /^(?:a+m+k+|a+q+|a+m+q+|mk|sg|s2m|s2ş|oc|oclar\w*|pic(?:ler|sin|siniz)?|got(?:u|un|une|ten|veren|lek\w*)?|ibne\w*|kahpe\w*|kaltak\w*|surtuk\w*|gavat\w*|pezeven\w*|puşt\w*|pust\w*|yarr?a[kg]\w*|dalyara\w*|tassak\w*|yavsa[kg]\w*|serefsiz\w*|haysiyetsiz\w*|namussuz\w*|orospu\w*|orosbu\w*|hassiktir\w*|siktir\w*|sikti[gm]\w*|sike(?:r|y|c)\w*|sikiy(?:im|orum|e)\w*|sikik\w*|amina\w*|amcik\w*|aminako\w*|aminiza|avradini|bok|boktan|bokunu|salak\w*|aptal\w*|geri ?zekali\w*|gerzek\w*|dangalak\w*|beyinsiz\w*|embesil\w*|ahmak\w*|okuz\w*|kopek\w*|esek\w*|it oglu\w*)$/;
+  var KUF2 = /\b(?:amina (?:koy\w*|kod\w*|ko\w*)|ananin am\w*|anani(?:zi)? (?:avradini|sik\w*)|a m k|a q|s g|o c|siktir (?:git\w*|ol\w* git\w*|lan)|orospu (?:cocu\w*|evla\w*)|it oglu it|esek oglu esek|mal mi(?:sin|siniz)|geri zekali\w*|ise yara(?:mazsin|miyorsun)|allah(?:in)? belani(?:zi)?(?: versin)?|bok gibi|serefsiz herif\w*|got kadar)\b/;
+  function kufur(q) {
+    var H = String(q).match(/[^\s,.!?;:]+(?:\.[a-zçğıöşü]\.?)*/gi) || [], F = H.map(function (w) { return fold(w).replace(/^([asom]) ([kqcg])$/, '$1$2').replace(/^a m k$/, 'amk'); }), t = F.join(' '), m, L = [], tur = '';
+    if (/\b(?:bana|bize|yuzume|arkamdan|iscilere)\b.*\b(?:dedi|diyor|diyo|dediler|diyorlar|kufur|kufred|hakaret|cagir|bagir)/.test(t)) return KUF.test(F.find(function (w) { return KUF.test(w); }) || '') ? { bildiri: 1 } : null;
+    m = KUF2.exec(t);
+    while (m) { L.push(m[0]); t = (t.slice(0, m.index) + ' ' + t.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim(); m = KUF2.exec(t); }
+    t = t.split(' ').filter(function (w) { if (KUF.test(w)) { L.push(w); return false; } return true; }).join(' ').trim();
+    if (/^anan(?:i|in|izi)$/.test(t)) L.push(t);
+    if (!L.length || /\byerine (?:koy|kon)/.test(t)) return null;
+    m = L.join(' ');
+    if (/\b(?:kopek|esek|okuz|bok)/.test(m) && !/(?:amk|sik|orospu|serefsiz|bok gibi|oglu|boktan)/.test(m) && /\bgibi\b/.test(m + ' ' + t)) return null;
+    tur = /salak|aptal|zekali|gerzek|dangalak|beyinsiz|embesil|ahmak|mal mi|ise yara/.test(m) ? 'zeka' : /bok/.test(m) ? 'argo' : 'kufur';
+    return { t: t, tur: tur, patron: /\b(?:patron|mudur|sef|sefi|amir|ustabasi|isveren|formen|sirket|firma)\w*/.test(t) };
+  }
+  function tehdit(t) {
+    if (!/\b(?:oldur(?:ecegim|urum|ucem|cem|ecem|ecez|eyim)|gebert(?:irim|ecegim|ecem|cem|eyim)|vur(?:acagim|urum|ucam|acam)|bicakla\w*(?:rim|cagim|cam)|yak(?:acagim|arim|acam|icam)|dov(?:ecegim|erim|ucem|ecem)|kafasini (?:kir|patlat)\w*|parcal(?:arim|ayacagim)|haddini bildir(?:ecegim|irim))\b/.test(t) || /\b(?:kendimi|sigara|mangal|isik|cocuk oyun)/.test(t)) return null;
+    if (/\bnasil (?:dov|oldur|vur|yak)/.test(t) || /\b(?:patron|mudur|sef|amir|usta|adam|herif|isveren|onu|hepsini|onlari|isyeri\w*|fabrika\w*|depo\w*|tersane\w*)/.test(t)) return A('ofke', 'Çok öfkelisiniz, belli ki size ağır bir şey yaptılar. Ama lütfen bunu yapmayın. Bir anlık öfke hem birinin canını yakar hem de sizi ve ailenizi mahveder, haklıyken haksız duruma düşersiniz.\n\nŞimdi oradan uzaklaşın, güvendiğiniz birini arayın. Kendinizi tutamayacak gibiyseniz 112\'yi arayın.\n\nSonra bize ne olduğunu yazın. Hakkınızı kanun yoluyla birlikte arayalım.', { acts: contactActs(siteData()) });
+    if (/\b(?:seni|sizi|hepinizi)\b/.test(t)) return A('ofke', 'Tehdit içeren yazılara cevap veremem. Bir derdiniz varsa düzgünce yazın, elimizden geleni yaparız.', {});
+    return null;
+  }
+  function kufurCevap(k, D) {
+    var K = ctx.kim, n = K.kf = (K.kf || 0) + 1;
+    if (k.patron) return A('kaba', vary('kf-p', ['Kızgınlığınızı anlıyorum, durduk yere kimse böyle konuşmaz.', 'Belli ki canınızı çok yakmışlar.']) + '\n\nAma bunu ona yazmayın, yüzüne de söylemeyin. İşverene hakaret, tazminatsız çıkarma sebebi sayılabiliyor (4857 sayılı Kanun, madde 25). Haklıyken haksız duruma düşmeyin.\n\nNe yaptı, anlatın. Maaş mı, mesai mi, kötü davranış mı?', { chips: ['Maaşım ödenmiyor', 'Mesaim ödenmiyor', 'Bana kötü davranıyorlar'] });
+    if (n >= 3) return A('kaba', vary('kf-3', ['Böyle devam edersek size yardımcı olamam. Sakinleşince yazın, ben buradayım.', 'Şimdilik burada bırakalım. İşinizle ilgili bir şey olursa yazın, yine bakarım.']), {});
+    if (n === 2) return A('kaba', vary('kf-2', ['Kızgın olabilirsiniz, ama küfürle ilerleyemeyiz. Derdinizi düz yazın, hemen bakayım.', 'Ben size karşı saygılı konuşuyorum, sizden de onu rica ederim. Ne oldu, anlatın.']), { chips: ['İşyerimde bir sorunum var', 'Haklarım neler?'] });
+    if (k.tur === 'zeka') return A('kaba', vary('kf-z', ['Her şeyi bilmiyorum, doğru. Yanlış anladıysam sorunuzu başka türlü yazın, bir daha deneyeyim.', 'Olabilir, ben de öğreniyorum. Ne soracaktınız? Bir daha bakayım.']), { chips: ['Neler sorabilirim?', 'Haklarım neler?'] });
+    return A('kaba', vary('kf-1', ['Canınız sıkkın, belli. Ne oldu, anlatın.', 'Sinirlisiniz, anlıyorum. İşyerinde bir şey mi oldu?', 'Bir şeye çok kızmışsınız. Yazın, elimden geleni yapayım.']), { chips: ['Maaşım ödenmiyor', 'İşten çıkarıldım', 'Bana kötü davranıyorlar'], acts: contactActs(D) });
+  }
+
   function respond(q) {
     var D = siteData(); _kn = {}; ctx.turn++;
     q = String(q || '').slice(0, 900).replace(/(\d)\.\s+(?=[a-zçğıöşü])/g, '$1 ');
-    var pd = personalData(q);
-    var sg = stripGreet(q), fl = sg.fl, body = sg.rest, ans = null, i, a;
-    var pre = body ? prefixFor(fl) : '';
-    if (!body) { ans = decideOne(q, D); }
+    var pd = personalData(q), ans = null, i, a, ilkq = q, kr = /\bintihar|\bcanima kiy|\bolmek ist|\byasamak istemi|\bkendimi (?:oldur|as(?!ansor)|vur|yak)|\bkendime zarar/.test(fold(q));
+    sozluk();
+    if (!kr) {
+      ans = tehdit(fold(q));
+      var kf = ans ? null : kufur(q);
+      if (kf && !kf.bildiri) {
+        a = kf.t && kf.t.split(' ').length > 1 ? decideOne(kf.t, D, true) : null;
+        if (a && !/^(?:bilmiyorum|konudisi|kisa|laf|hayir|tamam|kaba|dalga|kotuyum|iyipatron|uzun)$/.test(a.id)) q = kf.t; else ans = kufurCevap(kf, D);
+      }
+      if (kf && kf.bildiri) ans = urgent(TOPIC('mobbing'), D);
+      if (!ans) ans = sohbet(q, fold(q).split(' '), D);
+    }
+    var sg = stripGreet(q), fl = sg.fl, body = sg.rest, na = { ad: '' }, y = {};
+    var pre = body && !ans ? prefixFor(fl) : '';
+    if (!ans && body && !kr) {
+      na = adAyir(body);
+      if (na.ad && !na.rest) { ans = tanis(na.ad); pre = fl.salam ? 'Aleykümselam. ' : fl.how ? 'İyiyim, sağ olun. ' : ''; }
+      else if (na.ad) { ctx.kim.ad = na.ad; body = na.rest; pre = (fl.salam ? 'Aleykümselam ' : 'Merhaba ') + na.ad + '. '; }
+      y = taniT(fold(body));
+      if (!ans) ans = sohbet(body, fold(body).split(' '), D);
+    }
+    if (ans) { }
+    else if (!body) { ans = decideOne(q, D); }
     else {
       var parts = splitQ(body), outs = [], seen = {};
       if (parts.length > 1 && parts.length <= 3) {
@@ -2199,6 +2509,12 @@
       if (!ans) ans = decideOne(body, D, !!pre);
     }
     if (!ans) ans = pd ? A('kisisel', '', { acts: contactActs(D) }) : fallback(D, body || q);
+    if (!kr) {
+      ans = kendiHesap(ans, y, fold(body || q));
+      if (!pre && !ans.kendi && !ans.urgent && !ans.parts && y.yil >= 1 && (y.yer || y.is) && TOPIC(ans.id) && !TOPIC(ans.id).small && !/^(?:sohbet|isim|yer|kimuye|taciz|darp|isciolumu|ruhsal|kaba|ofke)$/.test(ans.id)) pre = yilYaz(y.yil) + (y.yer ? ' ' + YERDE[y.yer] : '') + ' ter dökmüşsünüz, emeğinize sağlık. ';
+      if (/^(?:kriz|taciz|darp|isciolumu|ofke|kaba)$/.test(ans.id)) pre = '';
+      if (ans.kendi && na.ad && pre) ans.t = ans.t.replace(na.ad + ', ', '').replace(/^./, function (c) { return c === 'i' ? 'İ' : c.toUpperCase(); });
+    }
     if (ans.id !== 'bilmiyorum') ctx.miss = 0;
     var t0 = TOPIC(ans.id);
     if (pre && ans.parts) ans.parts[0].t = pre + ans.parts[0].t;
@@ -2567,7 +2883,7 @@
     if (!mq.matches) inp.focus();
   }
   function open(q, focus) {
-    buildUI();
+    buildUI(); bynYukle();
     if (!opened) {
       opened = true; lastFocus = document.activeElement;
       root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
@@ -2590,5 +2906,5 @@
   }
 
   function toggle(q) { if (opened && !q) close(); else open(q); return false; }
-  window.DGAsistan = { open: open, close: close, toggle: toggle, isOpen: function () { return opened; }, brain: brain };
+  window.DGAsistan = { open: open, close: close, toggle: toggle, isOpen: function () { return opened; }, brain: brain, beyin: bynAc };
 })();
