@@ -255,6 +255,13 @@ tr:hover td{background:#fafbfc}
 #backtop:hover{background:var(--red2);transform:translateY(-3px)}
 .announce-overlay{position:fixed;inset:0;z-index:3000;background:rgba(6,14,32,.6);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
 .announce-overlay.open{display:flex}
+.announce-gorsel{display:none;position:relative;max-width:min(1040px,100%);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:apop .35s cubic-bezier(.2,.9,.3,1.2)}
+.announce-gorsel img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}
+.announce-gorsel .btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap}
+.announce-gorsel .announce-close{top:12px;right:12px;width:42px;height:42px;background:rgba(6,14,32,.62)}
+.announce-gorsel .announce-close:hover{background:rgba(6,14,32,.85)}
+.announce-overlay.gor .announce-box{display:none}.announce-overlay.gor .announce-gorsel{display:block}
+@media(max-width:700px) and (orientation:portrait){.announce-gorsel{overflow:visible;background:none;box-shadow:none}.announce-gorsel img{border-radius:14px;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px)}.announce-gorsel .announce-close{top:-52px;right:0;background:rgba(255,255,255,.22)}}
 .announce-box{background:var(--white);border-radius:18px;max-width:480px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:apop .35s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes apop{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .announce-head{background:linear-gradient(135deg,var(--ink),#0A2860);padding:28px 30px;position:relative}
@@ -862,6 +869,11 @@ header.hdr-float{box-shadow:0 6px 24px rgba(11,22,40,.12)}
 </div>
 
 <div class="announce-overlay" id="announce-ov" onclick="if(event.target===this)closeAnnounce()">
+  <div class="announce-gorsel" role="dialog" aria-label="Duyuru">
+    <button class="announce-close" onclick="closeAnnounce()" aria-label="Kapat">✕</button>
+    <picture><source id="announce-tel" media="(max-width:700px) and (orientation:portrait)"/><img id="announce-img" alt=""/></picture>
+    <a class="btn btn-red" id="announce-gbtn" href="#" target="_blank" rel="noopener"></a>
+  </div>
   <div class="announce-box">
     <div class="announce-head">
       <button class="announce-close" onclick="closeAnnounce()">✕</button>
@@ -944,6 +956,7 @@ function sImg(v){
   v=String(v==null?'':v).trim();
   return /^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v)||/^gorsel\/[a-z0-9-]{4,40}\.(?:jpg|png|webp|gif)$/.test(v)?v:sLink(v).replace(/^http:/i,'https:');
 }
+function sGun(v){return /^\d{4}-\d\d-\d\d$/.test(v||'')?v:'';}
 function sId(v){v=Number(v);return isFinite(v)?v:null;}
 function sTone(v){return /^nc[1-9]$/.test(v)?v:'nc1';}
 function sList(a,fn){return (Array.isArray(a)?a:[]).map(function(x){return x&&typeof x==='object'?fn(x):null;}).filter(Boolean);}
@@ -974,7 +987,7 @@ const CLEAN={
     return o;
   },
   dg_social:function(s){return {ig:sLink(s.ig),tw:sLink(s.tw),fb:sLink(s.fb)};},
-  dg_announce:function(a){return {active:!!a.active,id:sId(a.id)||0,title:sText(a.title,300),msg:sText(a.msg,5000),btn:sText(a.btn,100),url:sUrl(a.url)};}
+  dg_announce:function(a){return {active:!!a.active,id:sId(a.id)||0,title:sText(a.title,300),msg:sText(a.msg,5000),btn:sText(a.btn,100),url:sUrl(a.url),img:sImg(a.img),tel:sImg(a.tel),bas:sGun(a.bas),son:sGun(a.son)};}
 };
 CLEAN.dg_asistan=function(a){return {ek:sList(a.ek,function(x){const id=sId(x.id),q=sText(x.q,600),c=sText(x.a,1500);return id===null||!q.trim()||!c.trim()?null:{id:id,q:q,a:c};}).slice(0,100)};};
 const DATA_KEYS={asistan:'dg_asistan',news:'dg_news',gallery:'dg_gallery',team:'dg_team2',tis:'dg_tis',contact:'dg_contact',social:'dg_social',announce:'dg_announce'};
@@ -1405,12 +1418,35 @@ function showAnnounce(a){
   if(a.url){btn.style.display='inline-flex';btn.onclick=null;btn.target='_blank';btn.rel='noopener';btn.href=sUrl(a.url)||'#';btn.textContent=a.btn||'Detaylar';}
   else if(a.btn){btn.style.display='inline-flex';btn.target='';btn.href='#';btn.onclick=function(e){e.preventDefault();closeAnnounce();};btn.textContent=a.btn;}
   else {btn.style.display='none';}
+  const ov=document.getElementById('announce-ov'),im=document.getElementById('announce-img'),te=document.getElementById('announce-tel'),gb=document.getElementById('announce-gbtn');
+  ov.classList.remove('gor');
+  if(a.img){
+    im.onerror=function(){ov.classList.remove('gor');};
+    im.alt=((a.title||'')+'. '+(a.msg||'')).trim();
+    if(a.tel)te.srcset=a.tel;else te.removeAttribute('srcset');
+    im.src=a.img;
+    gb.style.display=a.url?'':'none';gb.href=sUrl(a.url)||'#';gb.textContent=a.btn||'Detaylar';
+    ov.classList.add('gor');
+  }
   document.getElementById('announce-ov').classList.add('open');
 }
 function closeAnnounce(){document.getElementById('announce-ov').classList.remove('open');}
+const YENI_YIL={active:true,id:20270103,title:'Yeni yılınız kutlu olsun',msg:'Emeğin karşılığını bulduğu, dayanışmamızın büyüdüğü bir yıl diliyor, sizlere ve ailelerinize sağlık, huzur ve mutluluk temenni ediyoruz. Genel Merkez Yönetimi',btn:'',url:'',img:'yeni-yil-2027.jpg',tel:'yeni-yil-2027-telefon.jpg',son:'2027-01-03'};
+let yyBasladi=false;
+function yeniYil(){
+  const a=YENI_YIL;
+  if(yyBasladi||new Date()>=new Date(2027,0,4)||sess('dg_seen_yeniyil')) return;
+  yyBasladi=true;
+  const r=new Image(),ac=function(){sess('dg_seen_yeniyil','1');setTimeout(function(){showAnnounce(a);},500);};
+  r.onload=r.onerror=ac;
+  r.src=matchMedia('(max-width:700px) and (orientation:portrait)').matches?a.tel:a.img;
+}
 function checkAnnounce(){
   const a = ANNOUNCE();
+  if(!a.active || !a.title) yeniYil();
   if(!a.active || !a.title) return;
+  const d=new Date(),g=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  if((a.bas&&g<a.bas)||(a.son&&g>a.son)) return;
   if(sess('dg_seen_announce') == String(a.id)) return;
   sess('dg_seen_announce', String(a.id));
   setTimeout(function(){showAnnounce(a);}, 900);
